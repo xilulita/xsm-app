@@ -189,16 +189,20 @@
   .foot .safe{display:inline-flex;align-items:center;gap:5px;background:#F1F5EA;border:1px solid #DCE6CC;color:#6E7F52;border-radius:999px;padding:4px 12px;font-size:11px;margin-bottom:8px}
 
   /* 微信全屏遮罩 */
-  .wx-mask{position:fixed;inset:0;z-index:999;background:rgba(40,32,24,.86);display:none;flex-direction:column;align-items:flex-end;
-           padding:calc(16px + env(safe-area-inset-top)) 22px 0;text-align:right}
+  .wx-mask{position:fixed;inset:0;z-index:999;background:rgba(40,32,24,.9);display:none;flex-direction:column;align-items:flex-end;
+           padding:calc(14px + env(safe-area-inset-top)) 20px 0;text-align:right;overflow-y:auto}
   .wx-mask.show{display:flex}
-  .wx-mask .dots{display:flex;gap:5px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .wx-mask .dots{display:flex;gap:5px;background:#fff;border-radius:14px;padding:11px 15px;box-shadow:0 10px 30px rgba(0,0,0,.35);flex:0 0 auto}
   .wx-mask .dots i{width:9px;height:9px;border-radius:50%;background:#3A342C;display:block}
-  .wx-mask .arrow{font-size:52px;color:#FFD98A;line-height:1;margin-top:6px;animation:point 1.1s ease-in-out infinite}
+  .wx-mask .arrow{font-size:46px;color:#FFD98A;line-height:1;margin:2px 18px 0 0;animation:point 1.1s ease-in-out infinite;flex:0 0 auto}
   @keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-  .wx-mask .txt{margin-top:16px;color:#fff;font-size:19px;font-weight:900;line-height:1.6;max-width:310px}
-  .wx-mask .sub{margin-top:8px;color:#F3E2C6;font-size:14px;line-height:1.7;max-width:310px}
-  .wx-mask .ok{margin-top:24px;border:0;background:#fff;color:#C4573F;font-weight:900;font-size:15px;border-radius:999px;padding:12px 32px;cursor:pointer}
+  .wx-mask .wx-card{margin-top:clamp(150px,26vh,230px);width:100%;max-width:340px;margin-left:auto;
+           background:rgba(255,250,242,.97);border:1px solid rgba(255,217,138,.55);border-radius:20px;
+           padding:20px 20px 18px;box-shadow:0 18px 44px -18px rgba(0,0,0,.6);text-align:left}
+  .wx-mask .txt{color:#C4573F;font-size:20px;font-weight:900;line-height:1.5}
+  .wx-mask .sub{margin-top:10px;color:#6B5D4B;font-size:14.5px;line-height:1.75}
+  .wx-mask .ok{margin-top:18px;width:100%;border:0;background:linear-gradient(135deg,#E8806B,#D95F47);color:#fff;font-weight:900;font-size:16px;
+           border-radius:999px;padding:14px 20px;cursor:pointer;box-shadow:0 10px 22px -10px rgba(217,95,71,.8)}
 
   .toast{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
          background:rgba(58,52,44,.94);color:#fff;font-size:13px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
@@ -448,9 +452,11 @@
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="请在浏览器中打开">
   <div class="dots"><i></i><i></i><i></i></div>
   <div class="arrow">↗</div>
-  <div class="txt">请点右上角「•••」</div>
-  <div class="sub">选择「在浏览器打开」<br>（苹果选 Safari，安卓选 Chrome 或系统浏览器），再按图文步骤下载 / 添加桌面。</div>
-  <button type="button" class="ok" id="wxMaskOk">我知道了</button>
+  <div class="wx-card">
+    <div class="txt">请点右上角「•••」</div>
+    <div class="sub">选择「在浏览器打开」<br>（苹果选 Safari，安卓选 Chrome 或系统浏览器），再按下面的图文步骤下载 / 添加到桌面。</div>
+    <button type="button" class="ok" id="wxMaskOk">我知道了，去浏览器打开</button>
+  </div>
 </div>
 
 <div class="toast" id="toast"></div>
