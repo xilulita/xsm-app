@@ -280,23 +280,23 @@
       <p class="hint">安装包约 <b style="color:var(--main-d)">44 MB</b>，安卓 5.1 及以上都能用。点下面大按钮开始下载，<b>建议用国内加速线路</b>，更快更稳。</p>
 
       <a class="dl js-dl pulse" id="dlFast"
-         href="https://gh-proxy.com/https://raw.githubusercontent.com/xilulita/xsm-app/main/apk/xiaoshumiao.apk"
+         href="https://gh-proxy.com/https://github.com/xilulita/xsm-app/releases/download/v1.3.0/xiaoshumiao.apk"
          download="xiaoshumiao.apk">
         <svg class="ic"><use href="#i-download"/></svg>
         <span>点这里下载小书苗安装包</span>
         <span class="tap">👆</span>
       </a>
       <div class="dl-meta">
-        <span>版本 v1.3.0</span><span class="sep"></span><span id="apkSize">约 44.1 MB</span><span class="sep"></span><span>安卓 5.1+</span>
+        <span>版本 v1.3.0</span><span class="sep"></span><span id="apkSize">约 44 MB</span><span class="sep"></span><span>安卓 5.1+</span>
       </div>
 
       <div class="alt">
         <p class="alt-t">如果上面的按钮没反应、很慢或下载失败，换一条线路再试：</p>
         <div class="alt-row">
           <a class="a2 js-dl" id="dlFast2"
-             href="https://ghfast.top/https://raw.githubusercontent.com/xilulita/xsm-app/main/apk/xiaoshumiao.apk"
+             href="https://ghfast.top/https://github.com/xilulita/xsm-app/releases/download/v1.3.0/xiaoshumiao.apk"
              download="xiaoshumiao.apk"><svg class="ic"><use href="#i-browser"/></svg>备用加速线路</a>
-          <a class="a3 js-dl" id="dlOfficial" href="./apk/xiaoshumiao.apk" download="xiaoshumiao.apk"><svg class="ic"><use href="#i-download"/></svg>官方线路</a>
+          <a class="a3 js-dl" id="dlOfficial" href="https://github.com/xilulita/xsm-app/releases/download/v1.3.0/xiaoshumiao.apk" download="xiaoshumiao.apk"><svg class="ic"><use href="#i-download"/></svg>官方线路</a>
         </div>
       </div>
 
@@ -540,15 +540,8 @@
     });
   }
 
-  try{
-    fetch('./apk/xiaoshumiao.apk', { method:'HEAD' }).then(function(r){
-      var len = r.headers.get('Content-Length');
-      if(len){
-        var mb = Number(len)/1024/1024, el = document.getElementById('apkSize');
-        if(el) el.textContent = mb >= 1 ? ('约 ' + mb.toFixed(1) + ' MB') : ('约 ' + Math.round(Number(len)/1024) + ' KB');
-      }
-    }).catch(function(){});
-  }catch(e){}
+  // APK 托管在 GitHub Release（约 44MB），大小固定，直接展示，避免跨域 HEAD 探测失败
+  (function(){ var el = document.getElementById('apkSize'); if(el) el.textContent = '约 44 MB'; })();
 
   if(isNative){
     var card = document.getElementById('androidCard');
