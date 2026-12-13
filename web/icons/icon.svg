@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="小书苗">
+  <title>小书苗</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EE8A70"/>
+      <stop offset="0.48" stop-color="#E4705B"/>
+      <stop offset="1" stop-color="#C2533B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.30" cy="0.20" r="0.85">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <!-- 书下投影 -->
+  <ellipse cx="256" cy="408" rx="128" ry="15" fill="#8E3524" opacity="0.22"/>
+
+  <!-- 摊开的书 -->
+  <path d="M118 336 C168 318 214 322 256 344 L256 400 C214 380 168 376 118 394 Z" fill="#4A4036"/>
+  <path d="M394 336 C344 318 298 322 256 344 L256 400 C298 380 344 376 394 394 Z" fill="#4A4036"/>
+  <!-- 书页文字线 -->
+  <g fill="none" stroke="#F3E7D2" stroke-width="6" stroke-linecap="round" opacity="0.5">
+    <path d="M146 352 C176 342 208 344 238 354"/>
+    <path d="M146 372 C176 362 208 364 238 374"/>
+    <path d="M274 354 C304 344 336 342 366 352"/>
+    <path d="M274 374 C304 364 336 362 366 372"/>
+  </g>
+  <!-- 书脊 -->
+  <path d="M256 344 L256 400" stroke="#2E2922" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 小树苗：两片嫩叶 + 细茎（先画叶，茎压在叶基上，连接更干净） -->
+  <path d="M256 250 C250 214 224 182 182 172 C176 214 202 246 256 250 Z" fill="#FBF5EA"/>
+  <path d="M256 250 C262 214 288 182 330 172 C336 214 310 246 256 250 Z" fill="#F4C95D"/>
+  <path d="M256 348 L256 258" stroke="#FBF5EA" stroke-width="15" stroke-linecap="round" fill="none"/>
+</svg>
