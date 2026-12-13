@@ -1,0 +1,19 @@
+{
+  "name": "小书苗 · 小学生每日阅读素材打卡",
+  "short_name": "小书苗",
+  "description": "统编语文同步积累：快乐读书吧必读选读、单元范文逐句精读、每日素材打卡。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF5EA",
+  "theme_color": "#E4705B",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

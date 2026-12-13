@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E4705B">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>小书苗 · 安卓高速下载（国内通道）</title>
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#FBF5EA; --card:#FFFCF6; --ink:#3A342C; --sub:#8C7F6C;
+    --main:#E4705B; --main-d:#C4573F; --main-l:#EC8269; --line:#EBDEC8;
+    --yellow:#F3C860; --green:#B9CE9E; --purple:#C9B7E2; --blue:#7FA8C9;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:var(--bg);
+    background-image:radial-gradient(circle at 12% 8%,rgba(243,200,96,.20),transparent 42%),
+                     radial-gradient(circle at 88% 4%,rgba(201,183,226,.22),transparent 40%),
+                     radial-gradient(circle at 50% 100%,rgba(228,112,91,.12),transparent 55%);
+    min-height:100vh; line-height:1.7;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom))}
+
+  /* 顶部品牌 */
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 14px}
+  .logo{width:82px;height:82px;border-radius:23px;display:grid;place-items:center;font-size:44px;line-height:1;
+        background:linear-gradient(145deg,#F0917C 0%,#E4705B 55%,#C4573F 100%);
+        box-shadow:0 16px 30px -14px rgba(196,87,63,.85),inset 0 1px 0 rgba(255,255,255,.35);margin-bottom:12px}
+  .hero h1{font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;font-size:30px;margin:0;letter-spacing:.08em;color:#3A342C}
+  .hero .slogan{margin:7px 0 0;font-size:13.5px;color:var(--sub);line-height:1.7}
+  .hero .tags{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:11px}
+  .tag{font-size:11px;color:#9A5A44;background:#FDEEE8;border:1px solid #F4D2C6;border-radius:999px;padding:3px 11px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 16px;
+        box-shadow:0 18px 40px -28px rgba(90,60,30,.55);margin-top:14px}
+  .card h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .card h2 .dot{width:9px;height:9px;border-radius:50%;background:var(--main);flex:0 0 auto}
+  .card .hint{font-size:12.5px;color:var(--sub);margin:0 0 14px;line-height:1.7}
+
+  /* 微信提示条 */
+  .wx-banner{display:none;align-items:flex-start;gap:9px;background:#FFF4E2;border:1px solid #F0D9A8;color:#8A6A2E;
+             border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.65;margin-bottom:13px}
+  .wx-banner.show{display:flex}
+  .wx-banner .ic{flex:0 0 auto;font-size:18px;line-height:1.3}
+  .wx-banner button{margin-left:auto;flex:0 0 auto;border:0;background:#E8B94F;color:#fff;font-weight:800;font-size:12px;
+                    border-radius:999px;padding:7px 13px;cursor:pointer}
+
+  /* 主下载按钮 */
+  .dl{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:17px 18px;border:0;border-radius:999px;
+      background:linear-gradient(135deg,var(--main-l) 0%,var(--main) 55%,var(--main-d) 100%);color:#FFF8F0;
+      font-size:18px;font-weight:900;letter-spacing:.03em;text-decoration:none;cursor:pointer;
+      box-shadow:0 18px 32px -14px rgba(196,87,63,.95),inset 0 1px 0 rgba(255,255,255,.32);transition:transform .15s ease,filter .15s ease}
+  .dl:active{transform:scale(.985)}
+  .dl .rocket{font-size:21px;line-height:1}
+  .dl-meta{display:flex;justify-content:center;gap:10px;align-items:center;margin-top:11px;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+  .dl-meta .sep{width:3px;height:3px;border-radius:50%;background:#D8C9B0}
+
+  /* 备用线路 */
+  .alt{margin-top:15px;padding-top:14px;border-top:1px dashed var(--line)}
+  .alt .alt-t{font-size:12px;color:var(--sub);margin:0 0 9px;text-align:center}
+  .alt-row{display:flex;gap:9px}
+  .alt a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;
+         font-size:12.5px;font-weight:800;border-radius:999px;padding:11px 10px;cursor:pointer;line-height:1.35}
+  .alt .a2{background:#F3F7EE;color:#5E7346;border:1px solid #D8E4C6}
+  .alt .a3{background:#F4F1FA;color:#6E5A93;border:1px solid #DED4F0}
+  .alt a:active{transform:scale(.98)}
+  .copy-link{display:block;margin:13px auto 0;border:0;background:none;color:var(--main-d);font-size:12.5px;font-weight:700;
+             text-decoration:underline;cursor:pointer;padding:6px 10px}
+
+  /* 步骤 */
+  .steps{display:flex;flex-direction:column;gap:10px;margin-top:15px}
+  .step{display:flex;gap:11px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:12px 13px}
+  .step .n{flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--main);color:#fff;font-size:12.5px;font-weight:800;
+           display:grid;place-items:center;margin-top:1px}
+  .step .t{font-size:13px;line-height:1.72;color:#4A4036}
+  .step .t b{color:var(--main-d);font-weight:800}
+  .brand{margin-top:11px;font-size:11.5px;color:#8A7B66;background:#F7EFE1;border-radius:12px;padding:9px 12px;line-height:1.7}
+  .brand b{color:#6E5E45}
+
+  /* iOS 折叠 */
+  details.ios{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+  details.ios summary{list-style:none;cursor:pointer;padding:15px 16px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px}
+  details.ios summary::-webkit-details-marker{display:none}
+  details.ios summary .arrow{margin-left:auto;color:var(--sub);transition:transform .2s}
+  details.ios[open] summary .arrow{transform:rotate(180deg)}
+  details.ios .ios-body{padding:0 16px 16px}
+  .ios-note{font-size:12px;color:var(--sub);background:var(--bg);border-radius:12px;padding:9px 12px;margin-bottom:11px;line-height:1.7}
+
+  .web-link{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--main-d);text-decoration:none}
+  .web-link .arr{transition:transform .15s}
+  .web-link:active .arr{transform:translateX(3px)}
+
+  .foot{margin-top:18px;text-align:center;font-size:11px;color:#A99B85;line-height:1.9}
+  .foot .safe{display:inline-flex;align-items:center;gap:5px;background:#F1F5EA;border:1px solid #DCE6CC;color:#6E7F52;border-radius:999px;padding:4px 12px;font-size:11px;margin-bottom:8px}
+
+  /* 微信全屏遮罩 */
+  .wx-mask{position:fixed;inset:0;z-index:999;background:rgba(40,32,24,.84);display:none;flex-direction:column;align-items:flex-end;
+           padding:calc(14px + env(safe-area-inset-top)) 20px 0;text-align:right}
+  .wx-mask.show{display:flex}
+  .wx-mask .arrow{font-size:54px;color:#FFD98A;line-height:1;animation:point 1.1s ease-in-out infinite}
+  @keyframes point{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+  .wx-mask .txt{margin-top:18px;color:#fff;font-size:18px;font-weight:800;line-height:1.7;max-width:300px}
+  .wx-mask .sub{margin-top:8px;color:#F3E2C6;font-size:13.5px;line-height:1.7;max-width:300px}
+  .wx-mask .ok{margin-top:26px;border:0;background:#fff;color:#C4573F;font-weight:800;font-size:15px;border-radius:999px;padding:12px 30px;cursor:pointer}
+
+  /* 已安装状态（原生壳内） */
+  .installed{display:none;text-align:center;padding:26px 16px}
+  .installed.show{display:block}
+  .installed .big{font-size:46px}
+  .installed h2{justify-content:center;margin-top:6px}
+  .installed p{font-size:13px;color:var(--sub);margin:8px 0 0}
+
+  .toast{position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+         background:rgba(58,52,44,.94);color:#fff;font-size:13px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;
+         transition:opacity .25s,transform .25s;z-index:1000;max-width:86%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logo" aria-hidden="true">🌱</div>
+    <h1>小书苗</h1>
+    <p class="slogan">小学生语文每日素材积累<br>范文精读 · 好词好句 · 朗读打卡</p>
+    <div class="tags">
+      <span class="tag">五上 / 五下同步</span>
+      <span class="tag">点句朗读</span>
+      <span class="tag">有声听书</span>
+      <span class="tag">66 枚贴纸</span>
+      <span class="tag">离线可用</span>
+      <span class="tag">数据存本机</span>
+    </div>
+  </header>
+
+  <!-- 安卓下载（国内加速） -->
+  <section class="card" id="androidCard">
+    <div class="wx-banner" id="wxBanner">
+      <span class="ic">⚠️</span>
+      <span>微信里不能直接下载安装包，请先点右上角 <b>···</b> 选择「在浏览器打开」。</span>
+      <button type="button" id="wxKnow">知道了</button>
+    </div>
+
+    <h2><span class="dot"></span>安卓手机 · 高速下载</h2>
+    <p class="hint">已准备好<b style="color:var(--main-d)">国内加速通道</b>，不用等国外线路，下载更快更稳。安装包约 44 MB，安卓 5.1 及以上可用。</p>
+
+    <a class="dl js-dl" id="dlFast"
+       href="https://gh-proxy.com/https://raw.githubusercontent.com/xilulita/xsm-app/main/apk/xiaoshumiao.apk"
+       download="xiaoshumiao.apk">
+      <span class="rocket">🚀</span> 国内加速下载（推荐）
+    </a>
+    <div class="dl-meta">
+      <span>版本 v1.3.0</span><span class="sep"></span><span id="apkSize">安装包约 44.1 MB</span><span class="sep"></span><span>安卓 5.1 及以上</span>
+    </div>
+
+    <div class="alt">
+      <p class="alt-t">如果上面的线路打不开、没反应或很慢，可以换一条线路试试：</p>
+      <div class="alt-row">
+        <a class="a2 js-dl" id="dlFast2"
+           href="https://ghfast.top/https://raw.githubusercontent.com/xilulita/xsm-app/main/apk/xiaoshumiao.apk"
+           download="xiaoshumiao.apk">🔁 备用加速线路</a>
+        <a class="a3 js-dl" id="dlOfficial" href="./../apk/xiaoshumiao.apk" download="xiaoshumiao.apk">🌐 官方线路</a>
+      </div>
+    </div>
+
+    <button type="button" class="copy-link" id="copyLink">复制本页链接，发给家长 / 到浏览器打开</button>
+
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div class="t">点上面的<b>「国内加速下载」</b>。如果是在微信里打开的本页，请先按顶部提示，用手机浏览器（系统浏览器、Chrome 或 QQ 浏览器）打开本页再下载。</div></div>
+      <div class="step"><span class="n">2</span><div class="t">下载完成后，在通知栏或「文件管理 → 下载」里点这个安装包，选<b>「继续安装」</b>。若提示“未知来源 / 禁止安装”，点<b>「去设置」</b>，允许当前浏览器（或“文件管理”）<b>「安装未知应用」</b>，再返回继续安装。</div></div>
+      <div class="step"><span class="n">3</span><div class="t">装好后桌面会出现<b>「小书苗」</b>图标，点开就能用。以后更新直接覆盖安装，<b>打卡记录、收藏和朗读录音都不会丢</b>。</div></div>
+    </div>
+    <div class="brand">
+      <b>找不到“安装未知应用”？</b>可在手机设置顶部搜索框直接搜「安装未知应用」：华为/荣耀在「安全 → 更多安全设置」，小米/红米在「应用设置 → 授权管理 → 特殊应用权限」，OPPO/vivo 在「密码与安全 / 安全 → 系统安全」。
+    </div>
+  </section>
+
+  <!-- iOS -->
+  <details class="ios">
+    <summary>🍎 苹果手机（iPhone / iPad）怎么办？<span class="arrow">▾</span></summary>
+    <div class="ios-body">
+      <div class="ios-note">苹果手机不能直接安装安卓安装包。请用手机自带的 <b>Safari 浏览器</b>打开本页（微信里请先「··· → 在 Safari 打开」），再按下面添加到主屏幕，效果和 App 一样，也能离线使用。</div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div class="t">点 Safari 底部的<b>「分享」</b>按钮（方框里有向上箭头的图标）。</div></div>
+        <div class="step"><span class="n">2</span><div class="t">在弹出的菜单里向下滑，找到并点<b>「添加到主屏幕」</b>。</div></div>
+        <div class="step"><span class="n">3</span><div class="t">点右上角<b>「添加」</b>，桌面就会出现「小书苗」，以后像 App 一样点开即可。</div></div>
+      </div>
+    </div>
+  </details>
+
+  <a class="web-link" href="./index.html">暂时不安装，继续使用网页版 <span class="arr">→</span></a>
+
+  <div class="foot">
+    <div class="safe">🔒 打卡、收藏与朗读录音都只保存在本机，不上传服务器</div>
+    <div>建议定期在「我的 → 数据备份」里导出备份；卸载 App 会清除本机数据。<br>安装或使用中有任何问题，联系朴朴老师 / 蟹老板。</div>
+  </div>
+</div>
+
+<!-- 微信/QQ 内全屏引导遮罩 -->
+<div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="请在浏览器中打开">
+  <div class="arrow">↗</div>
+  <div class="txt">请点右上角「···」</div>
+  <div class="sub">选择「在浏览器打开」<br>（iPhone 选 Safari，安卓选 Chrome 或系统浏览器），再点下载。</div>
+  <button type="button" class="ok" id="wxMaskOk">我知道了</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isWeChat = /MicroMessenger/i.test(ua);
+  var isQQ = /QQ\//i.test(ua) || /QQBrowser/i.test(ua);
+  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua) && /mac/i.test(navigator.platform || ''));
+  var isNative = window.__XM_NATIVE__ === true || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+
+  var mask = document.getElementById('wxMask');
+  var banner = document.getElementById('wxBanner');
+
+  function showWx(){ if(mask) mask.classList.add('show'); if(banner) banner.classList.add('show'); }
+  function hideWx(){ if(mask) mask.classList.remove('show'); }
+  if(isWeChat || isQQ){ showWx(); }
+
+  var ok1 = document.getElementById('wxMaskOk');
+  if(ok1) ok1.addEventListener('click', hideWx);
+  var ok2 = document.getElementById('wxKnow');
+  if(ok2) ok2.addEventListener('click', function(){ if(banner) banner.classList.remove('show'); });
+
+  var toast = document.getElementById('toast');
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  // 所有下载按钮：微信/QQ 内拦截并引导浏览器打开；其余环境提示已开始下载
+  var dlBtns = document.querySelectorAll('.js-dl');
+  for(var i=0;i<dlBtns.length;i++){
+    dlBtns[i].addEventListener('click', function(e){
+      if(isWeChat || isQQ){ e.preventDefault(); showWx(); return; }
+      showToast('已开始下载，可在通知栏或「下载管理」里查看');
+    });
+  }
+
+  // 复制本页链接
+  var copyBtn = document.getElementById('copyLink');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = location.href.split('#')[0];
+      function ok(){ showToast('本页链接已复制，可粘贴发给家长'); }
+      function fallback(){
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+          document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta); ok();
+        }catch(e){ showToast('请长按地址栏复制链接'); }
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(ok, fallback);
+      }else{ fallback(); }
+    });
+  }
+
+  // 读取同源官方包大小，更新文案（失败保留默认 44.0 MB）
+  try{
+    fetch('./../apk/xiaoshumiao.apk', { method:'HEAD' }).then(function(r){
+      var len = r.headers.get('Content-Length');
+      if(len){
+        var mb = Number(len)/1024/1024;
+        var el = document.getElementById('apkSize');
+        if(el) el.textContent = mb >= 1 ? ('安装包约 ' + mb.toFixed(1) + ' MB') : ('安装包约 ' + Math.round(Number(len)/1024) + ' KB');
+      }
+    }).catch(function(){});
+  }catch(e){}
+
+  // 原生 App 壳内：本页只提示“已安装”
+  if(isNative){
+    var card = document.getElementById('androidCard');
+    if(card){
+      card.innerHTML = '<div class="installed show"><div class="big">🌱</div><h2>你已经安装了小书苗</h2><p>直接返回使用即可。<br>如需更新，请让老师发送最新安装包覆盖安装。</p></div>';
+    }
+  }
+
+  // iOS 自动展开苹果引导
+  if(isIOS){
+    var det = document.querySelector('details.ios');
+    if(det) det.open = true;
+  }
+})();
+</script>
+</body>
+</html>
