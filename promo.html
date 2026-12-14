@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<title>小书苗 · 小学生语文每日素材积累</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+  :root{
+    --bg:#FBF5EA; --card:#FFFCF6; --ink:#3A342C; --sub:#8C7F6C; --faint:#B4A78F;
+    --red:#E4705B; --red-d:#C4573F; --red-soft:#FBE3DC;
+    --green:#6E7F52; --green-soft:#EAF0DF;
+    --yellow:#F3C860; --yellow-soft:#FBF0D2;
+    --purple:#C9B7E2; --purple-soft:#F0EAF8;
+    --line:#EBDEC8;
+  }
+  html,body{ background:var(--bg); }
+  body{
+    width:1080px; margin:0 auto;
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 8% 6%, rgba(243,200,96,.20) 0, rgba(243,200,96,0) 260px),
+      radial-gradient(circle at 94% 4%, rgba(201,183,226,.22) 0, rgba(201,183,226,0) 280px),
+      var(--bg);
+  }
+  .kai{ font-family:KaiTi,STKaiti,"楷体","Kaiti SC",serif; }
+  .wrap{ padding:0 56px; }
+
+  /* ============ 顶部品牌 ============ */
+  .hero{ position:relative; text-align:center; padding:74px 56px 40px; }
+  .hero .logo{
+    width:148px; height:148px; border-radius:36px; object-fit:cover;
+    box-shadow:0 18px 40px rgba(196,87,63,.30), 0 4px 10px rgba(58,52,44,.12);
+    border:6px solid #fff;
+  }
+  .hero h1{
+    font-size:108px; line-height:1.1; letter-spacing:10px; margin-top:22px;
+    color:var(--ink); text-indent:10px;
+  }
+  .hero .slogan{
+    display:inline-block; margin-top:14px; font-size:40px; font-weight:800;
+    color:var(--red-d); letter-spacing:2px;
+  }
+  .hero .slogan .hl{
+    background:linear-gradient(transparent 62%, var(--yellow) 62%);
+    padding:0 6px;
+  }
+  .hero .tags{ margin-top:26px; display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .hero .tags span{
+    font-size:25px; color:#7A6C58; background:var(--card); border:2px solid var(--line);
+    padding:9px 22px; border-radius:999px; box-shadow:0 3px 0 rgba(235,222,200,.7);
+  }
+  .hero .grade{
+    margin:26px auto 0; display:inline-block; font-size:27px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,var(--red),var(--red-d));
+    padding:12px 34px; border-radius:999px; letter-spacing:1px;
+    box-shadow:0 10px 24px rgba(196,87,63,.28);
+  }
+
+  /* ============ 痛点卡片 ============ */
+  .pain{ margin:18px 56px 0; background:var(--card); border:2px solid var(--line); border-radius:36px;
+    padding:40px 48px; text-align:center; box-shadow:0 14px 34px rgba(120,96,60,.10); position:relative; }
+  .pain .q{ font-size:44px; font-weight:800; line-height:1.45; color:var(--ink); }
+  .pain .q em{ font-style:normal; color:var(--red-d); }
+  .pain .a{ margin-top:18px; font-size:29px; line-height:1.7; color:var(--sub); }
+  .pain .a b{ color:var(--green); font-weight:800; white-space:nowrap; }
+
+  /* ============ 区块标题 ============ */
+  .sec-title{ text-align:center; margin:64px 0 34px; }
+  .sec-title h2{ font-size:52px; font-weight:800; letter-spacing:2px; }
+  .sec-title h2::before,.sec-title h2::after{
+    content:""; display:inline-block; width:46px; height:6px; border-radius:3px;
+    background:var(--yellow); vertical-align:middle; margin:0 22px 12px;
+  }
+  .sec-title p{ margin-top:12px; font-size:26px; color:var(--sub); letter-spacing:1px; }
+
+  /* ============ 卖点卡片 ============ */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:26px; padding:0 56px; }
+  .feat{
+    background:var(--card); border:2px solid var(--line); border-radius:30px; padding:30px 30px 28px;
+    display:flex; gap:22px; align-items:flex-start;
+    box-shadow:0 10px 26px rgba(120,96,60,.08);
+  }
+  .feat .ic{
+    flex:0 0 78px; width:78px; height:78px; border-radius:24px; display:flex;
+    align-items:center; justify-content:center; font-size:42px;
+  }
+  .feat h3{ font-size:32px; font-weight:800; line-height:1.3; margin-bottom:8px; }
+  .feat p{ font-size:24px; line-height:1.58; color:var(--sub); }
+  .c1 .ic{ background:var(--red-soft); } .c2 .ic{ background:var(--yellow-soft); }
+  .c3 .ic{ background:var(--purple-soft); } .c4 .ic{ background:var(--green-soft); }
+  .c5 .ic{ background:var(--yellow-soft); } .c6 .ic{ background:var(--red-soft); }
+  .c7 .ic{ background:var(--green-soft); } .c8 .ic{ background:var(--purple-soft); }
+
+  /* ============ 界面展示 ============ */
+  .phones{ display:flex; justify-content:center; gap:40px; padding:0 40px; }
+  .phone{ width:296px; }
+  .phone .frame{
+    background:#2E2A24; border-radius:46px; padding:11px;
+    box-shadow:0 26px 50px rgba(58,52,44,.28), 0 4px 12px rgba(58,52,44,.14);
+  }
+  .phone .screen{ border-radius:36px; overflow:hidden; background:var(--bg); }
+  .phone .screen img{ width:100%; display:block; }
+  .phone .cap{
+    margin-top:22px; text-align:center; font-size:26px; font-weight:800; color:var(--ink);
+    background:var(--card); border:2px solid var(--line); border-radius:30px; padding:14px 16px;
+  }
+  .phone .cap small{ display:block; font-size:20px; font-weight:400; color:var(--sub); margin-top:6px; white-space:nowrap; }
+
+  /* ============ 下载海报区 ============ */
+  .dl{
+    margin:66px 56px 0; border-radius:44px; padding:52px 56px 46px; text-align:center;
+    background:linear-gradient(160deg,#F28A73 0%,#E4705B 46%,#C4573F 100%);
+    box-shadow:0 30px 60px rgba(196,87,63,.34); position:relative; overflow:hidden;
+  }
+  .dl::before{ content:""; position:absolute; width:340px; height:340px; border-radius:50%;
+    background:rgba(255,255,255,.10); top:-150px; left:-120px; }
+  .dl::after{ content:""; position:absolute; width:300px; height:300px; border-radius:50%;
+    background:rgba(255,255,255,.08); bottom:-140px; right:-100px; }
+  .dl h2{ position:relative; font-size:56px; font-weight:800; color:#fff; letter-spacing:2px; }
+  .dl .sub{ position:relative; margin-top:14px; font-size:27px; color:#FFE9E2; }
+  .qr-row{ position:relative; display:flex; justify-content:center; align-items:stretch; gap:44px; margin-top:40px; }
+  .qr-box{
+    background:#fff; border-radius:30px; padding:26px 26px 22px; width:330px;
+    box-shadow:0 16px 34px rgba(120,40,25,.28);
+  }
+  .qr-box img{ width:278px; height:278px; display:block; border-radius:14px; }
+  .qr-box .qt{ margin-top:16px; font-size:28px; font-weight:800; color:var(--ink); }
+  .qr-box .qd{ margin-top:6px; font-size:22px; color:var(--sub); line-height:1.45; }
+  .qr-or{ align-self:center; font-size:30px; font-weight:800; color:#FFE9E2; }
+  .plat{ position:relative; display:flex; justify-content:center; gap:22px; margin-top:38px; }
+  .plat .p{
+    flex:1; max-width:430px; background:rgba(255,255,255,.16); border:2px solid rgba(255,255,255,.45);
+    border-radius:24px; padding:22px 26px; text-align:left; color:#fff;
+  }
+  .plat .p b{ font-size:28px; display:block; margin-bottom:8px; }
+  .plat .p span{ font-size:22px; line-height:1.5; color:#FFEFEA; }
+  .teacher{ position:relative; margin-top:34px; font-size:27px; font-weight:800; color:#fff; letter-spacing:1px; }
+  .priv{
+    position:relative; margin:22px auto 0; display:inline-block; font-size:23px; color:#7A5A3E;
+    background:#FFF6E6; border-radius:999px; padding:12px 28px;
+  }
+
+  /* ============ 底部 ============ */
+  .foot{ text-align:center; padding:54px 56px 60px; }
+  .foot .flogo{ display:flex; align-items:center; justify-content:center; gap:16px; }
+  .foot .flogo img{ width:64px; height:64px; border-radius:16px; }
+  .foot .flogo b{ font-size:44px; letter-spacing:4px; }
+  .foot .fs{ margin-top:16px; font-size:26px; color:var(--sub); }
+  .foot .fs2{ margin-top:10px; font-size:22px; color:var(--faint); }
+</style>
+</head>
+<body>
+
+  <!-- 顶部品牌 -->
+  <section class="hero">
+    <img class="logo" src="promo-assets/logo.png" alt="小书苗图标">
+    <h1 class="kai">小书苗</h1>
+    <div class="slogan">每天 <span class="hl">10 分钟</span>，语文积累看得见</div>
+    <div class="tags">
+      <span>五上 · 五下同步</span>
+      <span>范文精读</span>
+      <span>点句朗读</span>
+      <span>有声听书</span>
+      <span>打卡激励</span>
+    </div>
+    <div class="grade">专为五年级 / 四升五孩子打造</div>
+  </section>
+
+  <!-- 痛点 -->
+  <section class="pain">
+    <div class="q">作文没素材？好词记不住？<em>朗读没反馈？</em></div>
+    <div class="a">小书苗把「读 — 积 — 背 — 用」变成每天的小习惯，<b>孩子愿意坚持，家长看得见进步</b>。</div>
+  </section>
+
+  <!-- 八大卖点 -->
+  <div class="sec-title">
+    <h2 class="kai">为什么家长都选小书苗</h2>
+    <p>课内同步 · 课外拓展 · 朗读反馈 · 打卡激励，一套全搞定</p>
+  </div>
+  <section class="grid">
+    <div class="feat c1"><div class="ic">📖</div><div><h3>同步范文精读</h3><p>五上 48 篇、五下 16 篇，单元习作全覆盖；一类文 / 二类文星级标注，照着好作文积累。</p></div></div>
+    <div class="feat c2"><div class="ic">🔊</div><div><h3>点句朗读</h3><p>整篇、单句随时听，温柔女声逐句读，孩子跟着读、不卡壳，好词好句听得懂。</p></div></div>
+    <div class="feat c3"><div class="ic">🎤</div><div><h3>跟读小老师</h3><p>完整度、准确度、语速、流畅度四维评分；朗读录音只存本机，家长随时回放检查。</p></div></div>
+    <div class="feat c4"><div class="ic">✅</div><div><h3>防伪打卡</h3><p>听完、读完才算积累一句，阅读进度条自动记录，没读完的下次接着读，不做伪打卡。</p></div></div>
+    <div class="feat c5"><div class="ic">🌟</div><div><h3>贴纸激励</h3><p>66 枚 Q 版卡通贴纸，连续打卡解锁，每枚都有小惊喜，孩子越用越有动力。</p></div></div>
+    <div class="feat c6"><div class="ic">📚</div><div><h3>课外阅读听书</h3><p>快乐读书吧名著有声读，章节进度＋读后小测，听完读完真读懂，积累不跑偏。</p></div></div>
+    <div class="feat c7"><div class="ic">✍️</div><div><h3>素材积累本</h3><p>写人、写景、状物、口才晨读、成语歇后语，每天不重样；精选最多 5 条，嚼得烂、记得牢。</p></div></div>
+    <div class="feat c8"><div class="ic">🔒</div><div><h3>离线可用 · 数据本机</h3><p>不联网也能打卡学习；打卡、收藏与朗读录音只保存在手机里，不上传服务器。</p></div></div>
+  </section>
+
+  <!-- 真实界面 -->
+  <div class="sec-title">
+    <h2 class="kai">打开就是孩子喜欢的样子</h2>
+    <p>手账风大字界面 · 护眼配色 · 手机电脑都适配</p>
+  </div>
+  <section class="phones">
+    <div class="phone">
+      <div class="frame"><div class="screen"><img src="promo-assets/shot_essay.png" alt="范文精读与星级标注"></div></div>
+      <div class="cap">范文精读 · 星级标注<small>星级标注，方向更清楚</small></div>
+    </div>
+    <div class="phone">
+      <div class="frame"><div class="screen"><img src="promo-assets/shot_stamp.png" alt="打卡积累与贴纸解锁"></div></div>
+      <div class="cap">打卡积累 · 贴纸解锁<small>读够积够，贴纸马上来</small></div>
+    </div>
+    <div class="phone">
+      <div class="frame"><div class="screen"><img src="promo-assets/shot_book.png" alt="课外阅读有声听书"></div></div>
+      <div class="cap">课外听书 · 读后小测<small>名著听读，读后小测</small></div>
+    </div>
+  </section>
+
+  <!-- 下载海报区 -->
+  <section class="dl">
+    <h2 class="kai">扫码下载，今天就开始积累</h2>
+    <div class="sub">安卓手机扫码直接装 · 苹果手机扫码看图文教程</div>
+    <div class="qr-row">
+      <div class="qr-box">
+        <img src="promo-assets/qr_page.png" alt="下载页二维码">
+        <div class="qt">扫码进下载页</div>
+        <div class="qd">微信 / 相机扫一扫<br>安卓 · 苹果都能用</div>
+      </div>
+      <div class="qr-or">或</div>
+      <div class="qr-box">
+        <img src="promo-assets/qr_apk_main.png" alt="安卓高速下载二维码">
+        <div class="qt">安卓扫码直接下载</div>
+        <div class="qd">国内加速线路<br>约 44MB，安卓 5.1+</div>
+      </div>
+    </div>
+    <div class="plat">
+      <div class="p"><b>🤖 安卓手机</b><span>扫码下载 APK，点开即可安装；已装旧版直接覆盖，打卡记录和贴纸都保留。</span></div>
+      <div class="p"><b>🍎 苹果手机 / iPad</b><span>用 Safari 打开下载页，点「分享 → 添加到主屏幕」，像 App 一样全屏使用。</span></div>
+    </div>
+    <div class="teacher">朴朴老师 / 蟹老板 用心打造 · 恒行在线语文课堂</div>
+    <div class="priv">🔒 打卡、收藏与朗读录音仅保存在本机，不上传服务器</div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="foot">
+    <div class="flogo"><img src="promo-assets/logo.png" alt=""><b class="kai">小书苗</b></div>
+    <div class="fs">让每天的语文积累，都看得见</div>
+    <div class="fs2">五上 / 五下同步 · 持续更新 · 安装使用有问题，联系朴朴老师</div>
+  </footer>
+
+</body>
+</html>
