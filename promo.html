@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=1080">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>小书苗 · 小学生语文每日素材积累</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-font-smoothing:antialiased; }
@@ -149,6 +149,62 @@
   .foot .flogo b{ font-size:44px; letter-spacing:4px; }
   .foot .fs{ margin-top:16px; font-size:26px; color:var(--sub); }
   .foot .fs2{ margin-top:10px; font-size:22px; color:var(--faint); }
+
+  /* ============ 手机端响应式（≤760px，不影响 1080 长图导出） ============ */
+  @media (max-width:760px){
+    body{ width:100%; }
+    .wrap{ padding:0 20px; }
+    .hero{ padding:44px 20px 26px; }
+    .hero .logo{ width:96px; height:96px; border-radius:26px; border-width:4px; }
+    .hero h1{ font-size:64px; letter-spacing:6px; margin-top:16px; text-indent:6px; }
+    .hero .slogan{ font-size:22px; margin-top:10px; white-space:nowrap; }
+    .hero .tags{ gap:10px; margin-top:18px; }
+    .hero .tags span{ font-size:17px; padding:7px 15px; }
+    .hero .grade{ font-size:19px; padding:10px 24px; margin-top:20px; }
+
+    .pain{ margin:14px 16px 0; padding:26px 22px; border-radius:28px; }
+    .pain .q{ font-size:24px; line-height:1.55; }
+    .pain .a{ font-size:19px; line-height:1.75; margin-top:14px; }
+    .pain .a b{ white-space:normal; }
+
+    .sec-title{ margin:44px 0 24px; }
+    .sec-title h2{ font-size:28px; white-space:nowrap; }
+    .sec-title h2::before,.sec-title h2::after{ width:22px; margin:0 10px 7px; }
+    .sec-title p{ font-size:18px; margin-top:8px; }
+
+    .grid{ grid-template-columns:1fr; gap:16px; padding:0 16px; }
+    .feat{ padding:22px 20px; gap:16px; border-radius:24px; }
+    .feat .ic{ flex-basis:56px; width:56px; height:56px; border-radius:18px; font-size:30px; }
+    .feat h3{ font-size:24px; }
+    .feat p{ font-size:18px; line-height:1.6; }
+
+    .phones{ flex-direction:column; align-items:center; gap:28px; padding:0 16px; }
+    .phone{ width:252px; }
+    .phone .cap{ font-size:22px; padding:12px 14px; }
+    .phone .cap small{ font-size:17px; }
+
+    .dl{ margin:44px 16px 0; padding:36px 22px 32px; border-radius:32px; }
+    .dl h2{ font-size:34px; line-height:1.35; }
+    .dl .sub{ font-size:19px; margin-top:10px; line-height:1.6; }
+    .qr-row{ flex-direction:column; gap:18px; margin-top:28px; }
+    .qr-or{ font-size:22px; }
+    .qr-box{ width:100%; max-width:300px; padding:20px; }
+    .qr-box img{ width:100%; height:auto; }
+    .qr-box .qt{ font-size:24px; }
+    .qr-box .qd{ font-size:18px; }
+    .plat{ flex-direction:column; gap:14px; margin-top:26px; }
+    .plat .p{ max-width:none; padding:18px 20px; }
+    .plat .p b{ font-size:23px; }
+    .plat .p span{ font-size:18px; line-height:1.6; }
+    .teacher{ font-size:20px; margin-top:26px; line-height:1.6; }
+    .priv{ font-size:17px; padding:10px 18px; margin-top:18px; line-height:1.6; }
+
+    .foot{ padding:40px 20px 46px; }
+    .foot .flogo img{ width:52px; height:52px; }
+    .foot .flogo b{ font-size:34px; }
+    .foot .fs{ font-size:20px; }
+    .foot .fs2{ font-size:15px; line-height:1.8; }
+  }
 </style>
 </head>
 <body>
