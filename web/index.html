@@ -1471,6 +1471,175 @@ body.eye-on::after{content:"";position:fixed;inset:0;z-index:99998;pointer-event
 #xm-app .records-list .recrow{background:#FFFCF6;border:1px solid #EBDEC8;border-radius:13px;padding:10px 12px;margin:0}
 #xm-app .records-list .recrow audio{height:34px}
 #xm-app .records-empty{text-align:center;color:#A79A86;font-size:12px;line-height:1.9;padding:44px 20px}
+
+/* ============================================================
+   v1.6.0 样式补丁：防伪跟读 / 年级手账弹层 / 范文布局 / 书信 / 深色模式
+   ============================================================ */
+/* —— 深色模式开关（替换护眼）—— */
+#xm-app .dark-toggle{display:inline-flex;align-items:center;gap:5px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+#xm-app .dark-toggle.on{background:#3A3128;border-color:#5A4A36;color:#F3D9A8}
+#xm-app .top .dark-toggle{margin-left:auto;flex:0 0 auto}
+#xm-app .bhead-title .dark-toggle{flex:0 0 auto;white-space:nowrap;margin:0}
+
+/* —— 通用积累：待跟读徽标 + 跟读按钮（替代旧朗读按钮宽度规则）—— */
+#xm-app .gc-todo{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#9A6A2E;background:#FDF3E2;border:1px solid #F0D9A8;border-radius:7px;padding:2px 7px;white-space:nowrap}
+#xm-app .gencard .gc-btn.speech{flex:0 0 42%;background:#FDEEE9;border:1.5px solid #F0C4B8;color:#C4573F;font-weight:900}
+#xm-app .gencard .gc-btn.speech.done{background:#EAF3E2;border-color:#C9DDB0;color:#46602F}
+#xm-app .gencard .gc-btn[data-act="gen-collect"]{flex:1 1 0}
+
+/* —— 跟读评分弹窗：时长依据 / 达标与未达标 / 解锁提示 —— */
+#xm-app .sp-score.pass{background:linear-gradient(160deg,#EAF3E2,#FDF6EC);border-color:#C9DDB0}
+#xm-app .sp-score.fail{background:linear-gradient(160deg,#FDEEE9,#FDF6EC);border-color:#F0C4B8}
+#xm-app .sp-timehint{font-size:10.5px;line-height:1.6;color:#8A7A60;background:#FBF3E2;border:1px solid #EFE0C2;border-radius:10px;padding:7px 10px;margin:0 0 10px;text-align:center;font-weight:700}
+#xm-app .sp-timehint.ok{color:#46602F;background:#F1F7EA;border-color:#C9DDB0}
+#xm-app .sp-timehint.wait{color:#B4452F;background:#FDEEE9;border-color:#F0C4B8}
+#xm-app .sp-tipbox{font-size:12px;line-height:1.85;color:#9C4A38;background:#FDEEE9;border:1px solid #F0C4B8;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-weight:700}
+#xm-app .sp-unlock{font-size:11.5px;font-weight:900;text-align:center;border-radius:11px;padding:9px 12px;margin:0 0 12px;line-height:1.5}
+#xm-app .sp-unlock.ok{color:#46602F;background:#EAF3E2;border:1px solid #C9DDB0}
+#xm-app .sp-unlock.no{color:#B4452F;background:#FDEEE9;border:1px solid #F0C4B8}
+
+/* —— 读书吧：跟读入口锁定/解锁 —— */
+#xm-app .bk-speech-slot{margin:9px 0 2px}
+#xm-app .speech-entry.locked{border-style:solid;border-color:#E3D5B8;background:#F6EEDD;color:#9A8A68;cursor:default;font-weight:800;line-height:1.6}
+#xm-app .speech-entry.unlocked{border-style:solid;border-color:#EFC3B4;background:#FDEEE9;color:#C4573F}
+
+/* —— 打卡第1步：未达标“去选素材”置灰 + 进度条抖动 —— */
+#xm-app .stampbtn.locked{background:#E7DCC6!important;color:#9A8A68!important;box-shadow:none!important;cursor:not-allowed}
+#xm-app .readprog.shake,#xm-app .stampbtn.shake{animation:xmShake .55s ease 1}
+
+/* —— 年级选择：手账风自定义弹层（替换安卓原生 select）—— */
+#xm-app .volsel-btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #E3C9A0;background:#FFFDF7;color:#6E5334;border-radius:11px;padding:7px 13px;font-size:14px;font-weight:900;cursor:pointer;min-width:96px;justify-content:space-between}
+#xm-app .volsel-btn .vs-arrow{color:#C4573F;font-size:12px}
+#xm-app .vol-mask{position:fixed;inset:0;z-index:100001;background:rgba(58,52,44,.45);display:flex;align-items:flex-end;justify-content:center;animation:volFade .18s ease}
+@keyframes volFade{from{opacity:0}to{opacity:1}}
+#xm-app .vol-sheet{width:100%;max-width:480px;background:#FBF5EA;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(80,60,30,.28);animation:volUp .24s cubic-bezier(.2,.8,.2,1);max-height:78vh;display:flex;flex-direction:column}
+@keyframes volUp{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+#xm-app .vs-grab{width:42px;height:4px;border-radius:99px;background:#E3D3B8;margin:2px auto 8px;flex:0 0 auto}
+#xm-app .vs-head{display:flex;align-items:baseline;gap:10px;padding:4px 2px 10px;border-bottom:1px dashed #E7D8BC;flex:0 0 auto}
+#xm-app .vs-head b{font-size:17px;color:#3A342C;font-family:"KaiTi","STKaiti","楷体",serif}
+#xm-app .vs-head .vs-sub{flex:1;font-size:11px;color:#A39680}
+#xm-app .vs-x{flex:0 0 auto;width:30px;height:30px;border:0;border-radius:50%;background:#F4E9D4;color:#8A6A3C;font-size:13px;cursor:pointer}
+#xm-app .vs-list{overflow-y:auto;padding:6px 0 2px;-webkit-overflow-scrolling:touch}
+#xm-app .vol-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:transparent;padding:12px 8px;border-radius:14px;cursor:pointer;font-size:16px;color:#3A342C}
+#xm-app .vol-opt:active{background:#F4E9D4}
+#xm-app .vol-opt .vo-radio{flex:0 0 auto;width:21px;height:21px;border-radius:50%;border:2px solid #D3C2A0;display:grid;place-items:center;background:#FFFDF7}
+#xm-app .vol-opt .vo-radio i{width:11px;height:11px;border-radius:50%;background:transparent}
+#xm-app .vol-opt.on{background:#FDEEE9}
+#xm-app .vol-opt.on .vo-radio{border-color:#E4705B}
+#xm-app .vol-opt.on .vo-radio i{background:#E4705B}
+#xm-app .vol-opt.on .vo-name{color:#C4573F;font-weight:900}
+#xm-app .vol-opt .vo-name{flex:0 0 auto;font-weight:800}
+#xm-app .vol-opt .vo-tag{flex:1;font-size:11px;font-weight:800;color:#A79A86;background:#F1E9D8;border:1px solid #E3D5B8;border-radius:99px;padding:2px 9px;text-align:center}
+#xm-app .vol-opt .vo-check{flex:0 0 auto;color:#E4705B;font-weight:900;font-size:16px}
+#xm-app .vol-opt.disabled{opacity:.55;cursor:not-allowed}
+#xm-app .vol-opt.disabled:active{background:transparent}
+#xm-app .vol-opt.disabled .vo-name{color:#A79A86}
+
+/* —— 范文页：面包屑小字行带单元题目 —— */
+#xm-app .rstep-wrap{display:inline-flex;align-items:baseline;gap:7px;min-width:0;flex:1 1 auto;overflow:hidden}
+#xm-app .rstep-wrap .rstep{flex:0 0 auto}
+#xm-app .rstep-wrap .rtopic{font-size:11px;color:#9A6A2E;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#xm-app .rbar .rpill{flex:0 0 auto}
+
+/* —— 范文页：进入提示条（先听读再积累）—— */
+#xm-app .unit-guide{display:flex;align-items:flex-start;gap:8px;margin:2px 0 10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#FFF4E2,#FDEEE9);border:1.5px dashed #E8A45C;color:#8A5A1E;font-size:11.5px;line-height:1.7;font-weight:700}
+#xm-app .unit-guide .ug-ico{flex:0 0 auto;font-size:15px;line-height:1.4}
+#xm-app .unit-guide .ug-txt{flex:1;min-width:0}
+#xm-app .unit-guide .ug-x{flex:0 0 auto;width:24px;height:24px;border:0;border-radius:50%;background:rgba(228,112,91,.14);color:#C4573F;font-size:11px;cursor:pointer;line-height:1}
+
+/* —— 范文页：收紧顶部留白，与底部操作栏视觉平衡 —— */
+#xm-app .scroll.dual{padding-top:10px}
+#xm-app .scroll.dual .essayhead{margin:2px 0 8px}
+#xm-app .scroll.dual .essayhead h3{margin:3px 0 0}
+#xm-app .jump{margin:8px 0 4px}
+#xm-app .scroll.dual .coreline{margin:6px 0}
+#xm-app .scroll.dual .utask{margin:6px 0 10px}
+#xm-app .rnotetop .rtag-plain{background:#F4E9D4;color:#8A6A3C;border:1px solid #E7D8BC}
+
+/* —— 旁批布局修复：段标签独立成行，绝不压住原文首字 —— */
+#xm-app .annot-para-full{display:block;position:relative}
+#xm-app .annot-para-full .ap-tag{position:static;display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:8px;font-size:11px;font-weight:900;line-height:1.5}
+#xm-app .annot-para-full .rtext{padding-left:0!important}
+#xm-app .annot-para-full .rtext:first-of-type{margin-top:0}
+#xm-app .annot-line .al-quote{padding-left:30px}
+#xm-app .annot-line .al-no{top:5px}
+
+/* —— 书信等特殊文体格式 —— */
+#xm-app .rtext.lt-salute{text-indent:0;font-weight:900;letter-spacing:.5px}
+#xm-app .rtext.lt-greet,#xm-app .rtext.lt-body,#xm-app .rtext.lt-wish{text-indent:2em}
+#xm-app .rtext.lt-sign,#xm-app .rtext.lt-date{text-align:right;text-indent:0;font-weight:700}
+#xm-app .rtext.lt-sign{margin-top:6px}
+#xm-app .rtext.lt-date{margin-top:2px}
+
+/* ============================================================
+   暖深色模式（#xm-app.dark 作用域，不使用 invert 滤镜，保留品牌橙红与图片真实色）
+   ============================================================ */
+#xm-app.dark{color-scheme:dark;background:#1E1A15}
+#xm-app.dark body,#xm-app.dark{background:#1E1A15}
+#xm-app.dark .screen,#xm-app.dark .scr,#xm-app.dark .scroll,#xm-app.dark .scroll.dual{background:#1E1A15;color:#EFE4D0}
+#xm-app.dark .top,#xm-app.dark .rbar,#xm-app.dark .nav{background:#241F19;border-color:#3A3128}
+#xm-app.dark .nav .navitem,#xm-app.dark .nav button{color:#B9AC97}
+#xm-app.dark .nav .navitem.on{color:#F0A08A}
+#xm-app.dark .card,#xm-app.dark .rnote,#xm-app.dark .gencard,#xm-app.dark .unitcard,#xm-app.dark .essaypicker,#xm-app.dark .ideacard,#xm-app.dark .sec,#xm-app.dark .pk,#xm-app.dark .uq,#xm-app.dark .recrow,#xm-app.dark .stk-modal-grid .stk,#xm-app.dark .sp-metrics>div,#xm-app.dark .vol-sheet,#xm-app.dark .speech-sheet,#xm-app.dark .note-sheet,#xm-app.dark .sheet{background:#2C261E;border-color:#43392C;color:#EFE4D0}
+#xm-app.dark .rtext,#xm-app.dark .pkt,#xm-app.dark .gc-text,#xm-app.dark .sp-target,#xm-app.dark .sp-comment,#xm-app.dark .sp-tipbox,#xm-app.dark .annot-line .al-note,#xm-app.dark .utask,#xm-app.dark .coreline,#xm-app.dark .synctip,#xm-app.dark .genhero p,#xm-app.dark .inintro span{color:#E7DCC6}
+#xm-app.dark h1,#xm-app.dark h2,#xm-app.dark h3,#xm-app.dark h4,#xm-app.dark .rhi,#xm-app.dark .bhead-title h2,#xm-app.dark .essayhead h3,#xm-app.dark .vs-head b,#xm-app.dark .records-head h2{color:#F4EAD8}
+#xm-app.dark .rstep,#xm-app.dark .rstep-wrap .rstep,#xm-app.dark .glab,#xm-app.dark .volcount,#xm-app.dark .rlen,#xm-app.dark .sp-verdict,#xm-app.dark .sp-timehint,#xm-app.dark .sp-interim,#xm-app.dark .sp-metrics span,#xm-app.dark .gc-grade,#xm-app.dark .gc-scene,#xm-app.dark .pkn,#xm-app.dark .pkc,#xm-app.dark .uptxt,#xm-app.dark .pickinfo span{color:#B9AC97}
+#xm-app.dark .rtopic,#xm-app.dark .rstep-wrap .rtopic{color:#E0B37A}
+#xm-app.dark .rpill,#xm-app.dark .etag2,#xm-app.dark .elevel,#xm-app.dark .rtag,#xm-app.dark .gc-kind,#xm-app.dark .pkk,#xm-app.dark .uptag,#xm-app.dark .bkind{background:#3A3128;color:#E8C99B;border-color:#4A3F30}
+#xm-app.dark .jump button,#xm-app.dark .wsel,#xm-app.dark .wchip,#xm-app.dark .gengradebar button,#xm-app.dark .scenepickchips button,#xm-app.dark .bigseg button,#xm-app.dark .kdg,#xm-app.dark .kvs,#xm-app.dark .acats .acat,#xm-app.dark .volsel-btn{background:#332C22;color:#D8C9AE;border-color:#4A3F30}
+#xm-app.dark .jump button.on,#xm-app.dark .wsel.sel,#xm-app.dark .gengradebar button.on,#xm-app.dark .scenepickchips button.on,#xm-app.dark .bigseg button.on,#xm-app.dark .kdg.on,#xm-app.dark .kvs.on{background:#C4573F;border-color:#C4573F;color:#FFF4E6}
+#xm-app.dark .stampbtn,#xm-app.dark .cta,#xm-app.dark .sp-start,#xm-app.dark .sp-acts .cta{background:linear-gradient(135deg,#E8836B,#D25C44);color:#FFF6EC}
+#xm-app.dark .stampbtn.locked{background:#3A3128!important;color:#8C7F6C!important}
+#xm-app.dark .sp-acts .ghost,#xm-app.dark .sp-x,#xm-app.dark .vs-x,#xm-app.dark .ug-x{background:#3A3128;color:#D8C9AE}
+#xm-app.dark .sp-score{background:linear-gradient(160deg,#33291F,#2C261E);border-color:#4A3F30}
+#xm-app.dark .sp-score.pass{background:linear-gradient(160deg,#2C3324,#2C261E);border-color:#4A5A38}
+#xm-app.dark .sp-score.fail{background:linear-gradient(160deg,#3A2620,#2C261E);border-color:#5A3830}
+#xm-app.dark .sp-stars{color:#5A4E3A}
+#xm-app.dark .sp-timehint,#xm-app.dark .sp-comment{background:#332C22;border-color:#4A3F30;color:#C9BCA4}
+#xm-app.dark .sp-timehint.ok,#xm-app.dark .sp-unlock.ok{background:#2C3324;border-color:#4A5A38;color:#BFD6A0}
+#xm-app.dark .sp-timehint.wait,#xm-app.dark .sp-tipbox,#xm-app.dark .sp-unlock.no{background:#3A2620;border-color:#5A3830;color:#F0A48E}
+#xm-app.dark .sp-target{background:#332C22;border-color:#4A3F30;color:#E7DCC6}
+#xm-app.dark .sp-vol{background:#3A3128}
+#xm-app.dark .sp-stopbtn{background:#EFE4D0;color:#2A241C}
+#xm-app.dark .speech-entry{background:#332C22;border-color:#6A5636;color:#E0B37A}
+#xm-app.dark .speech-entry.locked{background:#2C261E;border-color:#4A3F30;color:#9A8C75}
+#xm-app.dark .speech-entry.unlocked{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .unit-guide{background:linear-gradient(135deg,#3A2E1C,#3A2620);border-color:#8A6A3C;color:#E8C99B}
+#xm-app.dark .vol-mask{background:rgba(10,8,6,.6)}
+#xm-app.dark .vol-sheet{background:#2A241C}
+#xm-app.dark .vol-opt{color:#E7DCC6}
+#xm-app.dark .vol-opt:active{background:#3A3128}
+#xm-app.dark .vol-opt .vo-radio{background:#332C22;border-color:#6A5A40}
+#xm-app.dark .vol-opt.on{background:#3A2620}
+#xm-app.dark .vol-opt .vo-tag{background:#3A3128;border-color:#4A3F30;color:#B9AC97}
+#xm-app.dark .annot-para-full .ap-tag{background:#3A3128;color:#E8C99B}
+#xm-app.dark .annot-line .al-quote{background:#332C22;border-color:#4A3F30;color:#E7DCC6}
+#xm-app.dark .annot-line .al-note{background:#2C261E;border-color:#43392C}
+#xm-app.dark .tts-sent{color:inherit}
+#xm-app.dark .tts-sent.playing,#xm-app.dark .tts-sent.active{background:#4A3328;color:#F4C9B8;border-radius:6px}
+#xm-app.dark input,#xm-app.dark textarea,#xm-app.dark select{background:#332C22;color:#EFE4D0;border-color:#4A3F30}
+#xm-app.dark audio{filter:invert(.9) hue-rotate(180deg)}
+#xm-app.dark .pickbar,#xm-app.dark .tts-bar,#xm-app.dark .playerbar{background:#241F19;border-top-color:#3A3128}
+#xm-app.dark .gatehint.gateok{background:#2C3324;color:#BFD6A0;border-color:#4A5A38}
+#xm-app.dark .gatehint.gatewait{background:#3A2E1C;color:#E8C99B;border-color:#6A5636}
+#xm-app.dark .readprog{background:#332C22;border-color:#4A3F30}
+#xm-app.dark .readprog .rp-bar{background:#3A3128}
+#xm-app.dark .readprog .rp-bar i{background:linear-gradient(90deg,#E8A45C,#E4705B)}
+#xm-app.dark .gencard.is-read{background:linear-gradient(180deg,#2C3324,#2C261E);border-color:#4A5A38}
+#xm-app.dark .gc-read{background:#2C3324;border-color:#4A5A38;color:#BFD6A0}
+#xm-app.dark .gc-btn.locked{background:#332C22;border-color:#4A3F30;color:#8C7F6C}
+#xm-app.dark .gc-btn.speech{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .gc-btn.speech.done{background:#2C3324;border-color:#4A5A38;color:#BFD6A0}
+#xm-app.dark .dark-toggle{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .dark-toggle.on{background:#E8A45C;border-color:#E8A45C;color:#2A241C}
+/* 深色模式下原生控件与滚动条 */
+#xm-app.dark{color-scheme:dark}
+#xm-app.dark ::-webkit-scrollbar{width:8px;height:8px}
+#xm-app.dark ::-webkit-scrollbar-thumb{background:#4A3F30;border-radius:99px}
+#xm-app.dark ::-webkit-scrollbar-track{background:transparent}
+@media (prefers-color-scheme:dark){
+  #xm-app.dark .screen,#xm-app.dark .scroll,#xm-app.dark .scr{background:#1E1A15}
+}
 #xm-app .records-empty .big{font-size:42px;display:block;margin-bottom:10px}
 #xm-app .rec-more{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:11px;border-radius:12px;border:1.5px dashed #D9B98A;background:#FDF8EE;color:#9A6A2E;font-size:12.5px;font-weight:900;cursor:pointer}
 #xm-app .rec-more:active{transform:scale(.98)}
@@ -1483,6 +1652,325 @@ body.eye-on::after{content:"";position:fixed;inset:0;z-index:99998;pointer-event
 #xm-app .speech-sheet .sp-foot{flex:0 0 auto;padding:12px 18px calc(16px + env(safe-area-inset-bottom));background:#FFFCF6;border-top:1px solid #F0E4CE;box-shadow:0 -8px 20px -14px rgba(120,90,40,.45)}
 #xm-app .speech-sheet .sp-foot .sp-start,#xm-app .speech-sheet .sp-foot .sp-stopbtn{margin:0;width:100%}
 #xm-app .speech-sheet .sp-foot .sp-acts{margin-top:0}
+
+/* ============================================================
+   深色模式精修 v1.6.0：按全页对比度审计补齐局部浅色组件
+   （首页便签/印章/最近素材、通用积累场景条、范文下拉与荧光词、
+    素材本统计与筛选、贴纸册卡片、精读开关、弹层置灰等）
+   ============================================================ */
+/* 首页：便签卡、星期签、印章周、最近素材、空状态、logo、小字 */
+#xm-app.dark .note{background:#2C261E;border-color:#43392C;box-shadow:0 16px 26px -22px rgba(0,0,0,.75)}
+#xm-app.dark .quote{color:#E7DCC6}
+#xm-app.dark .tag{color:#C9B489;border-bottom-color:#5A4A30}
+#xm-app.dark .src{color:#B9AC97}
+#xm-app.dark .tape{background:rgba(232,164,92,.5)}
+#xm-app.dark .ministamp{background:#3A2E22;border-color:rgba(232,131,107,.6);color:#F0A48E}
+#xm-app.dark .ministamp span{color:#D89A86}
+#xm-app.dark .date i{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .st.on{background:#3A2E1C;border-color:#8A6A3C;color:#E8C99B;box-shadow:inset 0 0 0 2px #2C261E}
+#xm-app.dark .st.off{background:#2C261E;border-color:#4A3F30;color:#7A6E5C}
+#xm-app.dark .st.now{background:#3A2620;border-color:#D25C44;color:#F0A48E}
+#xm-app.dark .foot{color:#9A8C75}
+#xm-app.dark .mark{background:linear-gradient(135deg,#E8836B,#D25C44)}
+#xm-app.dark .linkmore{color:#C9B489}
+#xm-app.dark .rrow{background:#2C261E;border-color:#43392C}
+#xm-app.dark .rrow .rk{background:#3A3128;color:#E0B37A}
+#xm-app.dark .rrow .rt{color:#E7DCC6}
+#xm-app.dark .rrow .rd{color:#9A8C75}
+#xm-app.dark .recentempty{background:rgba(44,38,30,.72);border-color:#4A3F30}
+#xm-app.dark .recentempty p{color:#B9AC97}
+#xm-app.dark .recentempty .re-ico{background:#3A3128;color:#E0B37A}
+#xm-app.dark .re-go{background:linear-gradient(135deg,#E8836B,#D25C44);color:#FFF6EC}
+/* 通用积累：hero 标题、场景分类条、场景/待读标签、锁定按钮文字 */
+#xm-app.dark .genhero h3{color:#F0A08A}
+#xm-app.dark .genscene button{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .genscene button.on{background:#C4573F;border-color:#C4573F;color:#FFF4E6}
+#xm-app.dark [data-act="gen-scene"]{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark [data-act="gen-scene"].on{background:#C4573F;border-color:#C4573F;color:#FFF4E6}
+#xm-app.dark .gc-scene{background:#3A3128;color:#E0B37A}
+#xm-app.dark .gc-todo{background:#3A2E1C;border-color:#6A5636;color:#E8C99B}
+#xm-app.dark .gc-btn.locked,#xm-app.dark .gc-btn.primary.locked{color:#9C907C}
+/* 范文页 / 打卡：底部信息标题、习作要求卡、荧光高亮词、选中句 */
+#xm-app.dark .pickinfo b{color:#F4EAD8}
+#xm-app.dark .utask{background:rgba(58,46,28,.5);border-color:#6A5636;color:#D8C9AE}
+#xm-app.dark .utask b{color:#E8C99B}
+#xm-app.dark .rtext .hl,#xm-app.dark .quote .hl{
+  background:linear-gradient(transparent 56%,rgba(240,196,96,.92) 56%,rgba(240,196,96,.92) 90%,transparent 90%);
+  color:#2A241C;font-weight:800}
+#xm-app.dark .rtext .hl-word{
+  background:linear-gradient(transparent 57%,rgba(240,196,96,.85) 57%,rgba(240,196,96,.85) 92%,transparent 92%);
+  color:#2A241C;font-weight:800}
+#xm-app.dark .rtext .hl-sent .hl-word{
+  background:linear-gradient(transparent 58%,rgba(247,214,120,.95) 58%,rgba(247,214,120,.95) 94%,transparent 94%)}
+#xm-app.dark .rtext .hl-sent{text-decoration-color:#E8A45C}
+#xm-app.dark .w.sel{background:linear-gradient(transparent 44%,rgba(232,164,92,.42) 44%);color:#F4EAD8}
+/* 范文选择器下拉面板 */
+#xm-app.dark .ep-panel{background:#2A241C;border-color:#4A3F30;box-shadow:0 18px 42px -16px rgba(0,0,0,.75)}
+#xm-app.dark .ep-opt:active{background:#3A3128}
+#xm-app.dark .ep-opt.on{background:#3A2620}
+#xm-app.dark .ep-no{background:#3A3128;color:#E0B37A}
+#xm-app.dark .ep-opt.on .ep-no{background:#C4573F;color:#fff}
+#xm-app.dark .ep-ti{color:#EFE4D0}
+#xm-app.dark .ep-tag{background:#3A3128;color:#C9B489}
+#xm-app.dark .ep-ck{color:#F0A48E}
+#xm-app.dark .ep-stars{color:#E8A42C}
+/* 逐句精读 / 重点标注 开关 */
+#xm-app.dark .annottoggle,#xm-app.dark .marktoggle{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .annottoggle.on,#xm-app.dark .marktoggle.on{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .marktoggle .mt-dot{background:#5A4E3A}
+#xm-app.dark .marktoggle.on .mt-dot{background:#E4705B}
+/* 核心立意 */
+#xm-app.dark .core-txt{color:#F0A48E}
+/* 素材本：标题、三格统计、筛选条、形态 chips、数据管理、添加按钮、朗读记录 */
+#xm-app.dark .bhead p,#xm-app.dark .bhead-sub{color:#B9AC97}
+#xm-app.dark .bstat div{background:#2C261E;border-color:#43392C}
+#xm-app.dark .bstat b{color:#F4EAD8}
+#xm-app.dark .bstat span{color:#B9AC97}
+#xm-app.dark .filterbtn{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .filterbtn .fbadge{box-shadow:0 0 0 2px #2C261E}
+#xm-app.dark .kchip{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .kchip em{background:#3A3128;color:#C9B489}
+#xm-app.dark .kchip.on{background:#C4573F;border-color:#C4573F;color:#FFF4E6}
+#xm-app.dark .kchip.on em{background:rgba(255,255,255,.22);color:#F3E6CC}
+#xm-app.dark .dc-btn{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .dc-btn.danger{background:#3A2620;border-color:#5A3830;color:#F0A48E}
+#xm-app.dark .dc-head b{color:#F4EAD8}
+#xm-app.dark .dc-head span{color:#B9AC97}
+#xm-app.dark .addmat-entry{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .reclist-h{color:#B9AC97}
+#xm-app.dark .reclist-h b{color:#F0A48E}
+#xm-app.dark .recwarn{color:#9A8C75}
+#xm-app.dark .rec-del{color:#B9AC97}
+#xm-app.dark .fresult b,#xm-app.dark .mlist b{color:#F4EAD8}
+/* 打卡第二步：素材选择卡、场景 chips、筛选弹层 chips */
+#xm-app.dark .pbody{background:#2C261E;border-color:#43392C}
+#xm-app.dark .ptext{color:#E7DCC6}
+#xm-app.dark .dot{background:#332C22;border-color:#6A5A40}
+#xm-app.dark .pick input:checked + .pbody{background:#3A2620;border-color:#D25C44}
+#xm-app.dark .scn,#xm-app.dark .fchip-btn{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .scn.on,#xm-app.dark .fchip-btn.on{background:#C4573F;border-color:#C4573F;color:#FFF4E6}
+#xm-app.dark .fchip-btn em{background:#3A3128;color:#C9B489}
+/* 贴纸册：分类头、贴纸卡、稀有度标签、锁徽标、进度胶囊 */
+#xm-app.dark .cs-top{color:#E7DCC6}
+#xm-app.dark .cs-top b{color:#F4EAD8}
+#xm-app.dark .cs-top span{color:#F0A48E}
+#xm-app.dark button.stk{background:#2C261E;border-color:#43392C}
+#xm-app.dark .stk.locked{background:#2A241C;border-color:#43392C}
+#xm-app.dark .stk b{color:#E7DCC6}
+#xm-app.dark .stk.locked b{color:#9A8C75}
+#xm-app.dark .stk .stk-sub{color:#B9AC97}
+#xm-app.dark .stk.locked .stk-sub{color:#8C7F6C}
+#xm-app.dark .stk .stk-rar.r-common{background:#3A3128;color:#C9B489}
+#xm-app.dark .stk .stk-rar.r-rare{background:#3A2E44;color:#C9B4E8}
+#xm-app.dark .stk .stk-rar.r-epic{background:linear-gradient(135deg,#C9962F,#C4573F);color:#FFF6EC}
+#xm-app.dark .stk .stk-badge.lock{background:#3A3128;color:#B9AC97}
+#xm-app.dark .stk .stk-badge.done{background:#4A5A38;color:#D8E8C0}
+#xm-app.dark .cnt{background:#3A2E1C;color:#E8C99B}
+/* 年级弹层：置灰项保持可辨但明确弱化 */
+#xm-app.dark .vol-opt.disabled{opacity:.72}
+#xm-app.dark .vol-opt.disabled .vo-name{color:#9C907C}
+/* 顶部安装条 panel（手机端精简为一条；浏览器/PWA 深色化，原生壳整体隐藏避免白条孤×） */
+body #xm-app.dark .panel{background:#241F19;border-bottom-color:#3A3128;box-shadow:0 8px 18px -14px rgba(0,0,0,.85)}
+body.xm-native #xm-app .panel{display:none!important}
+/* 范文选择器触发钮（当前范文） */
+#xm-app.dark .ep-trigger{background:linear-gradient(120deg,#332C22,#2C261E);border-color:#4A3F30}
+#xm-app.dark .ep-cur b{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .ep-cur .ep-title{color:#EFE4D0}
+/* 课外阅读：年级 hero、上下册分段、名著/绘本书卡、课外提示 */
+#xm-app.dark .kdhero{background:linear-gradient(135deg,#3A2E1C,#3A2620);border-color:#6A5636}
+#xm-app.dark .kdhero.jh{background:linear-gradient(135deg,#2E2A3A,#2C261E);border-color:#4A4460}
+#xm-app.dark .kdhero h3{color:#F4EAD8}
+#xm-app.dark .kdhero p{color:#D8C9AE}
+#xm-app.dark .kdvolseg{background:#332C22}
+#xm-app.dark .kdvolseg .kvs{color:#B9AC97}
+#xm-app.dark .kdvolseg .kvs.on{background:#C4573F;color:#FFF4E6;box-shadow:none}
+#xm-app.dark .kdvolseg.jh .kvs.on{background:#6A5FA0;color:#FFF}
+#xm-app.dark .kbook{background:#2C261E;border-color:#43392C}
+#xm-app.dark .kinfo > b{color:#F4EAD8}
+#xm-app.dark .kdao{color:#C9BCA4}
+#xm-app.dark .ktask{color:#B9AC97}
+#xm-app.dark .ugenre{color:#B9AC97}
+#xm-app.dark .uno{background:#3A3128;color:#E0B37A}
+#xm-app.dark .kreadbtn{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .book{background:#2C261E;border-color:#43392C;color:#EFE4D0}
+#xm-app.dark .binfo b{color:#F4EAD8}
+#xm-app.dark .umeta{color:#B9AC97}
+#xm-app.dark .ustat{color:#9A8C75}
+#xm-app.dark .ustat.done{background:#2C3324;color:#BFD6A0}
+#xm-app.dark .outtip{background:rgba(44,38,30,.72);border-color:#4A3F30;color:#C9BCA4}
+#xm-app.dark .outtip b{color:#F4EAD8}
+/* 读书吧阅读器：书头、章节 chips、听读进度、章节标题、小测卡与选项、完成栏 */
+#xm-app.dark .bkhero{background:linear-gradient(140deg,#3A2E1C,#2C261E 70%);border-color:#6A5636}
+#xm-app.dark .bkhero .bk-kicker{color:#C9B489}
+#xm-app.dark .bkhero h2{color:#F4EAD8}
+#xm-app.dark .bkhero .bk-author{color:#B9AC97}
+#xm-app.dark .bkhero p{color:#D8C9AE}
+#xm-app.dark .bkchip{background:#2C261E;border-color:#43392C;color:#D8C9AE}
+#xm-app.dark .bkchip .bk-ck{background:#3A3128;color:#C9B489}
+#xm-app.dark .bkchip.on{background:#3A2620;border-color:#D25C44;color:#F0A48E}
+#xm-app.dark .bkchip.done .bk-ck{background:#4A5A38;color:#D8E8C0}
+#xm-app.dark .bkprog{background:#332C22;border-color:#6A5636;color:#D8C9AE}
+#xm-app.dark .bkprog .bk-track{background:#3A3128}
+#xm-app.dark .bkprog .bk-need{color:#B9AC97}
+#xm-app.dark .bkchap-title{color:#F4EAD8}
+#xm-app.dark .bkquiz{background:#2C261E;border-color:#43392C}
+#xm-app.dark .bkquiz .bq-head b{color:#F4EAD8}
+#xm-app.dark .bkquiz .bq-head span{color:#B9AC97}
+#xm-app.dark .qitem{border-top-color:#3A3128}
+#xm-app.dark .qq{color:#EFE4D0}
+#xm-app.dark .qopt{background:#332C22;border-color:#4A3F30;color:#E7DCC6}
+#xm-app.dark .qopt .qo-letter{background:#3A3128;color:#D8C9AE}
+#xm-app.dark .qopt.picked{background:#3A2620;border-color:#D25C44}
+#xm-app.dark .qopt.right{background:#2C3324;border-color:#4A5A38;color:#CDE0B0}
+#xm-app.dark .qopt.right .qo-letter{background:#4A5A38;color:#D8E8C0}
+#xm-app.dark .qopt.wrong{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .bkdonebar .bk-doneinfo{color:#B9AC97}
+#xm-app.dark .bkdonebar .bk-doneinfo b{color:#F4EAD8}
+/* 贴纸册：计数胶囊、21 天连续卡、分类计数、分类说明、进度条 */
+#xm-app.dark .abhead .cnt{background:#3A2E1C;border-color:#6A5636;color:#E8C99B}
+#xm-app.dark .streak{background:#2C261E;border-color:#43392C}
+#xm-app.dark .streak .sl{color:#B9AC97}
+#xm-app.dark .sdots i{background:#3A3128}
+#xm-app.dark .sdots i.on{background:#E4705B}
+#xm-app.dark .sdots i.now{background:#F3C860}
+#xm-app.dark .acat em{background:#3A3128;color:#C9B489}
+#xm-app.dark .catsum p{color:#B9AC97}
+#xm-app.dark .catbar{background:#3A3128}
+/* 素材本：数据管理卡、三格统计、提示、清空确认 */
+#xm-app.dark .datacard{background:linear-gradient(160deg,#2C261E,#2A241C);border-color:#43392C}
+#xm-app.dark .dc-stats span{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .dc-stats b{color:#F0A48E}
+#xm-app.dark .dc-tip{color:#B9AC97}
+#xm-app.dark .dc-confirm{background:#3A2620;border-color:#7A4638}
+#xm-app.dark .dc-confirm span{color:#F0A48E}
+/* 课外阅读：本册读法卡、必读/选读标签、分区计数、底部说明 */
+#xm-app.dark .kdmethod{background:rgba(44,38,30,.8);border-color:#4A3F30}
+#xm-app.dark .kdmethod b{background:#3A2620;color:#F0A48E}
+#xm-app.dark .kdmethod span{color:#D8C9AE}
+#xm-app.dark .kdtag.must{color:#F0A48E;background:#3A2620;border-color:#7A4638}
+#xm-app.dark .kdtag.opt{color:#CDE0B0;background:#2C3324;border-color:#4A5A38}
+#xm-app.dark .kdsec b{color:#B9AC97}
+#xm-app.dark .kdnote{background:#332C22;color:#B9AC97}
+/* 贴纸册：连续天数主数字 */
+#xm-app.dark .streak .sl b{color:#F4EAD8}
+/* 对比度微调：未点亮周印章、锁定贴纸副文案 */
+#xm-app.dark .st.off{color:#9C907C}
+#xm-app.dark .stk.locked .stk-sub{color:#9C907C}
+
+/* ============ 深色精修第三批：渐变卡背景 / 思路赏析 / 筛选抽屉 / 荧光词 / 主按钮 ============ */
+/* 课内单元卡 .unit（此前深色块误写成不存在的 .unitcard，导致课内列表仍是白底） */
+#xm-app.dark .unit{background:#2C261E;border-color:#43392C;color:#EFE4D0}
+#xm-app.dark .unit b{color:#F4EAD8}
+#xm-app.dark .unit:hover{border-color:#5A4E3A}
+#xm-app.dark .unit .vs-arrow{color:#9A8C75}
+/* 浅色渐变卡片容器补深色背景（此前只改了文字、漏了背景，造成浅底浅字） */
+#xm-app.dark .genhero{background:linear-gradient(150deg,#3A2620,#2C261E);border-color:#7A4638}
+#xm-app.dark .coreline{background:linear-gradient(120deg,#3A2620,#332C22);border-color:#7A4638}
+#xm-app.dark .emptybook{background:linear-gradient(180deg,#2C261E,#2A241C);border-color:#43392C}
+#xm-app.dark .emptybook b{color:#F4EAD8}
+#xm-app.dark .emptybook p{color:#B9AC97}
+#xm-app.dark .emptybook .eb-ico{background:#3A3128;color:#E0B37A}
+#xm-app.dark .catsum{background:linear-gradient(135deg,#332C22,#2C261E);border-color:#43392C}
+#xm-app.dark .catsum .cs-top{color:#EFE4D0}
+#xm-app.dark .catsum .cs-top b{color:#F4EAD8}
+#xm-app.dark .catsum .cs-top span{color:#F0A48E}
+#xm-app.dark .inintro{background:linear-gradient(135deg,#332C22,#2C261E);border-color:#4A3F30}
+#xm-app.dark .unitpicktip{background:linear-gradient(120deg,#3A2620,#332C22);border-color:#7A4638;color:#E7DCC6}
+#xm-app.dark .kdentry{background:linear-gradient(120deg,#332C22,#2C261E);border-color:#4A3F30}
+#xm-app.dark .ttsbar{background:linear-gradient(135deg,#3A2620,#2C261E 60%);border-color:#7A4638}
+#xm-app.dark .speech-score{background:linear-gradient(160deg,#3A2620,#2C261E);border-color:#7A4638}
+#xm-app.dark .apprcard{background:linear-gradient(160deg,#3A2620,#2C261E);border-color:#7A4638;color:#E7DCC6}
+/* 贴纸册底部提示/规则卡、进度轨道、备份入口 */
+#xm-app.dark .albumtip,#xm-app.dark .rule{background:rgba(44,38,30,.72);border-color:#4A3F30;color:#C9BCA4}
+#xm-app.dark .albumtip b{color:#F0A48E}
+#xm-app.dark .rule b{color:#F4EAD8}
+#xm-app.dark .abprog{background:#3A3128}
+#xm-app.dark .reset{color:#9A8C75}
+/* 思路卡：标题、审题选材标签、正文、内嵌结构/写法块、序号、步骤标题 */
+#xm-app.dark .ideacard .cardhead h3{color:#E8C99B}
+#xm-app.dark .idea-row p{color:#D8C9AE}
+#xm-app.dark .idea-row b{background:#5E7442;color:#F4F8EC}
+#xm-app.dark .idea-struct,#xm-app.dark .idea-write{background:rgba(255,255,255,.045);border-color:#43503A}
+#xm-app.dark .structtitle{color:#CDE0B0}
+#xm-app.dark .snum{background:#4A5A38;color:#D8E8C0}
+#xm-app.dark .structitem b{color:#E8C99B}
+#xm-app.dark .structitem p{color:#C9BCA4}
+#xm-app.dark .writeitem{color:#D8C9AE}
+/* 赏析卡 */
+#xm-app.dark .appr-row p{color:#D8C9AE}
+#xm-app.dark .appr-row b{background:#A85A72;color:#FDEEF2}
+/* 筛选抽屉：标题、分组标签、场景 chips、年级分段、底部按钮 */
+#xm-app.dark .filter-sheet .fs-title{color:#F4EAD8}
+#xm-app.dark .filter-sheet .fs-glab{color:#D8B87A}
+#xm-app.dark .filter-sheet .fchip-btn{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+#xm-app.dark .filter-sheet .fchip-btn em{background:#3A3128;color:#C9B489}
+#xm-app.dark .filter-sheet .fchip-btn.on{background:#C4573F;border-color:#C4573F;color:#fff}
+#xm-app.dark .filter-sheet .fchip-btn.on em{background:rgba(255,255,255,.25);color:#fff}
+#xm-app.dark .filter-sheet .fs-seg{background:#332C22}
+#xm-app.dark .filter-sheet .fs-seg button{color:#B9AC97}
+#xm-app.dark .filter-sheet .fs-seg button.on{background:#3A2620;color:#F0A48E}
+#xm-app.dark .filter-sheet .fs-foot{border-top-color:#4A3F30}
+#xm-app.dark .filter-sheet .ghost{background:#332C22;border-color:#4A3F30;color:#D8C9AE}
+/* 通用跟读弹窗提示条 */
+#xm-app.dark .sp-tip{background:#332C22;border-color:#6A5636;color:#D8C9AE}
+/* 荧光词/高亮：整块亮金底 + 深棕字，跨行用 clone 保证每段都有底色、不断裂 */
+#xm-app.dark .rtext .hl-word,#xm-app.dark .quote .hl-word,
+#xm-app.dark .rtext .hl,#xm-app.dark .quote .hl{
+  background:linear-gradient(180deg,#F4CE7E,#E8B45A);
+  color:#2A241C;font-weight:800;border-radius:3px;padding:0 3px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+#xm-app.dark .rtext .hl-sent .hl-word{background:linear-gradient(180deg,#F7D98E,#EFC06A)}
+#xm-app.dark .tts-sent.tts-cur .hl-word,#xm-app.dark .tts-sent.tts-cur .hl{color:#2A241C}
+/* 难度星级徽章：深金底，未点亮星用暗金，保证可见 */
+#xm-app.dark .star-badge{background:linear-gradient(135deg,#3A2E1C,#33291F);border-color:#6A5636;color:#E8C99B}
+#xm-app.dark .star-badge .sb-stars{color:#F2C879}
+#xm-app.dark .star-badge .sb-stars .off{color:#6A5A3A}
+#xm-app.dark .star-badge.s5{background:linear-gradient(135deg,#4A3A1C,#3A2E1C);border-color:#8A6A3C;color:#F2C879}
+/* 品牌主按钮深色下加深一档，白字更清楚；锁定/禁用态保持置灰不被染橙 */
+#xm-app.dark .cta,#xm-app.dark .re-go,#xm-app.dark .bklisten,
+#xm-app.dark .sp-start,#xm-app.dark .tts-playbtn,#xm-app.dark .pwa-install-btn,
+#xm-app.dark .stampbtn:not(.locked):not([disabled]):not([aria-disabled="true"]){
+  background:linear-gradient(180deg,#D25A42,#B8452F);
+  border-color:#A83E2B;color:#FFF6EC;
+}
+#xm-app.dark .stampbtn:disabled{background:#332C22!important;color:#8C7F6C!important;box-shadow:none!important;cursor:not-allowed}
+
+/* ============ 深色精修第四批：可摘引用 / 听读进度 / 介绍标题 / 空状态按钮 / 册次箭头 ============ */
+#xm-app.dark .uq{border-bottom-color:#3A3128}
+#xm-app.dark .uq p{color:#D8C9AE}
+#xm-app.dark .readprog .rp-top{color:#E8C99B}
+#xm-app.dark .readprog .rp-tip{color:#B9AC97}
+#xm-app.dark .readprog.done{background:#2C3324;border-color:#4A5A38}
+#xm-app.dark .readprog.done .rp-top{color:#CDE0B0}
+#xm-app.dark .inintro b{color:#E8C99B}
+#xm-app.dark .emptybook button{background:linear-gradient(180deg,#D25A42,#B8452F);border-color:#A83E2B;color:#FFF6EC}
+#xm-app.dark .star-badge .sb-stars .off{color:#8A7A5A}
+#xm-app.dark .volsel-btn .vs-arrow{color:#E0B37A}
+#xm-app.dark .core-tag{background:#C4573F}
+
+/* ============ 深色精修第五批：选中态角标 / 册次徽章 / 稀有度徽章 ============ */
+#xm-app.dark .acat.on{background:linear-gradient(135deg,#D25A42,#B8452F);border-color:#B8452F;color:#FFF6EC}
+#xm-app.dark .acat.on em{background:rgba(0,0,0,.28);color:#FFF6EC}
+#xm-app.dark .kdhero .kdvol{background:#C4573F}
+#xm-app.dark .kdhero.jh .kdvol{background:#6E6399}
+#xm-app.dark .stk-rar.r-epic{background:#A87A1E;color:#FFF6EC}
+#xm-app.dark .kchip.on,#xm-app.dark .fchip-btn.on{background:#4A3528;color:#F3E6CC;border-color:#6B4A30}
+
+/* ============ 深色精修第六批：分段槽容器 / 首页胶带与荧光笔 ============ */
+#xm-app.dark .bigseg,#xm-app.dark .seg{background:#241F19;border:1px solid #3A3128}
+#xm-app.dark .tape{background:rgba(243,200,96,.85)}
+#xm-app.dark .hi span::after{background:rgba(232,131,107,.55)}
+
+/* ============ 深色精修第七批：朗读记录独立页 + 原生控件深色方案 ============ */
+#xm-app.dark{color-scheme:dark}
+#xm-app.dark .records-head .back-btn{background:#332C22;border-color:#4A3F30;color:#E8C99B}
+#xm-app.dark .recrow-h{color:#B9AC97}
+#xm-app.dark .recrow-h b{color:#EFE4D0}
+#xm-app.dark .rec-loading{background:#332C22;color:#B9AC97}
+#xm-app.dark .records-empty{color:#B9AC97}
+#xm-app.dark .addmat-sub{color:#B9AC97}
+#xm-app.dark .addmat-body input,#xm-app.dark .addmat-body textarea,#xm-app.dark .addmat-body select{background:#241F19;border-color:#4A3F30;color:#EFE4D0}
 </style>
 
 <script src="audio/manifest.js"></script>
@@ -11667,9 +12155,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     notes.forEach(g => { byPara[g.para] = g.items || []; });
     const blocks = paras.map((p, i) => {
       const items = byPara[i] || [];
+      const pcls = v140ParaClass(u, essay, p, i, paras);
       const fullHtml = state.showMarks === false
-        ? '<p class="rtext">' + esc(p) + '</p>'
-        : '<p class="rtext">' + highlightParagraph(p, buildMarks(essay), new Set()) + '</p>';
+        ? '<p class="rtext' + (pcls ? ' ' + pcls : '') + '">' + esc(p) + '</p>'
+        : '<p class="rtext' + (pcls ? ' ' + pcls : '') + '">' + highlightParagraph(p, buildMarks(essay), new Set()) + '</p>';
       const lines = items.length ? items.map((it, j) =>
           '<div class="annot-line">'
           + '<div class="al-quote"><span class="al-no">' + (i + 1) + '.' + (j + 1) + '</span>' + esc(it.quote || '') + '</div>'
@@ -12841,7 +13330,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       <div class="pickbar">
         <div class="pickinfo"><b>读完了吗？</b><span>下一步，把喜欢的词句挑出来</span>${gateHintHtml()}</div>
         <button type="button" class="micbtn" data-act="record" aria-label="朗读录音">${ICO.mic}</button>
-        <button type="button" class="stampbtn wide" data-act="step" data-step="2">去选素材</button>
+        ${step2BtnHtml()}
       </div>
       ${state.recOpen ? recSheetHtml() : ''}
     </div>`;
@@ -12873,39 +13362,16 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(list) list.innerHTML = scenePickListHtml();
   }
 
-  /* 打卡素材来源：unit=围绕当前课内单元习作（好词+范文摘点）；general=不绑定单元的通用习作素材（写人/写景/状物…）。
-     两种来源共用 state.selected / state.picked，盖章时由 findPickById 跨“单元摘点 + 通用库”统一回收。 */
+  /* v1.6.0：每日打卡只围绕“当前课内单元”挑好词好句；
+     不绑定单元的通用素材统一放到「积累册 · 通用积累」里，用跟读评分达标后收藏，避免打卡流程里的伪打卡。 */
   function setPickMode(mode){
-    if(mode !== 'unit' && mode !== 'general') return;
-    if(state.pickMode === mode) return;
-    state.pickMode = mode;
-    render();
-    const sc = view.querySelector('.scr .scroll');
-    if(sc) sc.scrollTop = 0;
-  }
-  function pickModeBarHtml(mode){
-    return `<div class="pickmodebar">
-        <div class="bigseg pickseg" role="group" aria-label="选择素材来源">
-          <button type="button" data-act="pickmode" data-mode="unit" class="${mode === 'unit' ? 'on' : ''}" aria-pressed="${mode === 'unit'}">课内 · 本单元习作</button>
-          <button type="button" data-act="pickmode" data-mode="general" class="${mode === 'general' ? 'on' : ''}" aria-pressed="${mode === 'general'}">课外 · 通用积累</button>
-        </div>
-      </div>`;
+    /* 兼容旧调用：打卡流程已固定为 unit，不再切换到 general */
+    state.pickMode = 'unit';
   }
   function readStep2(){
     const u = currentUnit();
     const n = state.picked.length;
-    const mode = state.pickMode === 'general' ? 'general' : 'unit';
-    let body;
-    if(mode === 'general'){
-      body = `<h2 class="rhi">课外习作素材，<br>按类型慢慢攒。</h2>
-        <p class="genlead">不绑定课本单元，按写人、写景、写事、状物、想象、应用等类型积累，写作文时直接挑来用。</p>
-        <div class="sec"><h3>选个类型</h3><b>${allPickLib().length} 条通用素材</b></div>
-        <div class="scenepickchips" id="scenePickChips">${scenePickChipsHtml()}</div>
-        <div class="picklist" id="scenePickList">${scenePickListHtml()}</div>
-        <div class="pickswitch-tip">这些是课外通用素材；想回到本单元范文的好词好句？<button type="button" class="psw" data-act="pickmode" data-mode="unit">← 回课内单元</button></div>
-        <div style="height:22px"></div>`;
-    } else {
-      body = `<h2 class="rhi">把本单元的好词句，<br>收进今天的小口袋。</h2>
+    const body = `<h2 class="rhi">把本单元的好词句，<br>收进今天的小口袋。</h2>
         <div class="unitpicktip">
           <span class="uptag">本单元</span>
           <span class="uptxt">${unitTag(u)} · 先挑范文里的好词好句，再看看同单元的精彩段落。</span>
@@ -12923,9 +13389,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
             <span class="pkt">${p.text}</span>
           </button>`;
         }).join('')}
-        <div class="pickswitch-tip">想积累写人、写景、状物等不绑定单元的通用素材？<button type="button" class="psw" data-act="pickmode" data-mode="general">去课外积累 →</button></div>
+        <div class="pickswitch-tip">想积累写人、写景、状物等不绑定单元的通用素材？去底部「积累册 · 通用积累」，跟读评分达标后就能收进素材本。</div>
         <div style="height:22px"></div>`;
-    }
     return `<div class="scr">
       ${status()}
       <div class="rbar">
@@ -12933,7 +13398,6 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <span class="rstep">选素材 · 2 / 2</span>
         <span class="rpill">${u.genre}</span>
       </div>
-      ${pickModeBarHtml(mode)}
       <div class="scroll">
         ${body}
       </div>
@@ -13373,13 +13837,43 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     return allUnits().filter(u => u.grade === state.vol).sort((a,b) => (a.n || 0) - (b.n || 0)).map(unitCard).join('');
   }
 
+  /* v1.6.0：册次状态——按该册范文总数判定可点/置灰（0 篇=敬请期待；不足 8 篇=内容整理中） */
+  function v140VolStatus(vol){
+    var totalEssays = allUnits().filter(function(u){ return u.grade === vol; })
+      .reduce(function(n, u){ return n + getEssays(u).length; }, 0);
+    if(totalEssays === 0) return {disabled:true, tag:'敬请期待', total:0};
+    if(totalEssays < 8) return {disabled:true, tag:'内容整理中', total:totalEssays};
+    return {disabled:false, tag:'', total:totalEssays};
+  }
+  /* v1.6.0：手账风册次选择弹层（替换安卓原生 select 系统弹窗，风格与 App 统一） */
+  function volSheetHtml(){
+    var cur = state.vol;
+    var rows = VOLUMES.map(function(v){
+      var st = v140VolStatus(v);
+      var on = v === cur;
+      return '<button type="button" class="vol-opt' + (on ? ' on' : '') + (st.disabled ? ' disabled' : '') + '" '
+        + (st.disabled ? 'aria-disabled="true"' : 'data-act="vol-pick" data-vol="' + v + '"') + '>'
+        + '<span class="vo-radio"><i></i></span>'
+        + '<span class="vo-name">' + v + '</span>'
+        + (st.tag ? '<span class="vo-tag">' + st.tag + '</span>' : '')
+        + (on ? '<span class="vo-check">✓</span>' : '')
+        + '</button>';
+    }).join('');
+    return '<div class="vol-mask" data-act="vol-close">'
+      + '<div class="vol-sheet" role="dialog" aria-modal="true" aria-label="选择册次" data-act="vol-stop">'
+      + '<div class="vs-grab"></div>'
+      + '<div class="vs-head"><b>选择册次</b><span class="vs-sub">选你正在学的那一本</span><button type="button" class="vs-x" data-act="vol-close" aria-label="关闭">✕</button></div>'
+      + '<div class="vs-list">' + rows + '</div>'
+      + '</div></div>';
+  }
   function inPanel(){
     const n = allUnits().filter(u => u.grade === state.vol).length;
     return `<div class="volrow">
         <span class="glab">册次</span>
-        <select id="volSel" class="volsel" aria-label="选择册次">
-          ${VOLUMES.map(v => `<option value="${v}" ${state.vol === v ? 'selected' : ''}>${v}</option>`).join('')}
-        </select>
+        <button type="button" class="volsel-btn" data-act="vol-open" aria-haspopup="dialog" aria-label="选择册次">
+          <span class="vs-name">${state.vol}</span>
+          <span class="vs-arrow">▾</span>
+        </button>
         <span class="volcount">共 ${n} 个单元</span>
       </div>
       <div class="inintro"><b>跟着课本单元积累</b><span>每个单元都有习作范文、写作思路和好词好句，点进去就能读、能摘、能打卡；绘本和整本书阅读都在「课外阅读」，跟着教材推荐读名著。</span></div>
@@ -13558,11 +14052,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         ${status()}
         <div class="rbar">
           <button type="button" class="back" data-act="back" data-fallback="sync">← 积累册</button>
-          <span class="rstep">${u.grade === '课外' ? u.grade : u.grade + ' · ' + u.unit}</span>
+          <span class="rstep-wrap"><span class="rstep">${u.grade === '课外' ? u.grade : u.grade + ' · ' + u.unit}</span><span class="rtopic">《${u.topic}》</span></span>
           <span class="rpill">${u.genre}</span>
         </div>
         <div class="scroll">
-          <h2 class="rhi">《${u.topic}》</h2>
           <p class="utask"><b>习作要求</b>${u.task}</p>
           <div class="emptyfill">
             <b>这篇还没有范文</b>
@@ -13596,7 +14089,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       ${status()}
       <div class="rbar">
         <button type="button" class="back" data-act="back" data-fallback="sync">← 积累册</button>
-        <span class="rstep">${u.grade === '课外' ? u.grade : u.grade + ' · ' + u.unit}</span>
+        <span class="rstep-wrap">${u.grade === '课外' ? '<span class="rstep">'+u.grade+'</span>' : '<span class="rstep">'+u.grade+' · '+u.unit+'</span><span class="rtopic">《'+u.topic+'》</span>'}</span>
         <span class="rpill">${u.genre}</span>
       </div>
       ${essayTabs}
@@ -13607,7 +14100,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <button type="button" data-act="jump" data-target="sec-words">好词 ${u.words.length}</button>
       </div>
       <div class="scroll dual">
-        ${u.grade === '课外' ? `<div class="bheadbook"><span class="bcover">${BOOK_ART[u.id] || ''}</span><span class="binfo2"><span class="bkind">${u.genre} · ${gradeLabel(u.band)}</span><b class="${u.topic.length > 6 ? 'long' : ''}">${u.topic.length > 6 ? u.topic : '《' + u.topic + '》'}</b></span></div>` : `<h2 class="rhi">《${u.topic}》</h2>`}
+        ${u.grade === '课外' ? `<div class="bheadbook"><span class="bcover">${BOOK_ART[u.id] || ''}</span><span class="binfo2"><span class="bkind">${u.genre} · ${gradeLabel(u.band)}</span><b class="${u.topic.length > 6 ? 'long' : ''}">${u.topic.length > 6 ? u.topic : '《' + u.topic + '》'}</b></span></div>` : ''}
+        ${state.unitGuideDismissed ? '' : `<div class="unit-guide" role="note"><span class="ug-ico">📣</span><span class="ug-txt">先点「整篇朗读」听老师读、跟着读几遍，再点底部「开始积累」；听够句数才能去选素材哦。</span><button type="button" class="ug-x" data-act="unit-guide-close" aria-label="知道了">✕</button></div>`}
         <div class="essayhead">
           <span class="etag2">${essay.tag || '范文'}</span>
           ${essay.level ? `<span class="elevel">${essay.level}</span>` : ''}
@@ -13617,7 +14111,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <p class="utask"><b>习作要求</b>${u.task}</p>
         <div class="rnote${hasAnnot ? ' has-annot' : ''}" id="sec-model">
           <div class="rnotetop">
-            <span class="rtag">${srcLabel(u)}</span>
+            <span class="rtag rtag-plain">📖 范文正文</span>
             <span class="rt-actions">
               ${hasAnnot ? `<button type="button" class="annottoggle${state.annotExpand ? ' on' : ''}" data-act="annotexpand" aria-pressed="${state.annotExpand}"><span class="at-ico">✎</span><span class="at-txt">${state.annotExpand ? '收起旁批' : '逐句精读'}</span></button>` : ''}
               <button type="button" class="marktoggle${state.showMarks ? ' on' : ''}" data-act="marktoggle" aria-pressed="${state.showMarks}"><span class="mt-dot"></span><span class="mt-txt">${state.showMarks ? '重点标注' : '标注已关'}</span></button>
@@ -14081,7 +14575,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function navRoot(screen){
     navStack = [screen];
     navSyncDepth();
-    try{ history.replaceState({xm:1, screen:screen, depth:0}, ''); }catch(e){}
+    /* 原生 App 壳内系统返回键由 MainActivity 接管并直接调 __xmHandleBack，层级栈是唯一权威，
+       不写 history，避免 WebView 历史混入跨文档条目后 history.back() 整页重载、栈被重置；
+       浏览器/PWA 仍写 history 镜像，支持系统返回手势（popstate）。 */
+    if(!IS_NATIVE){ try{ history.replaceState({xm:1, screen:screen, depth:0}, ''); }catch(e){} }
   }
   /* 进入子页：压入层级栈并 pushState；重复进入同一页不重复压栈 */
   function navOpen(screen){
@@ -14090,7 +14587,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(navStack[navStack.length - 1] === screen){ navSyncDepth(); return; }
     navStack.push(screen);
     navSyncDepth();
-    try{ history.pushState({xm:1, screen:screen, depth:navDepth}, ''); }catch(e){}
+    if(!IS_NATIVE){ try{ history.pushState({xm:1, screen:screen, depth:navDepth}, ''); }catch(e){} }
   }
   /* 用新页替换栈顶（盖章完成后用 done 替换 read，返回时跳过打卡流程回到来源页） */
   function navReplace(screen){
@@ -14098,7 +14595,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(navStack.length <= 1){ navStack = [screen]; }
     else { navStack[navStack.length - 1] = screen; }
     navSyncDepth();
-    try{ history.replaceState({xm:1, screen:screen, depth:navDepth}, ''); }catch(e){}
+    if(!IS_NATIVE){ try{ history.replaceState({xm:1, screen:screen, depth:navDepth}, ''); }catch(e){} }
   }
   /* 兼容旧调用：navPush() 把“当前 state.screen”作为子页压栈 */
   function navPush(){ navOpen(state.screen); }
@@ -14114,7 +14611,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         state.recOpen = false; state.essayPickerOpen = false;
         navLastBackAt = Date.now();
         render();
-        try{ history.back(); }catch(e){}
+        /* 原生壳不主动 history.back()：返回完全由层级栈驱动（系统返回键已被原生拦截），
+           杜绝退到跨文档历史帧导致整页重载跳首页；浏览器/PWA 才回退历史帧并由 popstate 幂等校正。 */
+        if(!IS_NATIVE){ try{ history.back(); }catch(e){} }
         return;
       }
       /* 栈已在根：用兜底页（若有），否则回首页 */
@@ -14366,7 +14865,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     state.screen = 'home';
     state.albumCat = 'all';
     navStack = ['home']; navSyncDepth();
-    try{ history.replaceState({xm:1, screen:'home', depth:0}, ''); }catch(e){}
+    if(!IS_NATIVE){ try{ history.replaceState({xm:1, screen:'home', depth:0}, ''); }catch(e){} }
     render();
     showToast('已清空，重新开始积累吧');
   }
@@ -14381,6 +14880,16 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'pick') togglePick(btn.dataset.id, btn);
     else if(act === 'step'){
       const __ns = Number(btn.dataset.step) || 1;
+      /* v1.6.0：第1步→第2步必须先听够句数；未达标时按钮置灰，点击给明确引导并抖动进度条，不跳转 */
+      if(state.step === 1 && __ns !== 1 && !readGateStatus().ready){
+        const s = readGateStatus();
+        showToast('先点句子或「整篇朗读」听够 ' + s.need + ' 句（已听 ' + s.heard + '/' + s.total + '），再去选素材哦');
+        const rp = document.querySelector('.readprog');
+        if(rp){ rp.classList.remove('shake'); void rp.offsetWidth; rp.classList.add('shake'); setTimeout(function(){ rp.classList.remove('shake'); }, 700); }
+        const b2 = document.querySelector('.pickbar .stampbtn[data-step="2"]');
+        if(b2){ b2.classList.remove('shake'); void b2.offsetWidth; b2.classList.add('shake'); setTimeout(function(){ b2.classList.remove('shake'); }, 700); }
+        return;
+      }
       /* v1.5.0：从范文朗读步（第1步）进入选素材/盖章步时，停止朗读并移除进度条，杜绝残留 */
       if(state.step === 1 && __ns !== 1){ try{ TTS.stop(true); }catch(e){} }
       state.step = __ns; render();
@@ -14784,11 +15293,40 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   }
 
   /* 范文正文 → 逐句可点读 span（保留荧光词/波浪金句；批注原句内嵌旁批锚点，跨句批注退化为句尾 ✎ 标记） */
+  /* v1.6.0 特殊文体格式：书信（称呼顶格 / 问候与正文空两格 / 祝颂缩进 / 署名日期右对齐）。
+     返回每段的格式 class；非书信返回空串，不影响普通记叙文。 */
+  function v140IsLetter(u, essay){
+    var hay = ((essay && (essay.tag || '') + (essay.title || '')) + ' ' + ((u && (u.genre || '')) + (u && (u.topic || '')))).replace(/\s/g, '');
+    if(/书信|一封信|回信|家书|给妈妈|给爸爸|给老师|给.*的信/.test(hay)) return true;
+    var ps = (essay && essay.paragraphs) || (u && u.model) || [];
+    if(ps.length >= 4){
+      var first = String(ps[0] || '').trim();
+      var last = String(ps[ps.length - 1] || '').trim();
+      if(/^(亲爱的|尊敬的|敬爱的|亲爱的老师|亲爱的妈妈|亲爱的爸爸|各位|尊敬的老师)/.test(first) && /[:：]$/.test(first)) return true;
+      if(/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日$/.test(last)) return true;
+    }
+    return false;
+  }
+  function v140LetterParaClass(p, pi, paras){
+    var t = String(p || '').trim();
+    if(!t) return '';
+    if(pi === 0 && /[:：]$/.test(t) && /^(亲爱的|尊敬的|敬爱的|各位|老师|妈妈|爸爸|爷爷|奶奶|外公|外婆|叔叔|阿姨)/.test(t)) return 'lt-salute';
+    if(/^\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日$/.test(t)) return 'lt-date';
+    if(/^(您|你)的?(儿子|女儿|学生|孩子|晚辈|朋友|好朋友|学生：|敬上|谨上)/.test(t) || /^(您|你)的(儿子|女儿|学生|孩子|晚辈|朋友)/.test(t)) return 'lt-sign';
+    if(/^(您好|你好|你们好|大家好)/.test(t)) return 'lt-greet';
+    if(/^(祝您|祝你|祝|此致|敬礼|愿你|愿您)/.test(t)) return 'lt-wish';
+    return 'lt-body';
+  }
+  function v140ParaClass(u, essay, p, pi, paras){
+    if(v140IsLetter(u, essay)) return v140LetterParaClass(p, pi, paras);
+    return '';
+  }
   function renderEssaySentences(u, essay, opts){
     opts = opts || {};
     const annot = !!opts.annot;
     const paras = (u && u.model && u.model.length) ? u.model : ((essay && essay.paragraphs && essay.paragraphs.length) ? essay.paragraphs : []);
     if(!paras.length) return '';
+    const letterCls = paras.map((p, i) => v140ParaClass(u, essay, p, i, paras));
     const marks = buildMarks(essay || {});
     const used = new Set();
     const flat = annot ? buildFlatNotes(essay) : [];
@@ -14842,7 +15380,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         });
         return out;
       }).join('');
-      return '<p class="rtext">' + spans + '</p>';
+      return '<p class="rtext' + (letterCls[pi] ? ' ' + letterCls[pi] : '') + '">' + spans + '</p>';
     }).join('');
   }
 
@@ -14867,8 +15405,23 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     var ADJ = ['一遍又一遍','一次又一次','一天又一天','一年又一年','一步一步','一声一声','一句一句','一个一个','一条一条','一本一本','一朵一朵','一棵一棵','一座一座','一层一层','一道一道','一阵一阵','一点点','一丝丝','一团团','一片片','一张张','一把把','一双双','一对对','一群群','一排排','一行行','一天天','一年年','一遍遍','一次次','一声声','一步步','慢慢','悄悄','轻轻','静静','默默','渐渐','缓缓','匆匆','细细','深深','牢牢','紧紧','纷纷','陆续','不断','不停','认真','仔细','高兴','开心','快乐','兴奋','激动','好奇','温柔','耐心','大声','小声','轻声','飞快','迅速','偷偷','稳稳','高高','低低','远远','早早','久久','长长','短短','圆圆','直直','弯弯','软软','热热','暖暖','甜甜','香香','美美','好好','狠狠','暗暗','徐徐','冉冉','微微','稍稍','略略','洋洋','茫茫','蒙蒙','隆隆','沙沙','簌簌','潺潺','呼呼','哗哗','咚咚','怦怦','汪汪','喵喵','嘎嘎','叽叽','喳喳','呱呱','咯咯','哈哈','嘻嘻','呵呵','嘿嘿','淅淅沥沥','断断续续','陆陆续续','反反复复','老老实实','踏踏实实','认认真真','仔仔细细','开开心心','快快乐乐','高高兴兴','蹦蹦跳跳','说说笑笑','叽叽喳喳','嘻嘻哈哈','不知不觉','不由自主','情不自禁','不约而同','异口同声','争先恐后','小心翼翼','聚精会神','全神贯注','目不转睛','津津有味','兴致勃勃','迫不及待','毫不犹豫'];
     ADJ.sort(function(a,b){ return b.length - a.length; });
     ADJ.forEach(function(w){ s = s.split(w + '地').join(w + '的'); });
-    /* “孤儿”不儿化：在“孤”“儿”之间加空格，阻断儿化韵 */
+    /* v1.6.0 通用兜底：状语后的结构助词“地”读轻声 de，引擎常误读成 dì。
+       匹配“X 地 + 动词/形容词”（地后面是动作或状态），并排除“地方/土地/草地/空地/目的地”等名词性“地”。
+       只改送 TTS 的文本，不回写屏幕原文。 */
+    var NOUN_DI = '方|图|毯|板|址|点|面|区|段|球|产|壳|基|狱|步|势|位|形|貌|物|主|税|质|震|雷|狱|盘|铺|道|名|勤|场|界|带|缝|坡|沟|洼|坝|田|园|域|貌|层|块|片|种|类|等|上|下|里|外|中|前|后|旁|边';
+    s = s.replace(new RegExp('([\\u4e00-\\u9fa5]{1,6})地(?=[\\u4e00-\\u9fa5])', 'g'), function(m, pre, off){
+      var after = s.charAt(off + m.length);
+      if(new RegExp('^(?:' + NOUN_DI + ')$').test(after)) return m; /* 名词性“地”，保留 dì */
+      return pre + '的';
+    });
+    /* “孤儿”不儿化：在“孤”“儿”之间加空格，阻断儿化韵；再补几个容易被引擎儿化的词 */
     s = s.split('孤儿').join('孤 儿');
+    s = s.split('女儿').join('女 儿');
+    s = s.split('花儿').join('花 儿');
+    s = s.split('鸟儿').join('鸟 儿');
+    s = s.split('鱼儿').join('鱼 儿');
+    s = s.split('孩儿').join('孩 儿');
+    s = s.split('小孩儿').join('小 孩 儿');
     return s;
   }
   const SysTTS = {
@@ -15332,6 +15885,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       if(fill) fill.style.width = pct + '%';
       const lab = document.querySelector('.bkprog span');
       if(lab) lab.textContent = '已听 ' + heard + '/' + total + ' 句';
+      /* v1.6.0：听读句数变化后，同步刷新“跟读本章并评分”的解锁状态 */
+      try{ if(typeof v140RefreshBookSpeechEntry === 'function') v140RefreshBookSpeechEntry(); }catch(e){}
     },
     ensureSlot(){
       let slot = document.getElementById('ttsBarSlot');
@@ -15418,15 +15973,48 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const heard = g ? Object.keys(g.heard || {}).length : 0;
     const seconds = g ? Math.round(g.seconds || 0) : 0;
     const need = Math.max(6, Math.ceil(total * 0.35));
-    const ready = heard >= need || seconds >= 60;
+    /* v1.6.0 防伪收紧：必须真的听够句数才算达标；不再用“累计满 60 秒”的 OR 放行，避免挂着播放凑时长 */
+    const ready = heard >= need;
     return {available:true, ready:ready, heard:heard, total:total, seconds:seconds, need:need};
   }
   function stampReady(){ return todayChars() >= 100 && readGateStatus().ready; }
   function gateHintHtml(){
     const s = readGateStatus();
     if(!s.available) return '';
-    if(s.ready) return '<div class="gatehint gateok">🔊 已认真听读，可以盖章啦</div>';
-    return '<div class="gatehint gatewait">🔊 点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再盖章（已听 ' + s.heard + '/' + s.total + '）</div>';
+    if(s.ready) return '<div class="gatehint gateok">🔊 已认真听读，可以去选素材啦</div>';
+    return '<div class="gatehint gatewait">🔊 点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再去选素材（已听 ' + s.heard + '/' + s.total + '）</div>';
+  }
+  /* v1.6.0：打卡第1步底部“去选素材”按钮——未听够时置灰并直接写明还差几句，孩子不用看小字 */
+  function step2BtnHtml(){
+    const s = readGateStatus();
+    if(!s.available || s.ready){
+      return '<button type="button" class="stampbtn wide" data-act="step" data-step="2">去选素材</button>';
+    }
+    const left = Math.max(1, s.need - s.heard);
+    return '<button type="button" class="stampbtn wide locked" data-act="step" data-step="2" aria-disabled="true">🔒 再听 ' + left + ' 句</button>';
+  }
+  /* 听读过程中实时刷新第1步按钮 + 进度条（不整页重绘，避免打断朗读） */
+  function refreshStep1Gate(){
+    try{
+      const bar = document.querySelector('.pickbar .stampbtn[data-step="2"]');
+      if(bar){
+        const wrap = document.createElement('div');
+        wrap.innerHTML = step2BtnHtml();
+        const neo = wrap.firstElementChild;
+        if(neo) bar.replaceWith(neo);
+      }
+      const rp = document.querySelector('.readprog');
+      if(rp){
+        const s = readGateStatus();
+        const pct = s.total ? Math.min(100, Math.round(s.heard / s.total * 100)) : 0;
+        const fill = rp.querySelector('.rp-bar i'); if(fill) fill.style.width = pct + '%';
+        const top = rp.querySelector('.rp-top b');
+        if(top) top.textContent = s.heard + ' / ' + s.total + ' 句 · 目标 ' + s.need + ' 句';
+        const tip = rp.querySelector('.rp-tip');
+        if(tip) tip.textContent = s.ready ? '✅ 已达到听读要求，可以去选素材啦；没读完的句子下次进来会保留进度。' : '点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再去选素材；中途退出进度会保留。';
+        rp.classList.toggle('done', !!s.ready);
+      }
+    }catch(e){}
   }
   /* 播放中实时刷新闸门提示与盖章按钮：只替换提示节点，不整页重绘，避免打断朗读与滚动 */
   function updateGateLive(){
@@ -15439,6 +16027,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     }
     const btn = document.getElementById('stampBtn');
     if(btn) btn.disabled = !stampReady();
+    try{ refreshStep1Gate(); }catch(e){}
   }
 
   /* ===== 快乐读书吧 · 阅读 + 有声听书 + 读后小测 ===== */
@@ -15513,7 +16102,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     st.idx = idx;
     const ch = b.chapters[idx];
     const prog = (P.bookProgress && P.bookProgress[ch.id]) || null;
-    const qs = st.quiz[ch.id] || (st.quiz[ch.id] = {picked:{}, wrong:{}, locked:{}, passed:false});
+    const qs = v140RestoreBookQuiz(ch) || (st.quiz[ch.id] = {picked:{}, wrong:{}, locked:{}, passed:false});
     const audio = xmBookAudio(ch.id);
     const heard = prog ? Object.keys(prog.heard || {}).length : 0;
     let total = audio ? audio.segs.length : 0;
@@ -15575,6 +16164,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(db && qs.passed) db.disabled = false;
     const di = document.getElementById('bkDoneInfo');
     if(di && qs.passed) di.textContent = '小测全对，可以完成本章啦';
+    /* v1.6.0：小测通过后刷新“跟读本章并评分”解锁状态 */
+    try{ v140RefreshBookSpeechEntry(); }catch(e){}
   }
   function completeBookChapter(){
     const cur = bookChapter();
@@ -15613,6 +16204,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
 
   /* ===== v1.3.0 系统返回键 / 全面屏侧滑 / iOS 边缘侧滑：popstate 恢复上一屏并收起所有浮层 ===== */
   window.addEventListener('popstate', function(e){
+    /* 原生 App 壳内系统返回键/侧滑由 MainActivity 接管并直接调用 __xmHandleBack，
+       导航完全由 navStack 层级栈驱动；这里不处理 history 事件，避免陈旧历史帧打乱层级栈。 */
+    if(IS_NATIVE) return;
     try{ TTS.stop(true); }catch(_){}
     state.sheetId = null; state.noteIdx = null; state.addMatOpen = false; state.recOpen = false; state.essayPickerOpen = false;
     var st = e.state;
@@ -15627,14 +16221,26 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       state.screen = st.screen;
       if(!justBack || state.screen !== st.screen) render();
     }else{
-      navStack = ['home'];
-      navSyncDepth();
-      state.screen = 'home';
-      if(!justBack) render();
+      /* 历史帧没有应用状态（外部历史 / 历史栈被污染 / 快速连按多退一帧）：
+         若这是 navBack 主动 history.back() 触发的，navBack 已弹栈并渲染好父级，这里幂等忽略，避免误跳首页；
+         若是系统返回手势直接退到外部帧，则以应用内层级栈为权威回退一层，栈已在根才回首页。 */
+      if(justBack){
+        return;
+      }
+      if(navStack.length > 1){
+        navStack.pop();
+        navSyncDepth();
+        state.screen = navStack[navStack.length - 1] || 'home';
+      }else{
+        navStack = ['home'];
+        navSyncDepth();
+        state.screen = 'home';
+      }
+      render();
     }
   });
-  /* 把初始历史条目也标记为应用内根页：第一次返回回到首页，而不是直接退出 App */
-  try{ history.replaceState({xm:1, screen:state.screen}, ''); }catch(e){}
+  /* 把初始历史条目也标记为应用内根页：第一次返回回到首页，而不是直接退出 App（原生壳不写 history） */
+  if(!IS_NATIVE){ try{ history.replaceState({xm:1, screen:state.screen}, ''); }catch(e){} }
 
   /* 点范文下拉外部时收起浮层（纯 DOM 开合，不整页重绘，避免打断其他操作） */
   document.addEventListener('click', function(e){
@@ -15662,7 +16268,8 @@ function v140Init(){
     if(!P.genRead) P.genRead = {};
     if(typeof P.genGrade === 'undefined') P.genGrade = 'all';
     v140.genGrade = P.genGrade || 'all';
-    if(typeof P.eyeCare === 'undefined') P.eyeCare = false;
+    /* v1.6.0：护眼模式已移除，替换为暖深色模式；旧的 eyeCare 字段不再使用 */
+    if(typeof P.darkMode === 'undefined') P.darkMode = false;
     if(state.syncTab === 'out') state.syncTab = 'general';
   }catch(e){}
 }
@@ -15770,29 +16377,13 @@ function v140DisableEmptyGrades(){
   try{
     if(state.screen !== 'sync') return;
     if(state.syncTab === 'in'){
-      var sel = document.getElementById('volSel');
-      if(sel){
-        var availVols = [];
-        Array.prototype.forEach.call(sel.options, function(op){
-          var vol = op.value;
-          /* 按该册范文总数判断：0 篇=敬请期待；不足 8 篇（只有零星样板、多数单元为空）=内容整理中，避免孩子点进空单元 */
-          var totalEssays = allUnits().filter(function(u){ return u.grade === vol; })
-            .reduce(function(n, u){ return n + getEssays(u).length; }, 0);
-          if(totalEssays === 0){
-            op.disabled = true;
-            if(op.text.indexOf('敬请期待') < 0) op.text = op.text.replace(/\s*$/, '') + '（敬请期待）';
-          }else if(totalEssays < 8){
-            op.disabled = true;
-            if(op.text.indexOf('整理中') < 0) op.text = op.text.replace(/\s*$/, '') + '（内容整理中）';
-          }else{
-            availVols.push(vol);
-          }
-        });
-        /* 旧版本可能停在已被置灰的册次（如三上），自动切到第一个可用册次（五上），避免展示空单元 */
-        var curOp = sel.querySelector('option[value="' + (sel.value || state.vol) + '"]');
-        if(curOp && curOp.disabled && availVols.length){
-          var nextVol = availVols[0];
-          setTimeout(function(){ try{ setVol(nextVol); }catch(e){ state.vol = nextVol; try{ render(); }catch(e2){} } }, 0);
+      /* v1.6.0：册次选择已改为手账风自定义弹层（volSheetHtml / v140VolStatus），
+         这里不再操作原生 select，只保留“旧版本停在置灰册次时自动切到第一个可用册次”的兜底。 */
+      var curVol = state.vol;
+      if(curVol && v140VolStatus(curVol).disabled){
+        var firstAvail = VOLUMES.find(function(v){ return !v140VolStatus(v).disabled; });
+        if(firstAvail){
+          setTimeout(function(){ try{ setVol(firstAvail); }catch(e){ state.vol = firstAvail; try{ render(); }catch(e2){} } }, 0);
         }
       }
     }
@@ -15909,17 +16500,18 @@ function v140SyncBookDone(){
   }catch(e){}
 }
 /* 首页注入护眼开关 */
+/* v1.6.0：护眼模式移除（只是改色调、对比不够），改为真正不刺眼、文字清晰的暖深色模式 */
 function v140InjectEyeToggle(){
   try{
     if(state.screen !== 'home') return;
     var top = view.querySelector('.top');
-    if(top && !top.querySelector('.eye-toggle')){
+    if(top && !top.querySelector('.dark-toggle')){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'eye-toggle' + (P.eyeCare ? ' on' : '');
-      b.setAttribute('data-act','eye-care');
-      b.setAttribute('aria-pressed', String(!!P.eyeCare));
-      b.textContent = P.eyeCare ? '☀️ 护眼开' : '🌙 护眼';
+      b.className = 'dark-toggle' + (P.darkMode ? ' on' : '');
+      b.setAttribute('data-act','dark-mode');
+      b.setAttribute('aria-pressed', String(!!P.darkMode));
+      b.textContent = P.darkMode ? '☀️ 浅色' : '🌙 深色';
       top.appendChild(b);
     }
   }catch(e){}
@@ -15928,18 +16520,23 @@ function v140InjectEyeToggle(){
 function v140RenderModal(){
   try{
     var host = document.getElementById('v140ModalHost');
-    if(!v140.stickerMore && !v140.speech){ if(host) host.remove(); return; }
+    if(!v140.stickerMore && !v140.speech && !v140.volOpen){ if(host) host.remove(); return; }
     if(!host){ host = document.createElement('div'); host.id = 'v140ModalHost'; (document.getElementById('xm-app') || document.body).appendChild(host); }
     if(v140.stickerMore){ host.innerHTML = stickerMoreHtml(); }
     else if(v140.speech){ host.innerHTML = speechSheetHtml(); }
+    else if(v140.volOpen){ host.innerHTML = volSheetHtml(); }
   }catch(e){}
 }
 function v140AfterRender(){
   v140Init();
   try{
     var app = document.getElementById('xm-app');
-    if(app) app.classList.toggle('eye-care', !!P.eyeCare);
-    document.body.classList.toggle('eye-on', !!P.eyeCare);
+    if(app) app.classList.toggle('dark', !!P.darkMode);
+    document.body.classList.toggle('dark-on', !!P.darkMode);
+    try{
+      var mt = document.querySelector('meta[name="theme-color"]');
+      if(mt) mt.setAttribute('content', P.darkMode ? '#211C16' : '#E4705B');
+    }catch(e){}
   }catch(e){}
   v140RestoreBars();
   v140InjectStars();
@@ -15989,7 +16586,7 @@ function syncView(){
   return '<div class="scr">'+status()
     +'<div class="scroll">'
     +'<div class="bhead bhead-col"><div class="bhead-title"><h2>积累册</h2>'
-    +'<button type="button" class="eye-toggle'+(P.eyeCare?' on':'')+'" data-act="eye-care" aria-pressed="'+!!P.eyeCare+'">'+(P.eyeCare?'☀️ 护眼开':'🌙 护眼')+'</button></div>'
+    +'<button type="button" class="dark-toggle'+(P.darkMode?' on':'')+'" data-act="dark-mode" aria-pressed="'+!!P.darkMode+'">'+(P.darkMode?'☀️ 浅色':'🌙 深色')+'</button></div>'
     +'<p class="syncsub">'+sub+'</p></div>'
     +'<div class="bigseg" role="group" aria-label="选择板块">'
     +'<button type="button" data-act="synctab" data-tab="in" class="'+(tab==='in'?'on':'')+'" aria-pressed="'+(tab==='in')+'">课内素材</button>'
@@ -16013,31 +16610,35 @@ function v140GenFiltered(){
 }
 function v140GenReadMap(){ try{ if(!P.genRead) P.genRead = {}; return P.genRead; }catch(e){ return {}; } }
 function v140GenIsRead(id){ return !!(P.genRead && P.genRead[id]); }
-function v140GenMarkRead(id, secs){
+function v140GenMarkRead(id, secs, stars){
   try{
     if(!P.genRead) P.genRead = {};
-    if(!P.genRead[id]) P.genRead[id] = { at:dateKey(), secs:Math.round(secs||0) };
+    if(!P.genRead[id]) P.genRead[id] = { at:dateKey(), secs:Math.round(secs||0), stars:stars||0 };
+    else { P.genRead[id].secs = Math.round(secs || P.genRead[id].secs || 0); if(stars) P.genRead[id].stars = stars; }
     saveData();
   }catch(e){}
 }
-/* 按字数估算完整朗读所需秒数（小学朗读约 3 字/秒，含句间停顿），作为“真的读了”的时长下限 */
+/* v1.6.0：通用积累不再用 TTS 定时自动标记，改为跟读评分达标后由评分弹窗回写；
+   保留该函数仅为兼容旧验收钩子，实际时长门槛统一走 v140ReadExpectSec。 */
 function v140GenNeedSec(text){
-  var n = String(text||'').replace(/\s/g,'').length;
-  return Math.max(2.0, Math.min(30, n / 3.0));
+  var ex = v140ReadExpectSec(text);
+  return Math.round(ex.min);
 }
 function genCardHtml(m){
   var collected = state.materials.some(function(x){ return x.genId === m.id; });
-  var read = v140GenIsRead(m.id);
-  var speaking = v140.genSpeaking === m.id;
-  var readBadge = read ? '<span class="gc-read" title="已完整朗读过">✓ 已读</span>' : '';
-  var speakBtn = '<button type="button" class="gc-btn'+(speaking?' playing':'')+'" data-act="gen-speak" data-id="'+m.id+'">'+(speaking ? '⏸ 停止' : (read ? '🔊 再读一遍' : '🔊 朗读'))+'</button>';
+  var rec = (P.genRead && P.genRead[m.id]) || null;
+  var read = !!rec;
+  var stars = rec && rec.stars ? rec.stars : 0;
+  var readBadge = read ? '<span class="gc-read" title="已跟读评分达标">✓ 已跟读'+(stars ? ' · '+stars+'星' : '')+'</span>' : '<span class="gc-todo">🎤 待跟读评分</span>';
+  /* 主按钮：打开“跟读小老师”，孩子亲口读、评分达标后才解锁收藏（有录音、有星级，防伪打卡） */
+  var speakBtn = '<button type="button" class="gc-btn speech'+(read?' done':'')+'" data-act="speech-open" data-target="gen" data-id="'+m.id+'">'+(read ? '🎤 再跟读一遍' : '🎤 跟读评分')+'</button>';
   var collectBtn;
   if(collected){
     collectBtn = '<button type="button" class="gc-btn primary done" data-act="gen-collect" data-id="'+m.id+'">✓ 已收进素材本</button>';
   }else if(read){
     collectBtn = '<button type="button" class="gc-btn primary" data-act="gen-collect" data-id="'+m.id+'">＋ 收进素材本</button>';
   }else{
-    collectBtn = '<button type="button" class="gc-btn primary locked" data-act="gen-collect" data-id="'+m.id+'" aria-disabled="true">🔒 先朗读再收藏</button>';
+    collectBtn = '<button type="button" class="gc-btn primary locked" data-act="gen-collect" data-id="'+m.id+'" aria-disabled="true">🔒 跟读达标后收藏</button>';
   }
   return '<div class="gencard'+(read?' is-read':'')+'">'
     +'<div class="gc-top"><span class="gc-kind">'+esc(m.kind || '素材')+'</span>'
@@ -16062,7 +16663,7 @@ function generalPanel(){
   var sceneTitle = scene === 'all' ? '全部通用素材' : esc(sceneLabel(scene));
   var gradeTitle = grade === 'all' ? '' : ' · ' + esc(gradeLabel(grade));
   return '<div class="genhero"><h3>通用积累 · 练表达</h3>'
-    +'<p>不绑定课本单元，写人、写景、写事、状物、口才晨读、发言稿……每天读几条、收几条。先点「朗读」跟着读一遍，读完再「收进素材本」，读熟的素材才真正是自己的。</p></div>'
+    +'<p>不绑定课本单元，写人、写景、写事、状物、口才晨读、发言稿……每天读几条、收几条。先点「🎤 跟读评分」大声读一遍，小书苗按字数和开口声音判断你有没有真的读完，达标后再「收进素材本」，读熟的素材才真正是自己的。</p></div>'
     + chipsHtml + gradeHtml
     + '<div class="sec"><h3>'+sceneTitle+gradeTitle+'</h3><b>'+list.length+' 条</b></div>'
     + '<div class="genlist">'+(cards || '<div class="empty"><b>这一类还在整理</b><p>先看看其他类型或年级吧。</p></div>')+'</div>'
@@ -16100,11 +16701,7 @@ function v140RefreshGen(){
       var gradeTitle = grade === 'all' ? '' : ' · ' + esc(gradeLabel(grade));
       sec.querySelector('h3').innerHTML = sceneTitle + gradeTitle;
     }
-    /* 筛选后正在朗读的卡片若已不在当前列表，停止朗读，避免悬空播放 */
-    if(v140.genSpeaking){
-      var still = box && box.querySelector('.gc-btn[data-act="gen-speak"][data-id="'+v140.genSpeaking+'"]');
-      if(!still){ v140GenStop(); }
-    }
+    /* v1.6.0：通用积累已改为跟读评分，不再有 TTS 朗读中的卡片，无需悬空停止处理 */
   }catch(e){}
 }
 
@@ -16211,7 +16808,7 @@ function stampReady(){
   var read = v140TodayRead();
   var unread = state.picked.filter(function(id){ return !read[id]; });
   if(unread.length) return false;
-  if(state.pickMode !== 'general' && state.selected && state.selected.length && !read['__words__']) return false;
+  if(state.selected && state.selected.length && !read['__words__']) return false;
   return true;
 }
 
@@ -16224,7 +16821,7 @@ function doStamp(){
   var v140Read = v140TodayRead();
   var v140Unread = state.picked.filter(function(id){ return !v140Read[id]; });
   if(v140Unread.length){ showToast('还有 ' + v140Unread.length + ' 条素材没读完，点素材下方「听读确认」读一遍再盖章'); return; }
-  if(state.pickMode !== 'general' && state.selected && state.selected.length && !v140Read['__words__']){ showToast('先点「朗读所选好词」把选中的好词读一遍，再盖章哦'); return; }
+  if(state.selected && state.selected.length && !v140Read['__words__']){ showToast('先点「朗读所选好词」把选中的好词读一遍，再盖章哦'); return; }
   var u = currentUnit();
   var words = state.selected.slice();
   var picks = state.picked.map(function(id){ return findPickById(id, u); }).filter(Boolean);
@@ -16421,63 +17018,21 @@ function v140GenStop(){
   v140.genSpeaking = null;
   v140RefreshGenSpeakBtns();
 }
+/* v1.6.0：通用积累不再“点一下 TTS 播放、到点自动算读完”（那是伪打卡漏洞）。
+   统一改为打开“跟读小老师”，由孩子亲口朗读、录音评分，达标后才回写已读。 */
 function v140GenSpeak(id){
-  var m = allPickLib().find(function(x){ return x.id === id; });
-  if(!m) return;
-  /* 再次点击同一条 = 停止（没读完不标记已读） */
-  if(v140.genSpeaking === id){ v140GenStop(); return; }
-  /* 切换到另一条：先停掉旧的（旧的未读完不标记） */
-  if(v140.genSpeaking){ v140GenStop(); }
-  var tok = ++v140.genTok;
-  v140.genSpeaking = id;
-  v140.genStartAt = Date.now();
-  v140.genMarked = false;
-  v140RefreshGenSpeakBtns();
-  var need = v140GenNeedSec(m.text);
-  /* 兜底定时器：达到估算朗读时长即视为读完（兼容原生引擎回调丢失/提前 resolve） */
-  v140.genTimer = setTimeout(function(){
-    if(tok !== v140.genTok) return;
-    if(!v140.genMarked){ v140.genMarked = true; v140GenMarkRead(id, need); }
-    v140.genSpeaking = null;
-    v140.genTimer = null;
-    v140RefreshGen();
-  }, Math.round(need * 1000));
-  try{ SysTTS.cancel(); }catch(e){}
-  SysTTS.speak(m.text, {rate:1.0, pitch:1.12}).then(function(reason){
-    if(tok !== v140.genTok) return;
-    var elapsed = (Date.now() - v140.genStartAt) / 1000;
-    if(reason === 'cancel'){
-      /* 被主动停止或切换：不标记，收尾 */
-      if(v140.genTimer){ clearTimeout(v140.genTimer); v140.genTimer = null; }
-      v140.genSpeaking = null;
-      v140RefreshGenSpeakBtns();
-      return;
-    }
-    /* 自然读完/引擎结束：读够估算时长的 80% 就提前标记收尾，否则交给兜底定时器 */
-    if(elapsed >= need * 0.8){
-      if(v140.genTimer){ clearTimeout(v140.genTimer); v140.genTimer = null; }
-      if(!v140.genMarked){ v140.genMarked = true; v140GenMarkRead(id, elapsed); }
-      v140.genSpeaking = null;
-      v140RefreshGen();
-    }
-  });
+  v140OpenSpeech('gen', id);
 }
-function v140RefreshGenSpeakBtns(){
-  view.querySelectorAll('.gc-btn[data-act="gen-speak"]').forEach(function(b){
-    var on = b.dataset.id === v140.genSpeaking;
-    var read = v140GenIsRead(b.dataset.id);
-    b.textContent = on ? '⏸ 停止' : (read ? '🔊 再读一遍' : '🔊 朗读');
-    b.classList.toggle('playing', on);
-  });
-}
+/* v1.6.0：旧的 TTS 朗读按钮刷新已废弃（卡片改为跟读评分按钮，状态由 v140RefreshGen 整体重绘） */
+function v140RefreshGenSpeakBtns(){}
 function v140GenCollect(id){
   var m = allPickLib().find(function(x){ return x.id === id; });
   if(!m) return;
   if(state.materials.some(function(x){ return x.genId === id; })){ showToast('已经在素材本里啦'); return; }
-  /* 防伪门槛：必须先完整朗读过这条，才允许收进素材本 */
+  /* 防伪门槛：必须先“跟读评分达标”这条，才允许收进素材本 */
   if(!v140GenIsRead(id)){
-    showToast('先点「🔊 朗读」跟着读一遍，读完再收进素材本哦');
-    var sb = view.querySelector('.gc-btn[data-act="gen-speak"][data-id="'+id+'"]');
+    showToast('先点「🎤 跟读评分」大声读一遍，达标后再收进素材本哦');
+    var sb = view.querySelector('.gc-btn[data-target="gen"][data-id="'+id+'"]');
     if(sb){ sb.classList.remove('shake'); void sb.offsetWidth; sb.classList.add('shake'); setTimeout(function(){ sb.classList.remove('shake'); }, 700); }
     return;
   }
@@ -16538,9 +17093,20 @@ function answerBookQuiz(btn){
   if(oi === q.a){ qs.locked[qi] = true; delete qs.wrong[qi]; }
   else { qs.wrong[qi] = oi; }
   qs.passed = ch.quiz.every(function(_, i){ return qs.locked[i]; });
+  /* v1.6.0 小测全对立即持久化并解锁跟读入口：避免答完题入口仍停在锁定态、退出重进还要重答 */
+  if(qs.passed){
+    try{
+      if(!P.bookProgress) P.bookProgress = {};
+      var bp0 = P.bookProgress[ch.id] || {heard:{}, seconds:0};
+      bp0.quizPassed = true;
+      P.bookProgress[ch.id] = bp0;
+      saveData();
+    }catch(e){}
+  }
   var box = document.getElementById('bkQuiz');
   if(box) box.innerHTML = bookQuizHtml(ch, qs);
   v140SyncBookDone();
+  try{ v140RefreshBookSpeechEntry(); }catch(e){}
 }
 function v140SyncBookDone(){
   try{
@@ -16596,12 +17162,32 @@ function v140Verdict(stars){
   if(stars === 3) return '已经完整读下来了，跟着音频再多练两遍会更顺';
   return '别着急，先跟着「整篇朗读」一句一句读，你可以的';
 }
+/* v1.6.0 防伪核心：按文本字数估算合理朗读时长。
+   小学朗读约 3.4 字/秒（含句间停顿），expect=标准时长；min=达标下限（标准的 55%，且不少于 3 秒）。
+   孩子读得慢不扣分（鼓励完整），但“飞快念完 / 没开口”会被时长与有效人声两道硬门槛拦住。 */
+function v140ReadExpectSec(text){
+  var n = v140NormText(text).length;
+  var expect = Math.max(2.5, n / 3.4);
+  var min = Math.max(3.0, expect * 0.55);
+  return { n:n, expect:expect, min:min };
+}
+/* 评分：星级只作展示；pass 才是“真的读完、可以解锁收藏/进入下一步”的硬达标。
+   不支持文字识别的设备（安卓 WebView 常见）走“时长 + 有效人声”双门槛，杜绝点一下就自动成功。 */
 function v140ScoreSpeech(target, heard, meta){
+  var fullLen = v140NormText(target).length;
   var t = v140NormText(target).slice(0, 400);
   var h = v140NormText(heard || '');
   var seconds = meta.seconds || 0;
+  var openMs = meta.openMs || 0;
   var hasRec = !!h;
-  var complete = 0, acc = 0, cpm = 0, fluency = 0, stars = 3, comment = '';
+  var ex = v140ReadExpectSec(target);
+  var expectSec = ex.expect, minSec = ex.min;
+  var voiceRatio = (openMs && seconds) ? Math.min(1, openMs / (seconds * 1000)) : 0;
+  var complete = 0, acc = 0, cpm = 0, fluency = 0, stars = 3, comment = '', pass = false, failReason = '';
+  /* 硬门槛一：有效人声（至少 1 秒发声、发声占比不低于 16%，排除全程静音/底噪） */
+  var voiceOk = openMs >= 1000 && voiceRatio >= 0.16;
+  /* 硬门槛二：时长达到按字数估算的下限（6 秒读完整篇长文直接判未读完） */
+  var timeOk = seconds >= minSec;
   if(hasRec){
     complete = v140Cover(t, h);
     acc = v140LcsRatio(t, h);
@@ -16611,17 +17197,49 @@ function v140ScoreSpeech(target, heard, meta){
     fluency = Math.max(0, Math.min(1, acc * 0.7 + (1 - Math.min(0.6, silenceRatio)) * 0.3));
     var total = complete * 0.4 + acc * 0.35 + speed * 0.15 + fluency * 0.1;
     stars = total >= 0.85 ? 5 : (total >= 0.7 ? 4 : (total >= 0.5 ? 3 : 2));
-    comment = '完整度看你有没有漏字添字，准确度看字音和顺序，语速按每分钟字数估算，流畅度结合停顿。多跟读几遍，分数会越来越高。';
+    var completeOk = complete >= 0.5;
+    pass = timeOk && voiceOk && completeOk && stars >= 3;
+    if(!voiceOk) failReason = 'voice';
+    else if(!timeOk) failReason = 'short';
+    else if(!completeOk) failReason = 'complete';
+    else if(stars < 3) failReason = 'low';
+    comment = pass
+      ? '完整度、准确度、语速和流畅度都不错，这一段你真的读下来啦！录音已保存在本机，爸爸妈妈可以回放听听。'
+      : '完整度看你有没有漏字添字，准确度看字音和顺序，语速按每分钟字数估算，流畅度结合停顿。多跟读几遍，分数会越来越高。';
   }else{
-    var openRatio = meta.openMs ? meta.openMs / Math.max(1, seconds * 1000) : 0;
-    var expectSec = t.length / 3.2;
-    var durFit = seconds ? Math.max(0, 1 - Math.abs(seconds - expectSec) / Math.max(expectSec, 1)) : 0;
-    var openScore = Math.max(0, Math.min(1, openRatio / 0.45));
-    var total2 = openScore * 0.6 + durFit * 0.4;
-    stars = total2 >= 0.8 ? 4 : (total2 >= 0.55 ? 3 : 2);
-    comment = '当前设备不支持文字识别，已用声音检测你开口的时长和节奏；录音也保存在本机，爸爸妈妈可以在「我的素材本 · 朗读记录」里回放听听。';
+    /* 无文字识别：时长贴合分（太短 0 分，标准时长满分，读得慢不重罚）+ 有效人声占比 */
+    var durScore;
+    if(seconds <= 0) durScore = 0;
+    else if(seconds < minSec) durScore = Math.max(0, (seconds / minSec) * 0.5);
+    else if(seconds <= expectSec) durScore = 0.6 + 0.4 * ((seconds - minSec) / Math.max(1, (expectSec - minSec)));
+    else if(seconds <= expectSec * 1.7) durScore = 1 - 0.15 * ((seconds - expectSec) / Math.max(1, expectSec * 0.7));
+    else durScore = 0.8;
+    var voiceScore = Math.max(0, Math.min(1, voiceRatio / 0.4));
+    var total2 = durScore * 0.55 + voiceScore * 0.45;
+    stars = total2 >= 0.82 ? 5 : (total2 >= 0.66 ? 4 : (total2 >= 0.5 ? 3 : (total2 >= 0.32 ? 2 : 1)));
+    pass = timeOk && voiceOk && stars >= 3;
+    if(!voiceOk) failReason = 'voice';
+    else if(!timeOk) failReason = 'short';
+    else if(stars < 3) failReason = 'low';
+    comment = pass
+      ? '声音检测到你完整开口读了一遍，时长和节奏都达标，真棒！录音已保存在本机，爸爸妈妈可以在「我的素材本 · 朗读记录」里回放听听。'
+      : '当前设备不支持文字识别，小书苗用“开口时长 + 声音大小”判断你有没有真的读；录音也保存在本机，爸爸妈妈可以回放听听。';
   }
-  return { stars:stars, complete:Math.round(complete * 100), acc:Math.round(acc * 100), speed:cpm, fluency:Math.round(fluency * 100), comment:comment, hasRec:hasRec };
+  /* 不达标时给孩子一句看得懂的引导（覆盖默认 comment 的鼓励语气） */
+  var tip = '';
+  if(!pass){
+    if(failReason === 'voice') tip = '刚才没怎么听到你的声音哦，要对着麦克风大声、清楚地读出来，小书苗才能给你打分呀。';
+    else if(failReason === 'short') tip = '这一段有 ' + fullLen + ' 个字，正常读完大约要 ' + Math.round(expectSec) + ' 秒，你只用了 ' + seconds + ' 秒，好像读得太快、没读完哦。先点「整篇朗读」听老师读，再一句一句跟着读完吧。';
+    else if(failReason === 'complete') tip = '你只读到了一部分，还有些句子没读到。跟着音频把整段读完，再来挑战一次吧。';
+    else tip = '已经开口读啦，再放慢一点、把每个字读清楚，多练两遍就更顺了。';
+  }
+  return {
+    stars:stars, complete:Math.round(complete * 100), acc:Math.round(acc * 100), speed:cpm,
+    fluency:Math.round(fluency * 100), comment:comment, hasRec:hasRec,
+    pass:pass, failReason:failReason, tip:tip,
+    expectSec:Math.round(expectSec), minSec:Math.round(minSec), seconds:seconds,
+    voiceRatio:Math.round(voiceRatio * 100), openMs:openMs
+  };
 }
 function v140OpenSpeech(target, id){
   var text = '', source = '';
@@ -16639,10 +17257,13 @@ function v140OpenSpeech(target, id){
       if(ch){ text = (ch.paras || []).map(function(p){ return typeof p === 'string' ? p : (p.text || ''); }).join(''); source = '课外阅读·' + (cur.b ? cur.b.title : '') + '·' + ch.title; }
     }else if(target === 'pick' && id){
       var p = findPickById(id, currentUnit()); text = p ? p.text : ''; source = '素材跟读';
+    }else if(target === 'gen' && id){
+      var gm = allPickLib().find(function(x){ return x.id === id; });
+      if(gm){ text = gm.text || ''; source = '通用积累·' + (typeof sceneLabel === 'function' ? sceneLabel(gm.scene) : (gm.scene || '素材')); }
     }
   }catch(e){}
   if(!text || text.length < 4){ showToast('还没找到要读的内容'); return; }
-  v140.speech = { text:text, source:source, status:'idle', seconds:0, score:null, heard:'', interim:'', openMs:0, silenceMs:0, level:0 };
+  v140.speech = { text:text, source:source, target:target, tid:id, status:'idle', seconds:0, score:null, heard:'', interim:'', openMs:0, silenceMs:0, level:0 };
   v140RenderModal();
 }
 function speechSheetHtml(){
@@ -16658,12 +17279,22 @@ function speechSheetHtml(){
     foot = '<button type="button" class="sp-stopbtn" data-act="speech-stop">⏹ 读完了，看评分</button>';
   }else if(sp.status === 'done' && sp.score){
     var sc = sp.score;
-    body = '<div class="sp-score"><div class="sp-stars">' + [1,2,3,4,5].map(function(i){ return '<span class="' + (i <= sc.stars ? 'on' : '') + '">★</span>'; }).join('') + '</div>'
-      + '<div class="sp-verdict">' + v140Verdict(sc.stars) + '</div></div>'
+    var pass = !!sc.pass;
+    var headTitle = pass ? v140Verdict(sc.stars) : (sc.failReason === 'voice' ? '没太听到你的声音哦' : (sc.failReason === 'short' ? '好像还没读完哦' : '再读一遍会更棒'));
+    var timeHint = '<div class="sp-timehint' + (pass ? ' ok' : ' wait') + '">⏱ 建议约 ' + sc.expectSec + ' 秒读完 · 你读了 ' + sc.seconds + ' 秒 · 开口约 ' + sc.voiceRatio + '%</div>';
+    var unlockHint = (sp.target === 'gen')
+      ? (pass ? '<p class="sp-unlock ok">🔓 达标啦，这条已经解锁「收进素材本」</p>' : '<p class="sp-unlock no">🔒 还没达标，读完读准后才能收进素材本，再试一次吧</p>')
+      : '';
+    body = '<div class="sp-score' + (pass ? ' pass' : ' fail') + '"><div class="sp-stars">' + [1,2,3,4,5].map(function(i){ return '<span class="' + (i <= sc.stars ? 'on' : '') + '">★</span>'; }).join('') + '</div>'
+      + '<div class="sp-verdict">' + esc(headTitle) + '</div></div>'
+      + timeHint
       + (sc.hasRec ? '<div class="sp-metrics"><div><b>' + sc.complete + '%</b><span>完整度</span></div><div><b>' + sc.acc + '%</b><span>准确度</span></div><div><b>' + sc.speed + '</b><span>字/分钟</span></div><div><b>' + sc.fluency + '%</b><span>流畅度</span></div></div>' : '')
-      + '<p class="sp-comment">' + esc(sc.comment) + '</p>'
+      + (pass ? '<p class="sp-comment">' + esc(sc.comment) + '</p>' : '<p class="sp-tipbox">' + esc(sc.tip || sc.comment) + '</p>')
+      + unlockHint
       + (sp.url ? '<audio controls preload="metadata" src="' + sp.url + '"></audio>' : '');
-    foot = '<div class="sp-acts"><button type="button" class="ghost" data-act="speech-start">再读一次</button><button type="button" class="cta" data-act="speech-close">收好啦</button></div>';
+    foot = pass
+      ? '<div class="sp-acts"><button type="button" class="ghost" data-act="speech-start">再读一次</button><button type="button" class="cta" data-act="speech-close">收好啦</button></div>'
+      : '<div class="sp-acts"><button type="button" class="ghost" data-act="speech-close">先不存</button><button type="button" class="cta" data-act="speech-start">🎤 再读一次</button></div>';
   }else if(sp.status === 'error'){
     body = '<p class="sp-err">' + esc(sp.error || '录音启动失败，请检查麦克风权限') + '</p>';
     foot = '<button type="button" class="sp-start" data-act="speech-start">再试一次</button>';
@@ -16766,6 +17397,13 @@ function v140StopSpeech(){
   try{ if(sp.mr && sp.mr.state !== 'inactive') sp.mr.stop(); }catch(e){}
   sp.score = v140ScoreSpeech(sp.text, sp.heard, {seconds:sp.seconds, openMs:sp.openMs, silenceMs:sp.silenceMs});
   sp.status = 'done';
+  /* v1.6.0 防伪：通用积累每句必须“跟读评分达标”才回写已读、解锁收藏；不达标不标记，孩子可再读 */
+  try{
+    if(sp.target === 'gen' && sp.tid && sp.score && sp.score.pass){
+      v140GenMarkRead(sp.tid, sp.seconds, sp.score.stars);
+      v140RefreshGen();
+    }
+  }catch(e){}
   v140RenderModal();
   setTimeout(function(){ if(v140.speech === sp && sp.status === 'done' && sp.url) v140RenderModal(); }, 700);
 }
@@ -16792,6 +17430,57 @@ function v140CloseSpeech(){
   v140.speech = null;
   v140RenderModal();
 }
+/* v1.6.0：读书吧“跟读本章并评分”解锁条件——先听读够句数、答对 3 道小题（完成本章任务），再开放跟读，
+   避免孩子一进来就直接跟读、没完成本章任务。返回 {unlocked, bp, qs}。 */
+/* v1.6.0 重进/切章时，把持久化的“小测已通过”恢复到内存，避免已完成章节的跟读入口被重新锁死、小测被要求重做 */
+function v140RestoreBookQuiz(ch){
+  try{
+    if(!ch || !ch.id) return null;
+    var st = bookState();
+    if(st.quiz && st.quiz[ch.id]) return st.quiz[ch.id];
+    var pers = (P.bookProgress && P.bookProgress[ch.id]) || null;
+    if(pers && (pers.quizPassed || pers.done)){
+      var qs = {picked:{}, wrong:{}, locked:{}, passed:true};
+      (ch.quiz || []).forEach(function(q, i){ qs.locked[i] = 1; qs.picked[i] = q.a; });
+      st.quiz[ch.id] = qs;
+      return qs;
+    }
+  }catch(e){}
+  return null;
+}
+function v140BookSpeechState(){
+  try{
+    var cur = (typeof bookChapter === 'function') ? bookChapter() : null;
+    if(!cur) return {unlocked:false, bp:null, qs:null};
+    var ch = cur.ch;
+    var bp = v140BookProgress(ch);
+    var st = (typeof bookState === 'function') ? bookState() : null;
+    var qs = st && st.quiz ? st.quiz[ch.id] : null;
+    var persQ = (P.bookProgress && P.bookProgress[ch.id]) || null;
+    var quizPassed = !!(qs && qs.passed) || !!(persQ && (persQ.quizPassed || persQ.done));
+    var unlocked = !!(bp.ready && quizPassed);
+    return {unlocked:unlocked, bp:bp, qs:qs, ch:ch};
+  }catch(e){ return {unlocked:false, bp:null, qs:null}; }
+}
+/* 局部刷新读书吧跟读入口（答题/听读进度变化后调用，不整页重绘） */
+function v140RefreshBookSpeechEntry(){
+  try{
+    if(state.screen !== 'bookread') return;
+    var host = view.querySelector('.bk-speech-slot');
+    if(!host) return;
+    var stt = v140BookSpeechState();
+    if(stt.unlocked){
+      host.innerHTML = '<button type="button" class="speech-entry unlocked" data-act="speech-open" data-target="book">🎤 跟读本章并评分 · 按字数判断读得完不完整</button>';
+    }else{
+      var bp = stt.bp || {heard:0,total:0,need:0,ready:false};
+      var qs = stt.qs;
+      var persQ2 = (P.bookProgress && stt.ch && P.bookProgress[stt.ch.id]) || null;
+      var quizDone = (qs && qs.passed) || !!(persQ2 && (persQ2.quizPassed || persQ2.done));
+      var txt = '🔒 先完成本章任务再跟读评分：听读 ' + bp.need + ' 句（已听 ' + bp.heard + '/' + bp.total + '）' + (quizDone ? '，小测已全对 ✅' : '，并答对 3 道小题');
+      host.innerHTML = '<div class="speech-entry locked" aria-disabled="true">' + txt + '</div>';
+    }
+  }catch(e){}
+}
 function v140InjectSpeechEntry(){
   try{
     if(state.screen === 'read' && state.step === 1){
@@ -16801,9 +17490,13 @@ function v140InjectSpeechEntry(){
       }
     }
     if(state.screen === 'bookread'){
+      /* 跟读入口放在章节进度条下方的独立插槽，状态由 v140RefreshBookSpeechEntry 维护 */
       var bar = view.querySelector('.bkprog') || view.querySelector('.bklisten');
-      if(bar && !view.querySelector('.speech-entry')){
-        bar.insertAdjacentHTML('afterend', '<button type="button" class="speech-entry" data-act="speech-open" data-target="book">🎤 跟读本章并评分</button>');
+      if(bar && !view.querySelector('.bk-speech-slot')){
+        var slot = document.createElement('div');
+        slot.className = 'bk-speech-slot';
+        bar.insertAdjacentHTML('afterend', slot.outerHTML);
+        v140RefreshBookSpeechEntry();
       }
     }
   }catch(e){}
@@ -16866,9 +17559,7 @@ document.addEventListener('click', function(e){
   if(!el) return;
   var act = el.dataset.act;
   var handled = true;
-  if(act === 'eye-care'){
-    P.eyeCare = !P.eyeCare; saveData(); render();
-  }else if(act === 'gen-scene'){
+  if(act === 'gen-scene'){
     v140.genScene = el.dataset.scene || 'all'; v140RefreshGen();
   }else if(act === 'gen-grade'){
     v140.genGrade = el.dataset.grade || 'all';
@@ -16896,6 +17587,20 @@ document.addEventListener('click', function(e){
     if(el.tagName === 'BUTTON') v140StopSpeech();
   }else if(act === 'speech-close'){
     v140CloseSpeech();
+  }else if(act === 'vol-open'){
+    v140.volOpen = true; v140RenderModal();
+  }else if(act === 'vol-close'){
+    v140.volOpen = false; v140RenderModal();
+  }else if(act === 'vol-pick'){
+    var __vol = el.dataset.vol;
+    if(__vol){ v140.volOpen = false; setVol(__vol); }
+  }else if(act === 'vol-stop'){
+    /* 点弹层内部空白不关闭 */
+  }else if(act === 'dark-mode'){
+    P.darkMode = !P.darkMode; saveData(); render();
+  }else if(act === 'unit-guide-close'){
+    state.unitGuideDismissed = true;
+    var ug = el.closest('.unit-guide'); if(ug) ug.remove();
   }else{
     handled = false;
   }
@@ -16906,6 +17611,7 @@ document.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     if(v140.speech){ v140CloseSpeech(); return; }
+    if(v140.volOpen){ v140.volOpen = false; v140RenderModal(); return; }
     if(v140.stickerMore){ v140.stickerMore = false; v140RenderModal(); return; }
   }
 });
@@ -16914,6 +17620,7 @@ document.addEventListener('keydown', function(e){
 window.__xmHandleBack = function(){
   try{
     if(v140.speech){ v140CloseSpeech(); return true; }
+    if(v140.volOpen){ v140.volOpen = false; v140RenderModal(); return true; }
     if(v140.stickerMore){ v140.stickerMore = false; v140RenderModal(); return true; }
     if(state.filterOpen){ state.filterOpen = false; render(); return true; }
     if(state.addMatOpen){ state.addMatOpen = false; render(); return true; }
@@ -16937,7 +17644,7 @@ window.__xmHandleBack = function(){
 
 /* ---------- 启动 ---------- */
 v140Init();
-try{ var v140App0 = document.getElementById('xm-app'); if(v140App0 && P.eyeCare){ v140App0.classList.add('eye-care'); document.body.classList.add('eye-on'); } }catch(e){}
+try{ var v140App0 = document.getElementById('xm-app'); if(v140App0 && P.darkMode){ v140App0.classList.add('dark'); document.body.classList.add('dark-on'); } }catch(e){}
 /* v1.4.0 真机自动化验收钩子：仅 ?test=1 挂载，普通访问不暴露 */
 if(window.__xm){
   try{
@@ -16954,7 +17661,66 @@ if(window.__xm){
       recordsView:recordsView, xmTtsFix:xmTtsFix,
       v140GenSpeak:v140GenSpeak, v140GenCollect:v140GenCollect, v140GenFiltered:v140GenFiltered,
       v140GenStop:v140GenStop, v140GenNeedSec:v140GenNeedSec, v140GenMarkRead:v140GenMarkRead,
-      v140GenIsRead:v140GenIsRead, v140GenReadMap:v140GenReadMap
+      v140GenIsRead:v140GenIsRead, v140GenReadMap:v140GenReadMap,
+      /* v1.6.0 验收钩子（仅 ?test=1） */
+      v140ScoreSpeech:v140ScoreSpeech, v140ReadExpectSec:v140ReadExpectSec,
+      v140VolStatus:v140VolStatus, volSheetHtml:volSheetHtml,
+      v140BookSpeechState:v140BookSpeechState, v140RefreshBookSpeechEntry:v140RefreshBookSpeechEntry,
+      bookChapter:bookChapter, findBook:findBook,
+      v140ParaClass:v140ParaClass, v140IsLetter:v140IsLetter,
+      allPickLib:allPickLib, setVol:setVol, updateGateLive:updateGateLive,
+      getP:()=>P,
+      /* 模拟当前范文听读达标（写满 need 句），供自动化验收闸门逻辑 */
+      __simGateReady:function(){
+        try{
+          var eid = currentEssayId();
+          var k = dateKey();
+          if(!P.readGate) P.readGate = {};
+          var g = P.readGate[k] || {eid:eid, heard:{}, seconds:0, total:0};
+          g.eid = eid;
+          var st = readGateStatus();
+          var need = st.need || Math.max(6, Math.ceil((st.total||20)*0.35));
+          for(var i=0;i<need;i++) g.heard['s'+i] = 1;
+          g.seconds = 120;
+          P.readGate[k] = g;
+          saveData();
+          if(typeof updateGateLive === 'function') updateGateLive();
+          return readGateStatus();
+        }catch(e){ return {err:String(e)}; }
+      },
+      /* 模拟读书吧某章听读达标（只写听读，不写小测，供真实答题链路验收） */
+      __simBookHeard:function(chId){
+        try{
+          var ch = null;
+          try{ var cur = bookChapter(); if(cur && cur.ch && cur.ch.id === chId) ch = cur.ch; }catch(e){}
+          if(!chId) return {err:'no chId'};
+          if(!P.bookProgress) P.bookProgress = {};
+          var prev = P.bookProgress[chId] || {heard:{}, seconds:0, quizPassed:false, done:false};
+          var total = 0;
+          try{ total = (ch && ch.paras) ? ch.paras.reduce(function(n,p){ return n + xmSplitSentences(typeof p==='string'?p:(p.text||'')).length; },0) : 20; }catch(e){ total = 20; }
+          var need = Math.max(5, Math.ceil(total*0.6));
+          for(var i=0;i<need;i++) prev.heard['b'+i] = 1;
+          prev.seconds = 120;
+          P.bookProgress[chId] = prev;
+          saveData();
+          if(typeof v140RefreshBookSpeechEntry === 'function') v140RefreshBookSpeechEntry();
+          return v140BookProgress(ch || {id:chId});
+        }catch(e){ return {err:String(e)}; }
+      },
+      /* 模拟读书吧某章听读达标 + 小测通过（持久化，用于验证重进恢复） */
+      __simBookReady:function(chId){
+        try{
+          var r = window.__xm.__simBookHeard(chId);
+          if(r && r.err) return r;
+          if(!P.bookProgress) P.bookProgress = {};
+          var prev = P.bookProgress[chId] || {heard:{}, seconds:0};
+          prev.quizPassed = true; prev.done = true;
+          P.bookProgress[chId] = prev;
+          saveData();
+          if(typeof v140RefreshBookSpeechEntry === 'function') v140RefreshBookSpeechEntry();
+          return r;
+        }catch(e){ return {err:String(e)}; }
+      }
     });
   }catch(e){}
 }
