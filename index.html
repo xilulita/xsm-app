@@ -43,6 +43,12 @@
   .hero .slogan{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.7}
   .hero .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
   .tag{font-size:11px;color:#9A5A44;background:#FDEEE8;border:1px solid #F4D2C6;border-radius:999px;padding:3px 10px}
+  .promo-entry{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:9px 20px;border-radius:999px;
+    background:linear-gradient(135deg,#FBE3DC 0%,#FDEEE8 100%);border:1.5px solid #F0B8A8;color:#C4573F;
+    font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 8px 16px -10px rgba(196,87,63,.7)}
+  .promo-entry .arr{transition:transform .15s ease}
+  .promo-entry:active{transform:scale(.98)}
+  .promo-entry:active .arr{transform:translateX(3px)}
 
   /* 设备识别条 */
   .device-tip{display:none;text-align:center;font-size:14px;font-weight:800;line-height:1.75;
@@ -250,6 +256,7 @@
       <span class="tag">离线可用</span>
       <span class="tag">数据存本机</span>
     </div>
+    <a class="promo-entry" href="./promo.html">📣 看看小书苗的宣传介绍图<span class="arr">→</span></a>
   </header>
 
   <div class="device-tip android">📱 已识别到你是<b>安卓手机</b>，跟着下面橙色卡片操作即可</div>
