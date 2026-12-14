@@ -146,12 +146,12 @@
     <h2><span class="dot"></span>安卓手机 · 直接安装</h2>
     <p class="hint">不用添加到桌面，下载后像普通 App 一样安装，桌面就有「小书苗」。</p>
 
-    <a class="dl" id="dlBtn" href="https://github.com/xilulita/xsm-app/releases/download/v1.3.0/xiaoshumiao.apk" download="xiaoshumiao.apk">
+    <a class="dl" id="dlBtn" href="https://github.com/xilulita/xsm-app/releases/download/v1.4.0/xiaoshumiao.apk" download="xiaoshumiao.apk">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       下载安卓 App 安装包
     </a>
     <div class="dl-meta">
-      <span>版本 v1.3.0</span><span class="sep"></span><span id="apkSize">安装包约 44.1 MB</span><span class="sep"></span><span>安卓 5.1 及以上</span>
+      <span>版本 v1.4.0</span><span class="sep"></span><span id="apkSize">安装包约 44.1 MB</span><span class="sep"></span><span>安卓 5.1 及以上</span>
     </div>
     <button type="button" class="copy-link" id="copyLink">复制下载链接，发给家长 / 到浏览器打开</button>
 
@@ -271,7 +271,7 @@
 
   // 尝试读取 APK 大小（同源 HEAD），失败则保留默认文案
   try{
-    fetch('https://github.com/xilulita/xsm-app/releases/download/v1.3.0/xiaoshumiao.apk', { method:'HEAD' }).then(function(r){
+    fetch('https://github.com/xilulita/xsm-app/releases/download/v1.4.0/xiaoshumiao.apk', { method:'HEAD' }).then(function(r){
       var len = r.headers.get('Content-Length');
       if(len){
         var mb = (Number(len)/1024/1024);
