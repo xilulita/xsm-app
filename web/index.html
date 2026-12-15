@@ -2599,6 +2599,149 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app.dark .bk-modebar button{background:#2C261E;border-color:#5A4628}
 #xm-app.dark .bk-modebar button .bm-t{color:#D8C9AE}
 #xm-app.dark .bk-modebar button .bm-s{color:#A99878}
+
+/* ================= v1.12.0 我的页档案卡 / 成长体系 / 交互修复 ================= */
+/* 档案卡：头像加大、名字与称号徽章同行、编辑改纯图标圆钮、整体垂直居中更和谐 */
+#xm-app .mine-hero{gap:13px;padding:17px 15px;align-items:center}
+#xm-app .mine-avatar{width:80px;height:80px;border-width:2.5px;flex:0 0 auto}
+#xm-app .mine-avatar svg{width:38px;height:38px}
+#xm-app .mine-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#xm-app .mine-avatar .ma-cam{width:22px;height:22px;font-size:11px;right:-4px;bottom:-4px;border-width:2.5px}
+#xm-app .mine-id{justify-content:center;gap:5px}
+#xm-app .mine-name-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#xm-app .mine-name{font-size:19px;line-height:1.2}
+#xm-app .mine-title-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:99px;border:1px solid #E3B266;background:linear-gradient(135deg,#F8E3B8,#F0C87E);color:#8A5A24;font-family:inherit;font-size:10px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
+#xm-app .mine-title-badge:active{transform:scale(.95)}
+#xm-app .mine-sub{font-size:11px;color:#9A7B46;font-weight:800;letter-spacing:.02em}
+#xm-app .mine-edit{flex:0 0 auto;width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:16px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
+#xm-app .mine-edit:active{transform:scale(.92)}
+@media (max-width:360px){
+  #xm-app .mine-avatar{width:68px;height:68px}
+  #xm-app .mine-avatar svg{width:32px;height:32px}
+  #xm-app .mine-name{font-size:17px}
+  #xm-app .mine-title-badge{font-size:9.5px;padding:2px 8px}
+  #xm-app .mine-edit{width:34px;height:34px;font-size:15px}
+}
+/* 连续打卡卡 / 成长值卡可点 */
+#xm-app .mine-streak.clickable,#xm-app .mine-grow.clickable{cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+#xm-app .mine-streak.clickable:active,#xm-app .mine-grow.clickable:active{transform:scale(.985)}
+#xm-app .ms-more{display:block;margin-top:5px;font-size:9.5px;font-weight:900;color:#C4573F;letter-spacing:.02em}
+#xm-app .mg-more{display:block;margin-top:7px;text-align:center;font-size:10px;font-weight:900;color:#B8542F}
+/* 素材本图标改笔记本 emoji + 朗读记录小入口 */
+#xm-app .mf-book{font-size:18px;background:linear-gradient(135deg,#FBEFD6,#F6E0BC)}
+#xm-app .mine-rec-entry{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:9px;padding:9px 10px;border-radius:12px;border:1px solid #E3C9A0;background:#FDF6E7;color:#9A6A2E;font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer}
+#xm-app .mine-rec-entry:active{transform:scale(.98)}
+#xm-app .mine-rec-entry span{font-size:14px}
+/* 清空二次确认：按钮等宽、不换行、不溢出 */
+#xm-app .dc-confirm-btns .dc-btn{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px;padding-right:6px}
+#xm-app .dc-confirm-btns .dc-btn.danger{font-size:12px}
+/* 范文头部：绿色短胶囊与金色星级胶囊始终同一行，不被挤成两行 */
+#xm-app .essayhead .etag2{white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#xm-app .essayhead .star-badge{white-space:nowrap;flex:0 0 auto}
+
+/* ===== 成长体系页 ===== */
+#xm-app .growth-scroll{padding-top:12px;padding-bottom:20px}
+#xm-app .growth-hero{position:relative;padding:16px 15px 14px;border-radius:20px;background:linear-gradient(140deg,#FBEFD6,#F7E0BC 60%,#FBE7D2);border:1px solid #EAD2A4;box-shadow:0 12px 26px -18px rgba(150,105,40,.9);overflow:hidden}
+#xm-app .growth-hero::after{content:"🌱";position:absolute;right:-6px;bottom:-14px;font-size:74px;opacity:.12;pointer-events:none}
+#xm-app .gh-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#xm-app .gh-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:99px;background:linear-gradient(135deg,#F6D9A8,#EFC27E);border:1px solid #E3B266;color:#8A5A24;font-size:12px;font-weight:900;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
+#xm-app .gh-points{font-size:10.5px;font-weight:800;color:#9A7B46;white-space:nowrap}
+#xm-app .gh-points b{font-size:17px;color:#C4573F;font-weight:900;margin-right:2px}
+#xm-app .growth-hero h2{margin:2px 0 3px;font-family:"KaiTi","STKaiti","楷体",Georgia,serif;font-size:22px;font-weight:700;color:#5A3E1C;letter-spacing:.03em}
+#xm-app .gh-sub{margin:0 0 11px;font-size:10.5px;line-height:1.6;color:#9A7B46;font-weight:700}
+#xm-app .gh-bar{height:9px;border-radius:99px;background:rgba(180,120,50,.18);overflow:hidden}
+#xm-app .gh-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B45C,#E4705B);transition:width .5s ease}
+#xm-app .gh-next{margin:7px 0 12px;font-size:10px;font-weight:800;color:#B07A44}
+#xm-app .gh-quick{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#xm-app .gh-quick>div{background:rgba(255,253,247,.78);border:1px solid #F0E0C2;border-radius:13px;padding:8px 2px;text-align:center}
+#xm-app .gh-quick b{display:block;font-size:17px;font-weight:900;color:#C4573F;line-height:1.1}
+#xm-app .gh-quick span{display:block;margin-top:3px;font-size:9px;color:#9A8464;font-weight:700;line-height:1.2}
+#xm-app .growth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}
+#xm-app .gtab{padding:11px 8px;border-radius:14px;border:1.5px solid #E7D8C2;background:#FFFDF7;color:#8C7F6C;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;transition:all .15s ease}
+#xm-app .gtab.on{background:linear-gradient(135deg,#FDEEE9,#FBE0D6);border-color:#E8A48E;color:#C4573F;box-shadow:0 6px 14px -10px rgba(196,87,63,.8)}
+#xm-app .gtab:active{transform:scale(.97)}
+#xm-app .gpanel{display:flex;flex-direction:column;gap:11px}
+#xm-app .glist{display:flex;flex-direction:column;gap:9px}
+#xm-app .glevel{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:16px;background:#FFFDF7;border:1.5px solid #EFE2C8;box-shadow:0 8px 18px -16px rgba(120,90,40,.8)}
+#xm-app .glevel.got{border-color:#EAD2A4;background:linear-gradient(135deg,#FFFCF4,#FDF4E2)}
+#xm-app .glevel.cur{border-color:#E4705B;background:linear-gradient(135deg,#FFF3EC,#FDE7D8);box-shadow:0 10px 22px -14px rgba(196,87,63,.9)}
+#xm-app .gl-icon{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#F6EBD4;border:1px solid #EBD9BE}
+#xm-app .glevel.cur .gl-icon{background:linear-gradient(135deg,#FBD9C8,#F6C4A8);border-color:#EFB59A}
+#xm-app .gl-body{flex:1;min-width:0}
+#xm-app .gl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#xm-app .gl-top b{font-size:13.5px;font-weight:900;color:#4A3820}
+#xm-app .gl-now{flex:0 0 auto;font-style:normal;font-size:9px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E8845C,#D9573F);border-radius:99px;padding:2px 8px;white-space:nowrap}
+#xm-app .gl-done{flex:0 0 auto;font-style:normal;font-size:9px;font-weight:900;color:#5E7442;background:#E7F0D8;border-radius:99px;padding:2px 8px;white-space:nowrap}
+#xm-app .gl-lock{flex:0 0 auto;font-style:normal;font-size:9px;font-weight:900;color:#A99B85;background:#F0E9DB;border-radius:99px;padding:2px 8px;white-space:nowrap}
+#xm-app .gl-body p{margin:4px 0 6px;font-size:10.5px;line-height:1.6;color:#8A7A64}
+#xm-app .gl-need{font-size:9.5px;font-weight:800;color:#B08A52}
+#xm-app .gstreak-now{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:linear-gradient(135deg,#FFF3DF,#FDE3CE);border:1px solid #F0D3A8}
+#xm-app .gsn-fire{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#F6B95C,#E8845C);box-shadow:0 8px 14px -8px rgba(210,110,60,.9)}
+#xm-app .gstreak-now b{display:block;font-size:15px;font-weight:900;color:#9A4A26}
+#xm-app .gstreak-now span{display:block;margin-top:3px;font-size:10.5px;line-height:1.55;color:#A2764E}
+#xm-app .gmilestones{display:flex;flex-direction:column;gap:9px}
+#xm-app .gmile{display:flex;align-items:flex-start;gap:11px;padding:12px 13px;border-radius:16px;background:#FFFDF7;border:1.5px solid #EFE2C8}
+#xm-app .gmile.got{border-color:#C9D8A8;background:linear-gradient(135deg,#FBFDF5,#F1F6E4)}
+#xm-app .gmile.next{border-color:#E8B45C;background:linear-gradient(135deg,#FFFBF0,#FDF0D6);box-shadow:0 10px 22px -16px rgba(200,150,60,.9)}
+#xm-app .gm-icon{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#F6EBD4;border:1px solid #EBD9BE}
+#xm-app .gmile.got .gm-icon{background:#E7F0D8;border-color:#C9D8A8}
+#xm-app .gm-body{flex:1;min-width:0}
+#xm-app .gm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#xm-app .gm-top b{font-size:13.5px;font-weight:900;color:#4A3820}
+#xm-app .gm-top em{flex:0 0 auto;font-style:normal;font-size:10px;font-weight:900;color:#B08A52;background:#F6EBD4;border-radius:99px;padding:2px 9px;white-space:nowrap}
+#xm-app .gm-body p{margin:4px 0 7px;font-size:10.5px;line-height:1.6;color:#8A7A64}
+#xm-app .gm-bar{height:7px;border-radius:99px;background:rgba(180,120,50,.16);overflow:hidden}
+#xm-app .gm-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B45C,#E4705B)}
+#xm-app .gmile.got .gm-bar i{background:linear-gradient(90deg,#9CB874,#6E8A4E)}
+#xm-app .gm-state{display:block;margin-top:5px;font-size:9.5px;font-weight:900;color:#B08A52}
+#xm-app .gmile.got .gm-state{color:#5E7442}
+#xm-app .gmile.next .gm-state{color:#C47A2E}
+#xm-app .growth-rule{padding:13px 14px;border-radius:16px;background:#FBF3E2;border:1px dashed #E3C9A0}
+#xm-app .growth-rule h4{margin:0 0 7px;font-size:12.5px;font-weight:900;color:#8A5A24}
+#xm-app .growth-rule p{margin:0 0 7px;font-size:10.5px;line-height:1.75;color:#7A6648}
+#xm-app .growth-rule p:last-child{margin-bottom:0}
+@media (max-width:360px){
+  #xm-app .gh-quick{gap:5px}
+  #xm-app .gh-quick b{font-size:15px}
+  #xm-app .gh-quick span{font-size:8.5px}
+  #xm-app .growth-hero h2{font-size:20px}
+  #xm-app .gtab{font-size:11.5px;padding:10px 6px}
+  #xm-app .gl-icon,#xm-app .gm-icon{width:38px;height:38px;font-size:19px}
+}
+/* 成长体系 / 档案卡深色适配 */
+#xm-app.dark .mine-title-badge{background:linear-gradient(135deg,#5A4220,#4A3518);border-color:#6E5230;color:#F0C98F}
+#xm-app.dark .mine-edit{background:#2C261E;border-color:#5A4628;color:#E0B37A}
+#xm-app.dark .mine-sub{color:#C9B489}
+#xm-app.dark .ms-more,#xm-app.dark .mg-more{color:#F0A48E}
+#xm-app.dark .mf-book{background:linear-gradient(135deg,#3A2E1C,#4A3518)}
+#xm-app.dark .mine-rec-entry{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .growth-hero{background:linear-gradient(140deg,#3A2E1C,#33291C 60%,#3A2A1E);border-color:#5A4628}
+#xm-app.dark .growth-hero h2{color:#F0C98F}
+#xm-app.dark .gh-sub{color:#C9B489}
+#xm-app.dark .gh-next{color:#D8B483}
+#xm-app.dark .gh-points{color:#C9B489}
+#xm-app.dark .gh-quick>div{background:rgba(44,38,30,.82);border-color:#4A3F30}
+#xm-app.dark .gh-quick span{color:#B9AC97}
+#xm-app.dark .gh-bar{background:rgba(240,200,140,.18)}
+#xm-app.dark .gtab{background:#2C261E;border-color:#43392C;color:#B9AC97}
+#xm-app.dark .gtab.on{background:#3A2620;border-color:#D25C44;color:#F0A48E}
+#xm-app.dark .glevel,#xm-app.dark .gmile{background:#2C261E;border-color:#43392C}
+#xm-app.dark .glevel.got{background:linear-gradient(135deg,#332C22,#3A2E1C);border-color:#5A4628}
+#xm-app.dark .glevel.cur{background:linear-gradient(135deg,#3A2620,#33241C);border-color:#D25C44}
+#xm-app.dark .gmile.got{background:linear-gradient(135deg,#2E3A24,#2C3320);border-color:#4E6338}
+#xm-app.dark .gmile.next{background:linear-gradient(135deg,#3A2E1C,#3A2A18);border-color:#8A6A34}
+#xm-app.dark .gl-top b,#xm-app.dark .gm-top b{color:#F0E4D0}
+#xm-app.dark .gl-body p,#xm-app.dark .gm-body p{color:#B9AC97}
+#xm-app.dark .gl-need,#xm-app.dark .gm-top em,#xm-app.dark .gm-state{color:#D8B483}
+#xm-app.dark .gl-icon,#xm-app.dark .gm-icon{background:#3A3128;border-color:#4A3F30}
+#xm-app.dark .gmile.got .gm-icon{background:#3A4A2E;border-color:#4E6338}
+#xm-app.dark .growth-rule{background:#2C261E;border-color:#5A4628}
+#xm-app.dark .growth-rule h4{color:#E0B37A}
+#xm-app.dark .growth-rule p{color:#C4B494}
+#xm-app.dark .gstreak-now{background:linear-gradient(135deg,#3A2C1C,#33261C);border-color:#6A4E2C}
+#xm-app.dark .gstreak-now b{color:#F0C08A}
+#xm-app.dark .gstreak-now span{color:#C9A87E}
+#xm-app.dark .gm-bar{background:rgba(240,200,140,.16)}
 </style>
 
 <script src="audio/manifest.js"></script>
@@ -13913,7 +14056,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3.6" width="16" height="16.8" rx="2.4"/><path d="M7.6 8h8.8M7.6 12h8.8M7.6 16h5.4"/></svg>',
     stack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11.5" rx="2.2"/><path d="M7 19.5h10"/></svg>',
     star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>',
-    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.8 3.8-5.6 7.2-5.6s6.3 1.8 7.2 5.6"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.9"/><path d="M8.7 7.8c.6-1.5 1.8-2.3 3.3-2.3s2.7.8 3.3 2.3"/><path d="M4.7 20.2c.9-3.8 3.8-5.7 7.3-5.7s6.4 1.9 7.3 5.7"/></svg>',
     folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2c0-1 .8-1.8 1.8-1.8h4l2 2.2h7.4c1 0 1.8.8 1.8 1.8v8.4c0 1-.8 1.8-1.8 1.8H5.3c-1 0-1.8-.8-1.8-1.8z"/></svg>',
     stamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 20h15"/><path d="M7.2 16.4h9.6l-.9-3.3H8.1z"/><circle cx="12" cy="7.2" r="3.1"/><path d="M12 10.3v2.8"/></svg>',
     mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.4" width="6" height="11" rx="3"/><path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0M12 18v3.2"/></svg>',
@@ -14010,7 +14153,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <div class="sec"><h3>这周的印章</h3><b>${wk.filter(Boolean).length} / 7</b></div>
         <div class="week">${DAYS.map((d,i) => `<span class="st ${wk[i] ? 'on' : (i === todayIdx ? 'now' : 'off')}">${d}</span>`).join('')}</div>
         ${state.checked
-          ? `<button type="button" class="cta" data-act="again-stamp">🔁 再积累一次</button>
+          ? `<button type="button" class="cta" data-act="again-stamp">🔁 继续积累</button>
              <button type="button" class="cta-link" data-act="go" data-screen="done">看看今天的收获 →</button>
              <div class="foot">今日已积累 ${state.roundsToday || 1} 次 · 连续 ${streak} 天 · 成长值 ${P.points || 0}</div>`
           : `<button type="button" class="cta" data-act="go" data-screen="read">${ICO.stamp}开始今天的打卡</button>
@@ -14300,7 +14443,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         ${state.selected.length ? '<div class="dwords"><span class="dlab">好词</span>' + state.selected.map(w => '<span>' + w + '</span>').join('') + '</div>' : ''}
         ${doneStickerHtml()}
         <div class="dacts">
-          <button type="button" class="cta" data-act="again-stamp">🔁 再积累一次</button>
+          <button type="button" class="cta" data-act="again-stamp">🔁 继续积累</button>
           <div class="dacts-row">
             <button type="button" class="ghost" data-act="go" data-screen="book">去素材本看看</button>
             <button type="button" class="ghost" data-act="go" data-screen="home">回到今日</button>
@@ -14401,11 +14544,6 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           </div>`).join('')}
           ${state.recordings.length > 2 ? `<button type="button" class="rec-more" data-act="go" data-screen="records">查看全部 ${state.recordings.length} 条朗读记录<span class="arrow">›</span></button>` : '<p class="recwarn">录音保存在这台设备的本机，刷新或重开都能回放；换设备请用底部「导出备份」。</p>'}
         </div>` : ''}
-        <div class="bstat">
-          <div><b>${n}</b><span>素材</span></div>
-          <div><b>${totalCheckins()}</b><span>打卡天</span></div>
-          <div><b>${stickerCount()}</b><span>贴纸</span></div>
-        </div>
         <div class="filterbar">
           <div class="kindscroll" id="kindScroll" role="group" aria-label="按素材形态筛选">${filterBtns()}</div>
           <button type="button" class="filterbtn" data-act="openfilter" aria-label="按使用场景和年级筛选">
@@ -14560,7 +14698,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       </div>
       <p class="dc-tip">打卡、素材、贴纸和朗读录音都先存在这台设备本机，每次打卡还会自动留最近 3 份本地快照防误清。换手机、换浏览器或清理缓存前，先「导出备份」存一个 JSON 文件（含录音）；之后在新设备点「导入恢复」即可全部找回。</p>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
-      ${state.confirmWipe ? `<div class="dc-confirm" role="alert"><span>确定清空本机全部打卡、素材和贴纸吗？此操作不可恢复，建议先导出备份。</span><div class="dc-confirm-btns"><button type="button" class="dc-btn danger" data-act="wipeconfirm">再点一次确认清空</button><button type="button" class="dc-btn" data-act="wipecancel">取消</button></div></div>` : ''}
+      ${state.confirmWipe ? `<div class="dc-confirm" role="alert"><span>确定清空本机全部打卡、素材和贴纸吗？此操作不可恢复，建议先导出备份。</span><div class="dc-confirm-btns"><button type="button" class="dc-btn danger" data-act="wipeconfirm">确认清空</button><button type="button" class="dc-btn" data-act="wipecancel">取消</button></div></div>` : ''}
     </div>`;
   }
 
@@ -14693,7 +14831,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     var nStk = stickerCount();
     var streak = computeStreak();
     var unlockedStickers = state.stickers.filter(function(s){ return s.unlocked; });
-    var previewMats = state.materials.slice(0, 5);
+    var previewMats = state.materials.slice(0, 2);
     var previewStk = unlockedStickers.slice(0, 12);
     var name = (prof.name && String(prof.name).trim()) ? String(prof.name).trim() : '小书苗';
     var vol = state.vol || '五上';
@@ -14715,27 +14853,26 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       if(streak >= 1) return {t:'已经连续打卡 ' + streak + ' 天啦', s:'明天再来读一篇、摘几句，坚持就是超能力 🔥'};
       return {t:'累计打卡 ' + nCheck + ' 天，今天重新出发也很棒', s:'断签没关系，今天接着读，小书苗一直陪着你 💪'};
     })();
-    var milestones = [7,15,30,60,100,200,365];
-    var nextMs = null;
-    for(var mi = 0; mi < milestones.length; mi++){ if(nCheck < milestones[mi]){ nextMs = milestones[mi]; break; } }
+    /* v1.12.0：里程碑命名/进度统一走 v112NextMilestone，我的页卡片与成长体系页共用一套 */
+    var nextMsInfo = v112NextMilestone(nCheck);
     var msHtml = '';
-    if(nextMs){
-      var leftMs = nextMs - nCheck;
-      var pctMs = Math.min(100, Math.round(nCheck / nextMs * 100));
-      var msName = nextMs >= 100 ? '百日小书虫' : (nextMs >= 30 ? '月度坚持星' : (nextMs >= 15 ? '半月积累家' : '一周小达人'));
-      msHtml = '<div class="ms-bar"><i style="width:' + pctMs + '%"></i></div>'
-        + '<em>再积累 ' + leftMs + ' 天，点亮「' + msName + '」</em>';
+    if(nextMsInfo){
+      msHtml = '<div class="ms-bar"><i style="width:' + nextMsInfo.pct + '%"></i></div>'
+        + '<em>再积累 ' + nextMsInfo.left + ' 天，点亮「' + nextMsInfo.name + '」</em>';
     }else{
       msHtml = '<div class="ms-bar full"><i style="width:100%"></i></div><em>你已经集齐所有坚持里程碑，太厉害啦 👑</em>';
     }
-    var streakHtml = '<div class="mine-streak">'
+    var streakHtml = '<div class="mine-streak clickable" data-act="go" data-screen="growth" data-tab="streak" role="button" tabindex="0" aria-label="查看打卡成就与里程碑">'
       + '<span class="ms-ico">🔥</span>'
-      + '<div class="ms-body"><b>' + streakMsg.t + '</b><span>' + streakMsg.s + '</span>' + msHtml + '</div>'
+      + '<div class="ms-body"><b>' + streakMsg.t + '</b><span>' + streakMsg.s + '</span>' + msHtml
+      + '<span class="ms-more">查看打卡成就与里程碑 ›</span></div>'
       + '</div>';
-    var growHtml = '<div class="mine-grow">'
+    var lvMax = lv.lv >= 6;
+    var lvNextText = lvMax ? ('已达最高称号「' + lv.title + '」，继续积累吧') : ('再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (lv.lv + 1));
+    var growHtml = '<div class="mine-grow clickable" data-act="go" data-screen="growth" data-tab="level" role="button" tabindex="0" aria-label="查看等级称号与成长值规则">'
       + '<div class="mg-head"><span class="mg-badge">' + lv.title + '</span>'
-      +   '<div class="mg-info"><b>' + (P.points || 0) + ' 成长值</b><span>再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (lv.lv + 1) + '</span></div>'
-      +   '<span class="mg-lv">Lv.' + lv.lv + '</span></div>'
+      +   '<div class="mg-info"><b>' + (P.points || 0) + ' 成长值</b><span>' + lvNextText + '</span></div>'
+      +   '<span class="mg-lv">Lv.' + Math.min(lv.lv, 6) + '</span></div>'
       + '<div class="mg-bar"><i style="width:' + lv.pct + '%"></i></div>'
       + '<div class="mg-read">'
       +   '<div><b>' + rs.heardSentences + '</b><span>累计听读句</span></div>'
@@ -14744,6 +14881,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +   '<div><b>' + rs.recordings + '</b><span>录音回放</span></div>'
       + '</div>'
       + '<p class="mg-tip">不打卡也没关系，听读、跟读都会记在这里，攒成长值升级哦～</p>'
+      + '<span class="mg-more">查看等级称号与成长值规则 ›</span>'
       + '</div>';
     return '<div class="scr">'
       + status()
@@ -14753,8 +14891,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +     (prof.avatar ? '<img src="' + prof.avatar + '" alt="我的头像">' : ICO.user)
       +     '<span class="ma-cam">📷</span><span class="ma-ring"></span>'
       +   '</div>'
-      +   '<div class="mine-id"><b class="mine-name">' + esc(name) + '</b><span class="mine-sub">' + esc(vol) + (streak > 0 ? ' · 🔥 已连续打卡 ' + streak + ' 天' : (nCheck > 0 ? ' · 累计打卡 ' + nCheck + ' 天' : '')) + '</span></div>'
-      +   '<button type="button" class="mine-edit" data-act="profile-open">✏️ 编辑</button>'
+      +   '<div class="mine-id">'
+      +     '<div class="mine-name-row"><b class="mine-name">' + esc(name) + '</b>'
+      +     '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">🏅 ' + esc(lv.title) + ' · Lv.' + Math.min(lv.lv, 6) + '</button></div>'
+      +     '<span class="mine-sub">' + esc(v112VolFull(vol)) + '</span>'
+      +   '</div>'
+      +   '<button type="button" class="mine-edit" data-act="profile-open" aria-label="编辑昵称" title="编辑昵称">✏️</button>'
       + '</div>'
       + '<div class="mine-stats">'
       +   '<div><b>' + nCheck + '</b><span>累计打卡</span></div>'
@@ -14763,25 +14905,158 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '</div>'
       + streakHtml
       + growHtml
-      + '<details class="mine-fold" data-fold="mat" ' + (v110FoldOpen('mat') ? 'open' : '') + '>'
-      +   '<summary class="mine-fold-sum"><span class="mf-ico mf-book">' + ICO.folder + '</span><span class="mf-txt"><b>我的素材本</b><em>' + nMat + ' 条素材 · 朗读记录</em></span><span class="mf-arrow">▾</span></summary>'
-      +   '<div class="mine-fold-body">' + matRows
-      +     '<button type="button" class="mine-enter" data-act="go" data-screen="book">进入完整素材本 →</button>'
-      +   '</div>'
-      + '</details>'
       + '<details class="mine-fold" data-fold="stk" ' + (v110FoldOpen('stk') ? 'open' : '') + '>'
       +   '<summary class="mine-fold-sum"><span class="mf-ico mf-star">⭐</span><span class="mf-txt"><b>我的贴纸册</b><em>已收集 ' + nStk + ' / ' + state.stickers.length + ' 枚</em></span><span class="mf-arrow">▾</span></summary>'
       +   '<div class="mine-fold-body"><div class="mine-stkgrid">' + stkCells + '</div>'
       +     '<button type="button" class="mine-enter" data-act="go" data-screen="album">进入完整贴纸册 →</button>'
       +   '</div>'
       + '</details>'
+      + '<details class="mine-fold" data-fold="mat" ' + (v110FoldOpen('mat') ? 'open' : '') + '>'
+      +   '<summary class="mine-fold-sum"><span class="mf-ico mf-book">📒</span><span class="mf-txt"><b>我的素材本</b><em>' + nMat + ' 条素材 · ' + rs.recordings + ' 条朗读</em></span><span class="mf-arrow">▾</span></summary>'
+      +   '<div class="mine-fold-body">' + matRows
+      +     (rs.recordings > 0 ? '<button type="button" class="mine-rec-entry" data-act="go" data-screen="records"><span>🎙️</span>查看 ' + rs.recordings + ' 条朗读记录</button>' : '')
+      +     '<button type="button" class="mine-enter" data-act="go" data-screen="book">进入完整素材本 →</button>'
+      +   '</div>'
+      + '</details>'
       + '<div class="mine-tools">'
-      +   '<button type="button" class="mine-tool" data-act="go" data-screen="records"><span>🎙️</span>朗读记录</button>'
       +   '<button type="button" class="mine-tool" data-act="guide-open"><span>❓</span>使用指南</button>'
       +   '<button type="button" class="mine-tool" data-act="dark-mode"><span>' + (P.darkMode ? '☀️' : '🌙') + '</span>' + (P.darkMode ? '浅色模式' : '深色模式') + '</button>'
-      +   '<button type="button" class="mine-tool" data-act="go" data-screen="book"><span>💾</span>备份 / 清空</button>'
       + '</div>'
       + '<p class="mine-foot">小书苗 · 每天积累一点点，语文进步看得见</p>'
+      + '</div>'
+      + nav('mine')
+      + '</div>';
+  }
+
+  /* ===== v1.12.0 成长体系：年级全称 / 统一里程碑 / 最长连续 / 范文短标签 / 成长体系页 ===== */
+  function v112VolFull(v){
+    var s = String(v == null ? '' : v);
+    var m = s.match(/^([一二三四五六])\s*([上下])$/);
+    if(m){ return m[1] + '年级' + (m[2] === '上' ? '上册' : '下册'); }
+    if(s.indexOf('年级') >= 0) return s;
+    return s || '五年级上册';
+  }
+  function v112Milestones(){
+    return [
+      {days:7,   icon:'🌱', name:'一周小达人',     desc:'累计打卡满 7 天，养成每天读一点的小习惯'},
+      {days:15,  icon:'📖', name:'半月积累家',     desc:'累计打卡满 15 天，积累本开始慢慢变厚'},
+      {days:30,  icon:'⭐', name:'月度坚持星',     desc:'累计打卡满 30 天，坚持就是超能力'},
+      {days:60,  icon:'🐛', name:'两月小书虫',     desc:'累计打卡满 60 天，像小书虫一样认真啃书'},
+      {days:100, icon:'🏆', name:'百日小书虫',     desc:'累计打卡满 100 天，量变带来质变'},
+      {days:200, icon:'📚', name:'半年积累家',     desc:'累计打卡满 200 天，文笔悄悄变好'},
+      {days:365, icon:'👑', name:'年度语文小达人', desc:'累计打卡满 365 天，一整年的陪伴真了不起'}
+    ];
+  }
+  function v112NextMilestone(nCheck){
+    var list = v112Milestones();
+    for(var i = 0; i < list.length; i++){
+      if(nCheck < list[i].days){
+        var m = list[i];
+        return {days:m.days, name:m.name, icon:m.icon, left:m.days - nCheck, pct:Math.min(100, Math.round(nCheck / m.days * 100))};
+      }
+    }
+    return null;
+  }
+  function v112LongestStreak(){
+    try{
+      var keys = Object.keys(P.checkins || {}).filter(function(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }).sort();
+      if(!keys.length) return 0;
+      var best = 1, cur = 1;
+      for(var i = 1; i < keys.length; i++){
+        var prev = new Date(keys[i - 1] + 'T00:00:00');
+        var d = new Date(keys[i] + 'T00:00:00');
+        var diff = Math.round((d - prev) / 86400000);
+        if(diff === 1){ cur++; if(cur > best) best = cur; } else { cur = 1; }
+      }
+      return best;
+    }catch(e){ return 0; }
+  }
+  function essayTagShort(tag){
+    var s = String(tag == null ? '' : tag).trim();
+    s = s.replace(/^范文[一二三四五六七八九十百0-9]+\s*[·•・:：\-—]\s*/, '');
+    s = s.replace(/^范文[一二三四五六七八九十百0-9]+\s*/, '');
+    return s || '范文';
+  }
+  function growthView(){
+    var points = P.points || 0;
+    var lv = v140Level(points);
+    var curLv = Math.min(lv.lv, 6);
+    var lvMax = lv.lv >= 6;
+    var rs = v140ReadStats();
+    var streak = computeStreak();
+    var nCheck = totalCheckins();
+    var longest = v112LongestStreak();
+    var nMat = state.materials.length;
+    var nStk = stickerCount();
+    var tab = state.growthTab === 'streak' ? 'streak' : 'level';
+    var nextMs = v112NextMilestone(nCheck);
+    var streakWord = streak >= 30 ? '哇，已经连续坚持 ' + streak + ' 天啦，你就是班里的小书虫！'
+      : streak >= 7 ? '连续打卡 ' + streak + ' 天，坚持一周以上啦，继续保持！'
+      : streak >= 1 ? '已经连续打卡 ' + streak + ' 天啦，明天再来读一篇、摘几句吧～'
+      : (nCheck > 0 ? '今天还没打卡，现在开始也不晚，小书苗陪你重新出发 💪' : '今天就是第一天，迈出第一步吧 🌱');
+    var LEVELS = [
+      {lv:1, title:'小书童',     min:0,   icon:'🌱', desc:'刚踏上积累之路，每天读一点、摘几句，慢慢长成小书苗'},
+      {lv:2, title:'小书迷',     min:120, icon:'📖', desc:'开始迷上阅读，好词好句越攒越多'},
+      {lv:3, title:'小书虫',     min:240, icon:'🐛', desc:'手不释卷，像小书虫啃叶子一样认真读书'},
+      {lv:4, title:'小书家',     min:360, icon:'✍️', desc:'能把读到的好写法，用到自己的作文里'},
+      {lv:5, title:'小书博士',   min:480, icon:'🎓', desc:'博览群书、积累丰厚，说起话来出口成章'},
+      {lv:6, title:'语文小达人', min:600, icon:'👑', desc:'语文功底扎实，是班里人人夸奖的小榜样'}
+    ];
+    var levelPanel = '<div class="gpanel"><div class="glist">' + LEVELS.map(function(L){
+      var got = points >= L.min;
+      var cur = L.lv === curLv;
+      var cls = 'glevel' + (cur ? ' cur' : '') + (got ? ' got' : '');
+      var stateTxt = cur ? '<em class="gl-now">当前称号</em>' : (got ? '<em class="gl-done">已获得</em>' : '<em class="gl-lock">未解锁</em>');
+      var needTxt = L.lv === 1 ? '起步称号，打卡即可获得' : (L.lv === 6 ? '累计 600 成长值 · 最高称号' : '累计 ' + L.min + ' 成长值');
+      return '<div class="' + cls + '">'
+        + '<span class="gl-icon">' + L.icon + '</span>'
+        + '<div class="gl-body"><div class="gl-top"><b>Lv.' + L.lv + ' · ' + L.title + '</b>' + stateTxt + '</div>'
+        + '<p>' + L.desc + '</p>'
+        + '<span class="gl-need">' + needTxt + '</span></div></div>';
+    }).join('') + '</div>'
+      + '<div class="growth-rule"><h4>成长值怎么获得？</h4>'
+      + '<p>每次完成一次打卡积累（盖章）都会获得成长值：基础 10 分，每积累 10 个字加 1 分，每个好词加 2 分、每处好句加 3 分；当天第一次打卡还会额外奖励 20 分。读得越认真、摘得越多，成长值越高。</p>'
+      + '<p>听读、跟读和朗读录音会记在「我的 · 朗读小脚印」里，帮你看见自己的进步；完成打卡积累后就能攒成长值、升级称号啦。</p></div></div>';
+    var milestonePanel = '<div class="gpanel">'
+      + '<div class="gstreak-now"><span class="gsn-fire">🔥</span><div><b>已连续打卡 ' + streak + ' 天</b><span>' + streakWord + '</span></div></div>'
+      + '<div class="gmilestones">' + v112Milestones().map(function(M){
+        var got = nCheck >= M.days;
+        var isNext = !got && nextMs && nextMs.days === M.days;
+        var pct = got ? 100 : Math.min(100, Math.round(nCheck / M.days * 100));
+        var stateTxt = got ? '已点亮 🎉' : ('再累计 ' + (M.days - nCheck) + ' 天点亮');
+        return '<div class="gmile' + (got ? ' got' : '') + (isNext ? ' next' : '') + '">'
+          + '<span class="gm-icon">' + M.icon + '</span>'
+          + '<div class="gm-body"><div class="gm-top"><b>' + M.name + '</b><em>' + M.days + ' 天</em></div>'
+          + '<p>' + M.desc + '</p>'
+          + '<div class="gm-bar"><i style="width:' + pct + '%"></i></div>'
+          + '<span class="gm-state">' + stateTxt + '</span></div></div>';
+      }).join('') + '</div>'
+      + '<div class="growth-rule"><h4>打卡小说明</h4>'
+      + '<p>「连续打卡」是从今天往前连续打卡的天数，断签后会重新计算；「累计打卡」是你一共打卡的天数，只增不减，上面的里程碑按累计天数点亮，断签也不会收回已经获得的成就。</p>'
+      + '<p>每天完成一次打卡积累（听读或朗读训练 + 挑好词好句 + 盖章）就算打卡成功；一天可以多次积累，每次盖章都有成长值。</p></div></div>';
+    var nextText = lvMax ? ('已达最高称号「' + lv.title + '」，继续积累吧') : ('再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (curLv + 1));
+    return '<div class="scr">'
+      + status()
+      + '<div class="scroll growth-scroll">'
+      + '<button type="button" class="subback" data-act="back" data-fallback="mine">‹ 返回我的</button>'
+      + '<div class="growth-hero">'
+      +   '<div class="gh-top"><span class="gh-badge">🏅 ' + lv.title + ' · Lv.' + curLv + '</span><span class="gh-points"><b>' + points + '</b> 成长值</span></div>'
+      +   '<h2>我的成长体系</h2>'
+      +   '<p class="gh-sub">每天读一点、摘几句，成长值和打卡成就都会慢慢攒起来</p>'
+      +   '<div class="gh-bar"><i style="width:' + lv.pct + '%"></i></div>'
+      +   '<p class="gh-next">' + nextText + '</p>'
+      +   '<div class="gh-quick">'
+      +     '<div><b>' + streak + '</b><span>当前连续(天)</span></div>'
+      +     '<div><b>' + longest + '</b><span>最长连续(天)</span></div>'
+      +     '<div><b>' + nCheck + '</b><span>累计打卡(天)</span></div>'
+      +     '<div><b>' + nMat + '</b><span>素材(条)</span></div>'
+      +   '</div>'
+      + '</div>'
+      + '<div class="growth-tabs">'
+      +   '<button type="button" class="gtab' + (tab === 'level' ? ' on' : '') + '" data-act="growth-tab" data-tab="level">🏅 等级称号</button>'
+      +   '<button type="button" class="gtab' + (tab === 'streak' ? ' on' : '') + '" data-act="growth-tab" data-tab="streak">🔥 打卡成就</button>'
+      + '</div>'
+      + (tab === 'level' ? levelPanel : milestonePanel)
       + '</div>'
       + nav('mine')
       + '</div>';
@@ -15103,7 +15378,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         ${u.grade === '课外' ? `<div class="bheadbook"><span class="bcover">${BOOK_ART[u.id] || ''}</span><span class="binfo2"><span class="bkind">${u.genre} · ${gradeLabel(u.band)}</span><b class="${u.topic.length > 6 ? 'long' : ''}">${u.topic.length > 6 ? u.topic : '《' + u.topic + '》'}</b></span></div>` : ''}
         ${state.unitGuideDismissed ? '' : `<div class="unit-guide" role="note"><span class="ug-ico">📣</span><span class="ug-txt">先读一读范文、看看逐句精读的批注，再点底部「开始积累」；进去后可以选「听读积累」或「朗读训练」。</span><button type="button" class="ug-x" data-act="unit-guide-close" aria-label="知道了">✕</button></div>`}
         <div class="essayhead">
-          <span class="etag2">${essay.tag || '范文'}</span>
+          <span class="etag2">${essayTagShort(essay.tag || '范文')}</span>
           ${essay.level ? `<span class="elevel">${essay.level}</span>` : ''}
           <h3>${bookTitle(essay.title)}</h3>
         </div>
@@ -15127,8 +15402,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <p class="rlen">全文 ${unitChars(u)} 字 · ${gradeLabel(u.band)}</p>
       </div>
       <div class="pickbar">
-        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇，可再积累一次' : '今天已打过卡，也能再积累这篇') : '准备好了吗？'}</b><span>${state.checked ? '多挑些好词好句，每次都有成长值' : '用这篇开始今天的积累'}</span></div>
-        <button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}">${state.checked ? '再积累一次' : '开始积累'}</button>
+        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇，可继续积累' : '今天已打过卡，也能继续积累') : '准备好了吗？'}</b><span>${state.checked ? '多挑些好词好句，每次都有成长值' : '用这篇开始今天的积累'}</span></div>
+        <button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}">${state.checked ? '继续积累' : '开始积累'}</button>
       </div>
       <div class="note-sheet-mask" id="noteMask" data-act="note-close"></div>
       <div class="note-sheet" id="noteSheet" role="dialog" aria-modal="true" aria-label="名师旁批">
@@ -15882,7 +16157,16 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const btn = e.target.closest('[data-act]');
     if(!btn || !view.contains(btn)) return;
     const act = btn.dataset.act;
-    if(act === 'go') go(btn.dataset.screen);
+    if(act === 'go'){
+      /* v1.12.0：从我的页成长卡/称号徽章进入成长体系页时，带上要定位的 tab（level/streak） */
+      if(btn.dataset.tab) state.growthTab = btn.dataset.tab;
+      go(btn.dataset.screen);
+    }
+    else if(act === 'growth-tab'){
+      state.growthTab = btn.dataset.tab || 'level';
+      v111ForceTop();
+      render();
+    }
     else if(act === 'back') navBack(btn.dataset.fallback || btn.dataset.screen);
     else if(act === 'word') toggleWord(btn.dataset.word, btn);
     else if(act === 'pick') togglePick(btn.dataset.id, btn);
@@ -16024,7 +16308,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'reset') resetAll();
     else if(act === 'exportdata') exportBackup();
     else if(act === 'backupimport'){ const fi = document.getElementById('importFile'); if(fi) fi.click(); }
-    else if(act === 'wipe'){ state.confirmWipe = true; render(); }
+    else if(act === 'wipe'){
+      /* v1.12.0：展开二次确认；确认框自动滚入可视区的逻辑统一放在生效 render() 末尾同步处理，
+         保证后台标签/低端机也能一次到位，且只做最小滚动、不强制回顶。 */
+      state.confirmWipe = true; render();
+    }
     else if(act === 'wipeconfirm') resetAll();
     else if(act === 'wipecancel'){ state.confirmWipe = false; render(); }
     else if(act === 'openaddmat') openAddMat();
@@ -16049,7 +16337,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       if(state.bookFrom === 'album'){ navBack('album'); }
       else { state.syncTab = 'kd'; navBack('sync'); }
     }
-    else if(act === 'bookchapter'){ TTS.stop(true); const bs = bookState(); bs.idx = Number(btn.dataset.i) || 0; bs.quiz = {}; render(); const sc = view.querySelector('.scroll'); if(sc) sc.scrollTop = 0; }
+    else if(act === 'bookchapter'){ TTS.stop(true); const bs = bookState(); bs.idx = Number(btn.dataset.i) || 0; bs.quiz = {}; render(); /* v1.12.0：点故事横条切换故事/章节只换内容，不强制滚动复位；render 已按 v111 记忆恢复点击前位置，避免滚轮跳回最顶 */ }
     else if(act === 'bookplay') TTS.start('book', btn.dataset.cid, 0, true);
     else if(act === 'bookquiz') answerBookQuiz(btn);
     else if(act === 'bookdone') completeBookChapter();
@@ -17996,7 +18284,7 @@ function render(){
     var __oldSc = view.querySelector('.scroll');
     if(__oldSc && __v111LastScreen) __v111ScrollMem[__v111LastScreen] = __oldSc.scrollTop;
   }catch(e){}
-  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
+  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView, growth:growthView})[state.screen]();
   var app = document.getElementById('xm-app');
   if(app){
     var dual = false;
@@ -18019,6 +18307,20 @@ function render(){
       else if(NAV_TABS.indexOf(state.screen) >= 0){ __top = __v111ScrollMem[state.screen] || 0; }
       else { __top = 0; }
       __newSc.scrollTop = __top;
+      /* v1.12.0：素材本“清空重来”二次确认框展开时，在恢复记忆位置之后，只做最小滚动把确认框（含两个按钮）
+         完整带进 .scroll 可视区。这里同步计算（读 rect 会强制 reflow），不依赖 rAF/setTimeout，
+         后台标签、低端机或 WebView 节流时也能一次到位；不回顶、不影响其他页面。 */
+      if(state.screen === 'book' && state.confirmWipe){
+        var __cf = __newSc.querySelector('.dc-confirm');
+        if(__cf){
+          var __sr = __newSc.getBoundingClientRect(), __cr = __cf.getBoundingClientRect();
+          var __t = __newSc.scrollTop, __gap = 12;
+          if(__cr.top < __sr.top + __gap){ __t = __newSc.scrollTop - (__sr.top + __gap - __cr.top); }
+          else if(__cr.bottom > __sr.bottom - __gap){ __t = __newSc.scrollTop + (__cr.bottom - (__sr.bottom - __gap)); }
+          __t = Math.max(0, Math.min(__t, __newSc.scrollHeight - __newSc.clientHeight));
+          __newSc.scrollTop = __t;
+        }
+      }
     }
     __v111LastScreen = state.screen;
   }catch(e){ __v111LastScreen = state.screen; }
@@ -18404,7 +18706,7 @@ function doStamp(){
     try{ if(typeof v110OpenReq === 'function') v110OpenReq('stamp'); }catch(e){}
     return;
   }
-  /* 校验全部通过后再加短锁，防止双击重复提交（不影响孩子主动“再积累一次”） */
+  /* 校验全部通过后再加短锁，防止双击重复提交（不影响孩子主动“继续积累”） */
   if(state.stampLock && Date.now() - state.stampLock < 1200) return;
   state.stampLock = Date.now();
 
@@ -18994,7 +19296,7 @@ function speechSheetHtml(){
 function guideSheetHtml(){
   var rows = [
     {ico:'🧭', t:'底部三个按钮怎么用', d:'v1.8.0 起底部只有三个按钮：<b>「今日」</b>看今天的句子、捡好词、看印章；<b>「积累册」</b>看课内范文、通用积累和课外阅读；<b>「我的」</b>里可以填名字、看素材本和贴纸册、回放朗读录音、备份数据。素材本和贴纸册都收进了「我的」，点一下功能条就能展开预览，再点「进入完整素材本 / 贴纸册」看全部。'},
-    {ico:'🌱', t:'每天怎么打卡（两种读法，任选一种）', d:'点首页「开始今天的打卡」后，先选一种读法。<b>「听读积累」</b>适合第一次读、还不太熟的孩子，侧重积累文章内容：先点底部「开始听读」听老师读，听够要求的句数，再到选素材页挑好词好句；这一种模式下，每条好词好句都要点「🎤 跟读评分」大声读一遍、达标后才能盖章。<b>「朗读训练」</b>适合已经会读、想快点完成的孩子，侧重锻炼口才表达：进来先点底部「朗读训练」大声读整篇范文，系统会跟读评分并留下录音，读满 1 分钟、有了录音才能去选素材；选好素材后每条点「🔊 听读确认」听一遍即可。进入后顶部随时可以「换一种」。<b>一天可以多次积累</b>：盖完章还想再读再摘，点完成页或首页的「🔁 再积累一次」就行，每次都有成长值，攒够能升级；就算不打卡，只听读、跟读，这些练习也会记在「我的」页的朗读小脚印里。'},
+    {ico:'🌱', t:'每天怎么打卡（两种读法，任选一种）', d:'点首页「开始今天的打卡」后，先选一种读法。<b>「听读积累」</b>适合第一次读、还不太熟的孩子，侧重积累文章内容：先点底部「开始听读」听老师读，听够要求的句数，再到选素材页挑好词好句；这一种模式下，每条好词好句都要点「🎤 跟读评分」大声读一遍、达标后才能盖章。<b>「朗读训练」</b>适合已经会读、想快点完成的孩子，侧重锻炼口才表达：进来先点底部「朗读训练」大声读整篇范文，系统会跟读评分并留下录音，读满 1 分钟、有了录音才能去选素材；选好素材后每条点「🔊 听读确认」听一遍即可。进入后顶部随时可以「换一种」。<b>一天可以多次积累</b>：盖完章还想再读再摘，点完成页或首页的「🔁 继续积累」就行，每次都有成长值，攒够能升级；就算不打卡，只听读、跟读，这些练习也会记在「我的」页的朗读小脚印里。'},
     {ico:'🎤', t:'选素材时的按钮怎么点（重点）', d:'选素材页里，<b>每种读法只显示对应的一个按钮</b>，不会两个按钮摆在一起让孩子分不清：「听读积累」时，好词下方是「🎤 跟读我选的 N 个好词」，每条好句好段下方是「🎤 跟读评分」，点进去照着读、系统打分，达标后按钮变绿勾；「朗读训练」时，要先在文章页点底部「朗读训练」读满 1 分钟、留下录音，才能进入选素材，选素材后好词下方是「🔊 听读我选的 N 个好词」，每条素材下方是「🔊 听读确认」，点一下听老师读这条，听完自动打勾。所有选中的好词好句都确认完、凑够 100 字，「盖章」按钮才会亮。'},
     {ico:'🖍️', t:'逐句精读的彩色批注怎么看', d:'在「积累册 · 课内素材」打开一篇范文，点「逐句精读」，原文里有批注的句子会用不同颜色的蜡笔色块涂出来，色块上的数字是第几条批注。<b>直接点彩色句子</b>，就会从底部弹出这一句的老师批注卡片，还能用「上一句 / 下一句」连着看；不再在文章中间插长长的批注卡，避免滑到批注却看不到对应原句。'},
     {ico:'📒', t:'素材本、贴纸册和「已积累」去哪了', d:'底部点「我的」，就能看到「我的素材本」和「我的贴纸册」两个折叠条，点开先看最近的素材和已收集的贴纸，再点「进入完整素材本 / 贴纸册」看全部。跟读评分达标后点「收进素材本」，这条素材就存进素材本；已经收进素材本的素材会从「积累册 · 通用积累」的待积累列表里藏起来，底部绿色「已积累 N 条」点开可回看。'},
@@ -19795,6 +20097,13 @@ try{
     /* v1.11.0 验收钩子：直接打开跟读弹窗 / 进入指定单元（仅 ?test=1） */
     window.__xm.v140OpenSpeech = v140OpenSpeech;
     window.__xm.openUnit = openUnit;
+    /* v1.12.0 验收钩子：成长体系 / 年级全称 / 范文短标签（仅 ?test=1） */
+    window.__xm.v140Level = v140Level;
+    window.__xm.v112LongestStreak = v112LongestStreak;
+    window.__xm.v112NextMilestone = v112NextMilestone;
+    window.__xm.v112VolFull = v112VolFull;
+    window.__xm.essayTagShort = essayTagShort;
+    window.__xm.growthView = growthView;
   }
 }catch(e){}
 
