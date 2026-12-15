@@ -215,13 +215,14 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .sec b{font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#A79A86}
 #xm-app .words{display:flex;flex-wrap:wrap;gap:10px 12px}
 /* v1.9.0 首页“今天捡到的词”默认完整露出两行（折叠高度由 JS 按实际胶囊精确测量，这里给稳妥兜底），其余点“展开全部”查看 */
-#xm-app .words-clamp{max-height:64px;overflow:hidden;position:relative;transition:max-height .28s ease}
+#xm-app .words-clamp{max-height:64px;overflow:hidden;position:relative;transition:max-height .28s ease;margin:5px 0 7px}
 #xm-app .words-clamp.open{max-height:420px}
 #xm-app .words-more{display:block;margin:10px auto 0;padding:6px 16px;border-radius:999px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;font-size:11px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #xm-app .words-more:active{transform:scale(.96)}
 #xm-app .words-more[hidden]{display:none}
 #xm-app.dark .words-more{background:#332C22;border-color:#4A3F30;color:#E0B37A}
-#xm-app .wchip{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#F3C860;color:#54462C;box-shadow:0 0 0 3px #FFFDF7,0 8px 12px -9px rgba(100,80,40,.55);transform:rotate(-1.2deg)}
+#xm-app .wchip{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#F3C860;color:#54462C;box-shadow:inset 0 0 0 2px rgba(255,253,247,.96),0 8px 12px -9px rgba(100,80,40,.55);transform:rotate(-1.2deg)}
+#xm-app.dark .wchip{box-shadow:inset 0 0 0 2px rgba(240,230,210,.92),0 8px 14px -9px rgba(0,0,0,.7)}
 #xm-app .wchip:nth-child(2){background:#C9B7E2;transform:rotate(1.1deg)}
 #xm-app .wchip:nth-child(3){background:#B9CE9E;transform:rotate(-.5deg)}
 #xm-app .week{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
@@ -2238,7 +2239,7 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .subback:active{transform:scale(.96)}
 #xm-app .mine-scroll{padding-top:12px;padding-bottom:18px}
 #xm-app .mine-hero{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:20px;background:linear-gradient(135deg,#FBEFD6,#F6E3C2);border:1px solid #EAD2A4;box-shadow:0 10px 24px -16px rgba(150,105,40,.8)}
-#xm-app .mine-avatar{flex:0 0 auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff8ec;border:2px solid #E3C489;color:#B07A2E;box-shadow:inset 0 1px 0 #fff}
+#xm-app .mine-avatar{flex:0 0 auto;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#fff8ec;border:2px solid #E3C489;color:#B07A2E;box-shadow:inset 0 1px 0 #fff}
 #xm-app .mine-avatar svg{width:30px;height:30px}
 #xm-app .mine-id{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
 #xm-app .mine-name{font-size:18px;font-weight:900;color:#5A3E1C;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2308,7 +2309,7 @@ body.xm-native #xm-app .panel{display:none!important}
 @media (max-width:360px){
   #xm-app .mine-stkgrid{grid-template-columns:repeat(5,1fr)}
   #xm-app .mine-name{font-size:16.5px}
-  #xm-app .mine-avatar{width:48px;height:48px}
+  #xm-app .mine-avatar{width:58px;height:58px}
 }
 /* ===== v1.8.0 step1 底栏重做：圆麦克风 + 弹性主按钮一行，闸门提示整行，窄屏不溢出 ===== */
 #xm-app .pickbar.pickbar-step1{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 13px calc(10px + env(safe-area-inset-bottom))}
@@ -2391,11 +2392,11 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .gatehint.gatedirect .gh-bar i{background:linear-gradient(90deg,#7FA8D8,#2F5E93)}
 #xm-app.dark .gatehint.gatedirect .gh-bar{background:rgba(169,205,236,.18)}
 /* ===== v1.8.0 跟读弹层：范文区限高、提示紧凑，小屏完整可见不被裁 ===== */
-#xm-app .speech-sheet .sp-target{max-height:min(30vh,200px);font-size:13.5px;line-height:1.85}
+#xm-app .speech-sheet .sp-target{max-height:min(48vh,340px);overflow-y:auto;-webkit-overflow-scrolling:touch;font-size:13.5px;line-height:1.9}
 #xm-app .speech-sheet .sp-target.sp-words{max-height:none}
 #xm-app .speech-sheet .sp-tip{font-size:11px;line-height:1.65;padding:9px 11px;margin-bottom:12px}
 @media (max-height:700px){
-  #xm-app .speech-sheet .sp-target{max-height:24vh}
+  #xm-app .speech-sheet .sp-target{max-height:min(42vh,280px)}
 }
 /* ===== v1.8.0 多次积累：完成页奖励条 + 首页次链接 + 我的页成长值/朗读脚印 ===== */
 #xm-app .dgain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:12px 0 2px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,#FDF1E2,#FBE7D2);border:1px dashed #E8B98A;font-size:11px;line-height:1.5}
@@ -2500,9 +2501,11 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .req-item .ri-txt b{display:block;font-size:12.5px;margin-bottom:1px}
 #xm-app .req-item .ri-txt span{font-size:10.5px;color:#8C7F6C}
 #xm-app .req-item.done .ri-txt span{color:#6E8350}
-#xm-app .req-card .req-acts{display:flex;gap:9px}
-#xm-app .req-card .req-acts .ghost{flex:1;height:42px;border-radius:13px}
-#xm-app .req-card .req-acts .cta{flex:1.4;height:42px;border-radius:13px;font-size:14px}
+#xm-app .req-card .req-acts{display:flex;align-items:stretch;gap:9px}
+#xm-app .req-card .req-acts .ghost{flex:1 1 0;min-width:0;margin:0;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:13px;line-height:1}
+#xm-app .req-card .req-acts .cta{flex:1.4 1 0;min-width:0;margin:0;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 10px;border-radius:13px;font-size:14px;line-height:1}
+/* v1.11.0：其余并排按钮行统一清掉全局 .cta 的 margin-top，保证同一水平线 */
+#xm-app .dacts-row > button,#xm-app .fs-foot > button,#xm-app .ss-acts > button{margin-top:0}
 
 /* —— 我的页头像：可点击上传 —— */
 #xm-app .mine-avatar{position:relative;cursor:pointer;overflow:visible}
@@ -2511,7 +2514,7 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .mine-avatar .ma-ring{position:absolute;inset:-3px;border-radius:50%;border:2px dashed rgba(228,112,91,.55);opacity:0;transition:opacity .15s}
 #xm-app .mine-avatar:active .ma-ring{opacity:1}
 #xm-app .pf-avatar-row{display:flex;align-items:center;gap:13px;margin:2px 0 12px}
-#xm-app .pf-avatar{width:62px;height:62px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#fff8ec;border:2px solid #E3C489;display:grid;place-items:center;color:#B07A2E;position:relative;cursor:pointer}
+#xm-app .pf-avatar{width:74px;height:74px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#fff8ec;border:2px solid #E3C489;display:grid;place-items:center;color:#B07A2E;position:relative;cursor:pointer}
 #xm-app .pf-avatar img{width:100%;height:100%;object-fit:cover}
 #xm-app .pf-avatar svg{width:32px;height:32px}
 #xm-app .pf-avatar .pa-cam{position:absolute;right:-2px;bottom:-2px;width:21px;height:21px;border-radius:50%;background:#E4705B;color:#fff;display:grid;place-items:center;font-size:10px;border:2px solid #FFFCF6}
@@ -13876,7 +13879,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     kdKey:null,
     essayId:null,
     showMarks:true,
-    annotExpand:false,
+    annotExpand:true,
     noteIdx:null,
     sheetId:null,
     confirmDel:false,
@@ -14011,7 +14014,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
              <button type="button" class="cta-link" data-act="go" data-screen="done">看看今天的收获 →</button>
              <div class="foot">今日已积累 ${state.roundsToday || 1} 次 · 连续 ${streak} 天 · 成长值 ${P.points || 0}</div>`
           : `<button type="button" class="cta" data-act="go" data-screen="read">${ICO.stamp}开始今天的打卡</button>
-             <div class="foot">${streak > 0 ? '已连续打卡 ' + streak + ' 天 · 素材本 ' + n + ' 条' : '今天是第一天，先打个卡吧'}</div>`}
+             ${streak > 0 ? '<div class="foot">已连续打卡 ' + streak + ' 天 · 素材本 ' + n + ' 条</div>' : ''}`}
         <div class="sec" style="margin-top:20px"><h3>最近收下</h3>${n > 0 ? `<button type="button" class="linkmore" data-act="go" data-screen="book">全部 ${n} 条 →</button>` : '<button type="button" class="linkmore" data-act="go" data-screen="read">去打卡 →</button>'}</div>
         <div class="recent">${n ? state.materials.slice(0,2).map(m => `<div class="rrow"><span class="rk">${m.kind}</span><span class="rt">${m.kind === '好词' ? m.text : '“' + m.text + '”'}</span><span class="rd">${m.date}</span></div>`).join('') : `<div class="recentempty"><span class="re-ico">${ICO.book}</span><p>还没有收下素材<br>打卡时挑几句喜欢的，就会收在这里</p><button type="button" class="re-go" data-act="go" data-screen="read">去打卡挑素材</button></div>`}</div>
       </div>
@@ -14750,7 +14753,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +     (prof.avatar ? '<img src="' + prof.avatar + '" alt="我的头像">' : ICO.user)
       +     '<span class="ma-cam">📷</span><span class="ma-ring"></span>'
       +   '</div>'
-      +   '<div class="mine-id"><b class="mine-name">' + esc(name) + '</b><span class="mine-sub">' + esc(vol) + ' · ' + (streak > 0 ? ('🔥 已连续打卡 ' + streak + ' 天') : (nCheck > 0 ? ('累计打卡 ' + nCheck + ' 天') : '今天是打卡第一天')) + '</span></div>'
+      +   '<div class="mine-id"><b class="mine-name">' + esc(name) + '</b><span class="mine-sub">' + esc(vol) + (streak > 0 ? ' · 🔥 已连续打卡 ' + streak + ' 天' : (nCheck > 0 ? ' · 累计打卡 ' + nCheck + ' 天' : '')) + '</span></div>'
       +   '<button type="button" class="mine-edit" data-act="profile-open">✏️ 编辑</button>'
       + '</div>'
       + '<div class="mine-stats">'
@@ -14760,13 +14763,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '</div>'
       + streakHtml
       + growHtml
-      + '<details class="mine-fold" open>'
+      + '<details class="mine-fold" data-fold="mat" ' + (v110FoldOpen('mat') ? 'open' : '') + '>'
       +   '<summary class="mine-fold-sum"><span class="mf-ico mf-book">' + ICO.folder + '</span><span class="mf-txt"><b>我的素材本</b><em>' + nMat + ' 条素材 · 朗读记录</em></span><span class="mf-arrow">▾</span></summary>'
       +   '<div class="mine-fold-body">' + matRows
       +     '<button type="button" class="mine-enter" data-act="go" data-screen="book">进入完整素材本 →</button>'
       +   '</div>'
       + '</details>'
-      + '<details class="mine-fold">'
+      + '<details class="mine-fold" data-fold="stk" ' + (v110FoldOpen('stk') ? 'open' : '') + '>'
       +   '<summary class="mine-fold-sum"><span class="mf-ico mf-star">⭐</span><span class="mf-txt"><b>我的贴纸册</b><em>已收集 ' + nStk + ' / ' + state.stickers.length + ' 枚</em></span><span class="mf-arrow">▾</span></summary>'
       +   '<div class="mine-fold-body"><div class="mine-stkgrid">' + stkCells + '</div>'
       +     '<button type="button" class="mine-enter" data-act="go" data-screen="album">进入完整贴纸册 →</button>'
@@ -15033,6 +15036,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function setSyncTab(t){
     if(state.syncTab === t) return;
     state.syncTab = t;
+    v111ForceTop();
     render();
     const b = view.querySelector('[data-act="synctab"][data-tab="' + t + '"]');
     if(b) b.focus({preventScroll:true});
@@ -15156,7 +15160,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function openUnit(id){
     state.unitView = id;
     state.essayId = null;
-    state.annotExpand = false;
+    state.annotExpand = true;
     state.noteIdx = null;
     modelScrollTop = null;
     const u = allUnits().find(x => x.id === id);
@@ -15188,7 +15192,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const u = allUnits().find(x => x.id === state.unitView);
     if(!u) return;
     state.essayId = id;
-    state.annotExpand = false;
+    state.annotExpand = true;
     state.noteIdx = null;
     modelScrollTop = null;
     const essay = getEssays(u).find(e => e.id === id);
@@ -15607,6 +15611,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         state.screen = target;
         state.sheetId = null; state.noteIdx = null; state.addMatOpen = false;
         state.recOpen = false; state.essayPickerOpen = false;
+        /* v1.11.0：返回根 tab（今日/积累册/我的）恢复其记忆位置；返回子页则从顶部开始 */
+        if(NAV_TABS.indexOf(target) < 0) v111ForceTop();
         navLastBackAt = Date.now();
         render();
         /* 原生壳不主动 history.back()：返回完全由层级栈驱动（系统返回键已被原生拦截），
@@ -15617,11 +15623,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       /* 栈已在根：用兜底页（若有），否则回首页 */
       const fb = fallback || 'home';
       if(NAV_TABS.indexOf(fb) >= 0){ go(fb); }
-      else { state.screen = fb; navOpen(fb); render(); }
+      else { state.screen = fb; v111ForceTop(); navOpen(fb); render(); }
     }catch(e){
       if(fallback){
         state.screen = fallback;
         state.sheetId = null; state.noteIdx = null; state.addMatOpen = false; state.recOpen = false; state.essayPickerOpen = false;
+        if(NAV_TABS.indexOf(fallback) < 0) v111ForceTop();
         render();
       }
     }
@@ -15634,6 +15641,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     state.sheetId = null;
     state.confirmDel = false;
     if(screen === 'read'){ state.step = 1; state.readMode = null; }
+    /* v1.11.0：进入子页（素材本/贴纸册/记录/打卡/读书吧等）默认从顶部开始；根 tab 切换由 render 恢复该 tab 记忆位置 */
+    if(NAV_TABS.indexOf(screen) < 0) v111ForceTop();
     /* 根 tab 切换重置层级栈；子页进入压栈；重复点当前页不重复压栈 */
     if(NAV_TABS.indexOf(screen) >= 0){
       navRoot(screen);
@@ -15897,11 +15906,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }
       /* v1.5.0：从范文朗读步（第1步）进入选素材/盖章步时，停止朗读并移除进度条，杜绝残留 */
       if(state.step === 1 && __ns !== 1){ try{ TTS.stop(true); }catch(e){} }
-      state.step = __ns; render();
+      state.step = __ns; v111ForceTop(); render();
     }
     else if(act === 'pickmode') setPickMode(btn.dataset.mode);
     else if(act === 'read-mode') setReadMode(btn.dataset.mode);
-    else if(act === 'read-mode-switch'){ state.readMode = null; state.step = 1; render(); }
+    else if(act === 'read-mode-switch'){ state.readMode = null; state.step = 1; v111ForceTop(); render(); }
     else if(act === 'stamp') doStamp();
     else if(act === 'again-stamp') v140AgainStamp();
     else if(act === 'sheet') openSheet(btn.dataset.id);
@@ -16589,7 +16598,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   SysTTS.warm();
 
   const TTS = {
-    el:null, ctx:null, si:0, list:false, rate:1, track:null, lastT:0, saveTimer:null, reqId:0, engine:null, sysPlaying:false,
+    el:null, ctx:null, si:0, anchorSi:0, list:false, rate:1, track:null, lastT:0, saveTimer:null, reqId:0, engine:null, sysPlaying:false,
     ensure(){
       if(this.el) return this.el;
       const a = new Audio();
@@ -16625,6 +16634,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       const sameTrack = !!(this.ctx && this.ctx.kind === kind && this.ctx.id === id && this.el.getAttribute('src'));
       this.ctx = {kind:kind, id:id, entry:entry};
       this.si = Math.max(0, Math.min(entry.segs.length - 1, Number(si) || 0));
+      this.anchorSi = this.si;
       this.list = !!list;
       this.rate = this.rate || 1;
       this.el.playbackRate = this.rate;
@@ -16661,6 +16671,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         self.sysPlaying = true;
         self.ctx = {kind:kind, id:id, entry:{segs:sentences.map(function(t,i){ return {t:t, start:i, end:i+1}; })}, sentences:sentences};
         self.si = Math.max(0, Math.min(sentences.length - 1, Number(si) || 0));
+        self.anchorSi = self.si;
         self.list = !!list;
         self.rate = self.rate || 1;
         self.initTrack(kind, id, self.ctx.entry);
@@ -16758,8 +16769,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     finishSys(reqId){
       if(reqId !== this.reqId) return;
       this.sysPlaying = false;
-      if(this.ctx && this.ctx.kind === 'book' && this.track){
-        this.ctx.entry.segs.forEach(function(s, i){ this.track.heard[i] = true; }, this);
+      /* v1.11.0：整篇读完只兜底补本次播放区间 [anchorSi, 末句]，跳着听不会被记成全听过 */
+      if(this.ctx && this.track && this.list){
+        const __segs = this.ctx.entry.segs || [];
+        const __a0 = Math.max(0, this.anchorSi || 0);
+        for(let __i = __a0; __i < __segs.length; __i++){ if(!this.track.heard[__i]) this.track.heard[__i] = true; }
+        this.lastHeardN = Object.keys(this.track.heard).length;
+        if(typeof updateGateLive === 'function') updateGateLive();
       }
       this.saveTrack();
       /* v1.9.0：系统朗读整篇结束后同样让内联进度条满格停留片刻再收起 */
@@ -16813,18 +16829,31 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         if(dt < 0 || dt > 1) dt = 0.25;
         this.lastT = t;
         this.track.seconds = (this.track.seconds || 0) + dt;
-        /* v1.10.0：连续播放语义——当前句及之前的句子都视为已听。
-           修复切后台时 timeupdate 被节流/暂停、回前台 currentTime 跳变导致中间句子漏标、
-           孩子明明一直在听却显示“未完成/未达标”的问题。 */
+        /* v1.11.0：只把“本次从 anchorSi 起连续播放、且 currentTime 已越过该句结尾（真正播完）”的句子记为已听。
+           手动点到后面的句子时 anchorSi 就是该句，不会把前面跳过的句子一并补标，
+           修复“直接点第 10 句朗读，就默认积累到第 10 句”；顺序连播仍逐句累计，切后台补标不回归。 */
         let changed = false;
-        for(let k = 0; k <= this.si; k++){ if(!this.track.heard[k]){ this.track.heard[k] = true; changed = true; } }
+        const a0 = Math.max(0, this.anchorSi || 0);
+        for(let k = a0; k <= this.si; k++){
+          const sg = segs[k];
+          if(sg && t >= (sg.end || 0) - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
+        }
         const hn = Object.keys(this.track.heard).length;
         if(changed || hn !== this.lastHeardN){ this.lastHeardN = hn; if(typeof updateGateLive === 'function') updateGateLive(); }
         this.scheduleSave();
       }
       if(!this.list){
         const seg = segs[this.si];
-        if(seg && t >= seg.end - 0.06){ try{ this.el.pause(); }catch(e){} }
+        if(seg && t >= seg.end - 0.06){
+          /* 单句模式：这一句真正播完才计数 +1（幂等），随后暂停，不补标其它句子 */
+          if(this.track && !this.track.heard[this.si]){
+            this.track.heard[this.si] = true;
+            this.lastHeardN = Object.keys(this.track.heard).length;
+            if(typeof updateGateLive === 'function') updateGateLive();
+            this.scheduleSave();
+          }
+          try{ this.el.pause(); }catch(e){}
+        }
       }
       const fill = document.getElementById('ttsProgFill');
       if(fill && this.el.duration){ fill.style.width = Math.min(100, (t / this.el.duration) * 100) + '%'; }
@@ -16843,8 +16872,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         while(lo <= hi){ const mid = (lo + hi) >> 1; if(segs[mid].start <= t){ cur = mid; lo = mid + 1; } else hi = mid - 1; }
         if(cur !== this.si){ this.si = cur; this.highlight(cur); this.scrollToCur(); }
         if(this.track){
+          /* v1.11.0：回前台只补本次连续播放区间 [anchorSi, cur] 内已播完的句子，与 onTime 同口径，避免跳句后被误补前文 */
           let changed = false;
-          for(let k = 0; k <= cur; k++){ if(!this.track.heard[k]){ this.track.heard[k] = true; changed = true; } }
+          const a0 = Math.max(0, this.anchorSi || 0);
+          for(let k = a0; k <= cur; k++){
+            const sg = segs[k];
+            if(sg && t >= (sg.end || 0) - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
+          }
           if(changed){
             this.lastHeardN = Object.keys(this.track.heard).length;
             if(typeof updateGateLive === 'function') updateGateLive();
@@ -16856,9 +16890,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }catch(e){}
     },
     onEnded(){
-      if(this.ctx && this.ctx.kind === 'book'){
-        const segs = this.ctx.entry.segs;
-        segs.forEach((s, i) => { if(this.track) this.track.heard[i] = true; });
+      /* v1.11.0：整篇连续播放自然结束时，只兜底标记本次播放区间 [anchorSi, 末句]，不再无条件把整章/整篇标满 */
+      if(this.ctx && this.track && this.list){
+        const segs = this.ctx.entry.segs || [];
+        const a0 = Math.max(0, this.anchorSi || 0);
+        for(let i = a0; i < segs.length; i++){ if(!this.track.heard[i]) this.track.heard[i] = true; }
+        this.lastHeardN = Object.keys(this.track.heard).length;
+        if(typeof updateGateLive === 'function') updateGateLive();
       }
       this.saveTrack();
       /* v1.9.0：打卡页整篇听读结束后，让进度条满格停留片刻再自动收起，回到“听读”按钮态 */
@@ -17076,6 +17114,25 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       return Math.max(0, Math.min(n, Math.max(0, total - 1)));
     }catch(e){ return 0; }
   }
+  /* v1.11.0：当前篇/章“真正听完”的句数（与顶部进度卡、门槛同一口径，只数数字句索引，过滤测试脏 key） */
+  function v110HeardCount(kind, id){
+    try{
+      let heard = {};
+      if(kind === 'book'){
+        const g = P.bookProgress && P.bookProgress[id];
+        heard = (g && g.heard) || {};
+      }else{
+        const g0 = P.readGate && P.readGate[dateKey()];
+        if(g0 && g0.eid === id) heard = g0.heard || {};
+      }
+      let n = 0;
+      Object.keys(heard).forEach(function(k){
+        const i = Number(k);
+        if(isFinite(i) && i >= 0) n++;
+      });
+      return n;
+    }catch(e){ return 0; }
+  }
   /* 空闲态底部 dock：未播放时显示“开始听读 / 继续听读”，点击整篇连续播放 */
   function listenDockHtml(){
     /* 朗读训练模式以“开口读”为主，空闲时不重复摆听读 dock，避免两个主按钮让孩子困惑；点句子仍可听 */
@@ -17086,10 +17143,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const tg = v110CurrentListenTarget();
     if(!tg || !tg.id) return '';
     const total = tg.total || 0;
-    const resume = v110ResumeSi(tg.kind, tg.id, total);
-    const hasProg = resume > 0;
-    const label = hasProg ? '继续听读' : '开始听读';
-    const sub = total ? (hasProg ? '已听 ' + resume + '/' + total + ' 句' : '共 ' + total + ' 句') : '';
+    /* v1.11.0：文案数字用“实际听完句数”（与顶部进度一致），data-si 用“连续前缀”作续播起点，两者不再混用（修复 23/23 却显示 22/23） */
+    const heardN = v110HeardCount(tg.kind, tg.id);
+    let resume = v110ResumeSi(tg.kind, tg.id, total);
+    if(total && heardN >= total) resume = 0;
+    const hasProg = heardN > 0;
+    const allDone = total && heardN >= total;
+    const label = allDone ? '再听一遍' : (hasProg ? '继续听读' : '开始听读');
+    const sub = total ? (hasProg ? '已听 ' + heardN + '/' + total + ' 句' : '共 ' + total + ' 句') : '';
     return '<div class="listen-dock">'
       + '<button type="button" class="ld-btn' + (hasProg ? ' resume' : '') + '" data-act="tts-play" data-kind="' + tg.kind + '" data-id="' + tg.id + '" data-si="' + resume + '">'
       + '<span class="ld-ico">' + (hasProg ? '▶' : '🔊') + '</span><span>' + label + '</span>'
@@ -17474,6 +17535,20 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       });
     }
   });
+  /* v1.11.0：我的页素材本/贴纸册手动展开/折叠后持久化，重渲染不再弹回默认状态（捕获阶段接收 toggle） */
+  document.addEventListener('toggle', function(e){
+    try{
+      var d = e.target;
+      if(d && d.classList && d.classList.contains('mine-fold')){
+        var key = d.getAttribute('data-fold');
+        if(key){
+          if(!P.mineFold || typeof P.mineFold !== 'object') P.mineFold = {};
+          P.mineFold[key] = !!d.open;
+          saveData();
+        }
+      }
+    }catch(_){}
+  }, true);
 
   
 /* ===== v1.4.0 补丁开始 ===== */
@@ -17898,9 +17973,29 @@ function v140AfterRender(){
   }catch(e){}
 }
 
+/* v1.11.0 纵向滚动记忆：按 screen 记住 .scroll 位置。
+   同屏重渲染（切深色、切读书吧模式、展开折叠、答题等）自动保持原位，不再强制回顶；
+   跨屏导航时根 tab（今日/积累册/我的）恢复上次位置，子页默认从顶部开始；
+   切章节/切步骤/切 tab 等“内容上下文切换”可在 render 前调 v111ForceTop() 显式回顶。 */
+var __v111ScrollMem = {};
+var __v111LastScreen = null;
+var __v111ForceTopFlag = false;
+function v111ForceTop(){ __v111ForceTopFlag = true; }
+/* v1.11.0 我的页素材本/贴纸册折叠状态持久化：素材本默认收起，贴纸册默认展开，手动开合后记住 */
+function v110FoldOpen(key){
+  try{
+    if(!P.mineFold || typeof P.mineFold !== 'object') P.mineFold = {};
+    if(P.mineFold[key] === undefined) P.mineFold[key] = (key === 'stk');
+    return !!P.mineFold[key];
+  }catch(e){ return key === 'stk'; }
+}
 /* 覆盖 render：保留原流程，末尾挂 v140 增强 */
 function render(){
   ensureDay();
+  try{
+    var __oldSc = view.querySelector('.scroll');
+    if(__oldSc && __v111LastScreen) __v111ScrollMem[__v111LastScreen] = __oldSc.scrollTop;
+  }catch(e){}
   view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
   var app = document.getElementById('xm-app');
   if(app){
@@ -17915,6 +18010,18 @@ function render(){
   TTS.afterRender();
   syncMatSpeak();
   v140AfterRender();
+  try{
+    var __newSc = view.querySelector('.scroll');
+    if(__newSc){
+      var __top = 0;
+      if(__v111ForceTopFlag){ __top = 0; __v111ForceTopFlag = false; }
+      else if(__v111LastScreen === state.screen){ __top = __v111ScrollMem[state.screen] || 0; }
+      else if(NAV_TABS.indexOf(state.screen) >= 0){ __top = __v111ScrollMem[state.screen] || 0; }
+      else { __top = 0; }
+      __newSc.scrollTop = __top;
+    }
+    __v111LastScreen = state.screen;
+  }catch(e){ __v111LastScreen = state.screen; }
 }
 
 /* 积累册：课内素材 / 通用积累 / 课外阅读（原快乐读书吧改名），删除老师“导入素材”按钮 */
@@ -19369,7 +19476,7 @@ if(window.__xm){
           g.eid = eid;
           var st = readGateStatus();
           var need = st.need || Math.max(6, Math.ceil((st.total||20)*0.35));
-          for(var i=0;i<need;i++) g.heard['s'+i] = 1;
+          for(var i=0;i<need;i++) g.heard[i] = 1;
           g.seconds = 120;
           P.readGate[k] = g;
           saveData();
@@ -19388,7 +19495,7 @@ if(window.__xm){
           var total = 0;
           try{ total = (ch && ch.paras) ? ch.paras.reduce(function(n,p){ return n + xmSplitSentences(typeof p==='string'?p:(p.text||'')).length; },0) : 20; }catch(e){ total = 20; }
           var need = Math.max(5, Math.ceil(total*0.6));
-          for(var i=0;i<need;i++) prev.heard['b'+i] = 1;
+          for(var i=0;i<need;i++) prev.heard[i] = 1;
           prev.seconds = 120;
           P.bookProgress[chId] = prev;
           saveData();
@@ -19682,6 +19789,12 @@ try{
     window.__xm.v110SetBookMode = v110SetBookMode;
     window.__xm.v110BookDirectReady = v110BookDirectReady;
     window.__xm.v110PickAvatar = v110PickAvatar;
+    /* v1.11.0 验收钩子：实际听完句数口径 + 当前 state（仅 ?test=1） */
+    window.__xm.v110HeardCount = v110HeardCount;
+    window.__xm.getState = function(){ return state; };
+    /* v1.11.0 验收钩子：直接打开跟读弹窗 / 进入指定单元（仅 ?test=1） */
+    window.__xm.v140OpenSpeech = v140OpenSpeech;
+    window.__xm.openUnit = openUnit;
   }
 }catch(e){}
 
