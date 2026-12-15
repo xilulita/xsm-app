@@ -2601,27 +2601,45 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app.dark .bk-modebar button .bm-s{color:#A99878}
 
 /* ================= v1.12.0 我的页档案卡 / 成长体系 / 交互修复 ================= */
-/* 档案卡：头像加大、名字与称号徽章同行、编辑改纯图标圆钮、整体垂直居中更和谐 */
-#xm-app .mine-hero{gap:13px;padding:17px 15px;align-items:center}
-#xm-app .mine-avatar{width:80px;height:80px;border-width:2.5px;flex:0 0 auto}
-#xm-app .mine-avatar svg{width:38px;height:38px}
+/* 档案卡 v1.13.0：压回窄长条——头像缩小、上下内边距收窄、编辑钮绝对定位到右上角、年龄/年级/称号同一排（年龄最左，年级与称号在右、称号最右） */
+#xm-app .mine-hero{position:relative;display:flex;gap:11px;padding:12px 12px 12px 14px;align-items:center}
+#xm-app .mine-avatar{width:62px;height:62px;border-width:2.5px;flex:0 0 auto}
+#xm-app .mine-avatar svg{width:30px;height:30px}
 #xm-app .mine-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-#xm-app .mine-avatar .ma-cam{width:22px;height:22px;font-size:11px;right:-4px;bottom:-4px;border-width:2.5px}
-#xm-app .mine-id{justify-content:center;gap:5px}
-#xm-app .mine-name-row{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
-#xm-app .mine-name{font-size:19px;line-height:1.2}
-#xm-app .mine-title-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:99px;border:1px solid #E3B266;background:linear-gradient(135deg,#F8E3B8,#F0C87E);color:#8A5A24;font-family:inherit;font-size:10px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
+#xm-app .mine-avatar .ma-cam{width:19px;height:19px;font-size:10px;right:-3px;bottom:-3px;border-width:2px}
+#xm-app .mine-id{flex:1 1 auto;min-width:0;justify-content:center;gap:5px}
+#xm-app .mine-name{font-size:17.5px;line-height:1.2;padding-right:34px}
+#xm-app .mine-meta-row{display:flex;align-items:center;gap:6px;min-width:0}
+#xm-app .mine-meta-spacer{flex:1 1 auto;min-width:0}
+#xm-app .mine-age,#xm-app .mine-grade{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;padding:2.5px 8px;border-radius:99px;border:1px solid #E7CDA0;background:#FFF8EC;color:#8A6428;font-family:inherit;font-size:10.5px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap}
+#xm-app .mine-age.is-empty{color:#B08A52;background:#FBF3E2;border-style:dashed}
+#xm-app .mine-age:active,#xm-app .mine-grade:active{transform:scale(.94)}
+#xm-app .mine-grade{background:#F3E7CE;border-color:#DFC189;color:#7A5420}
+#xm-app .mine-title-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:2.5px 8px;border-radius:99px;border:1px solid #E3B266;background:linear-gradient(135deg,#F8E3B8,#F0C87E);color:#8A5A24;font-family:inherit;font-size:10px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
 #xm-app .mine-title-badge:active{transform:scale(.95)}
-#xm-app .mine-sub{font-size:11px;color:#9A7B46;font-weight:800;letter-spacing:.02em}
-#xm-app .mine-edit{flex:0 0 auto;width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:16px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
+#xm-app .mine-edit{position:absolute;top:4px;right:8px;z-index:2;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:14px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
 #xm-app .mine-edit:active{transform:scale(.92)}
 @media (max-width:360px){
-  #xm-app .mine-avatar{width:68px;height:68px}
-  #xm-app .mine-avatar svg{width:32px;height:32px}
-  #xm-app .mine-name{font-size:17px}
-  #xm-app .mine-title-badge{font-size:9.5px;padding:2px 8px}
-  #xm-app .mine-edit{width:34px;height:34px;font-size:15px}
+  #xm-app .mine-hero{padding:10px 10px 10px 12px;gap:9px}
+  #xm-app .mine-avatar{width:56px;height:56px}
+  #xm-app .mine-avatar svg{width:27px;height:27px}
+  #xm-app .mine-name{font-size:16px;padding-right:30px}
+  #xm-app .mine-age,#xm-app .mine-grade{font-size:9.5px;padding:2px 7px}
+  #xm-app .mine-title-badge{font-size:9px;padding:2px 7px}
+  #xm-app .mine-edit{width:29px;height:29px;font-size:13px;top:4px;right:6px}
 }
+/* 档案弹层：年级选择胶囊 + 生日实时换算提示 */
+#xm-app .pf-grades{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 4px}
+#xm-app .pf-grade{padding:7px 13px;border-radius:99px;border:1.5px solid #E3C9A0;background:#FFFDF7;color:#8A6A38;font-family:inherit;font-size:12.5px;font-weight:900;cursor:pointer;line-height:1.2}
+#xm-app .pf-grade.on{background:linear-gradient(135deg,#F3D79A,#E9B968);border-color:#D99E45;color:#5E3A10;box-shadow:0 4px 10px -5px rgba(180,130,50,.9)}
+#xm-app .pf-grade:active{transform:scale(.94)}
+#xm-app .pf-age-hint{margin:7px 2px 0;font-size:11px;font-weight:800;color:#B07A2E;line-height:1.5}
+#xm-app.dark .mine-age{background:#2C261E;border-color:#5A4628;color:#E0B37A}
+#xm-app.dark .mine-age.is-empty{background:#262019;color:#9C8462;border-color:#4A3F30}
+#xm-app.dark .mine-grade{background:#33291C;border-color:#5A4628;color:#E8C489}
+#xm-app.dark .pf-grade{background:#241F19;border-color:#4A3F30;color:#D8C39A}
+#xm-app.dark .pf-grade.on{background:linear-gradient(135deg,#6E5226,#5A4218);border-color:#8A6A34;color:#F4D79A}
+#xm-app.dark .pf-age-hint{color:#D8B36E}
 /* 连续打卡卡 / 成长值卡可点 */
 #xm-app .mine-streak.clickable,#xm-app .mine-grow.clickable{cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
 #xm-app .mine-streak.clickable:active,#xm-app .mine-grow.clickable:active{transform:scale(.985)}
@@ -14834,7 +14852,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     var previewMats = state.materials.slice(0, 2);
     var previewStk = unlockedStickers.slice(0, 12);
     var name = (prof.name && String(prof.name).trim()) ? String(prof.name).trim() : '小书苗';
-    var vol = state.vol || '五上';
+    /* v1.13.0：年级改为档案里手动设置（不再随积累册次/素材年级变动），卡片显示简称；生日自动算周岁 */
+    var grade = v113GradeShort(prof.grade) || '五上';
+    var age = v113Age(prof.birthday);
     var matRows = previewMats.length ? previewMats.map(function(m){
       var txt = m.kind === '好词' ? m.text : ('“' + m.text + '”');
       return '<div class="mine-mat"><span class="mm-kind">' + esc(m.kind || '素材') + '</span><span class="mm-text">' + esc(txt) + '</span><span class="mm-date">' + esc(m.date || '') + '</span></div>';
@@ -14892,11 +14912,15 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +     '<span class="ma-cam">📷</span><span class="ma-ring"></span>'
       +   '</div>'
       +   '<div class="mine-id">'
-      +     '<div class="mine-name-row"><b class="mine-name">' + esc(name) + '</b>'
-      +     '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">🏅 ' + esc(lv.title) + ' · Lv.' + Math.min(lv.lv, 6) + '</button></div>'
-      +     '<span class="mine-sub">' + esc(v112VolFull(vol)) + '</span>'
+      +     '<b class="mine-name">' + esc(name) + '</b>'
+      +     '<div class="mine-meta-row">'
+      +       '<button type="button" class="mine-age' + (age == null ? ' is-empty' : '') + '" data-act="profile-open" title="设置生日后自动算年龄">' + (age == null ? '🎂 设生日' : '🎂 ' + age + '岁') + '</button>'
+      +       '<span class="mine-meta-spacer"></span>'
+      +       '<button type="button" class="mine-grade" data-act="profile-open" title="设置我的年级">' + esc(grade) + '</button>'
+      +       '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">🏅 ' + esc(lv.title) + ' · Lv.' + Math.min(lv.lv, 6) + '</button>'
+      +     '</div>'
       +   '</div>'
-      +   '<button type="button" class="mine-edit" data-act="profile-open" aria-label="编辑昵称" title="编辑昵称">✏️</button>'
+      +   '<button type="button" class="mine-edit" data-act="profile-open" aria-label="编辑档案" title="编辑档案">✏️</button>'
       + '</div>'
       + '<div class="mine-stats">'
       +   '<div><b>' + nCheck + '</b><span>累计打卡</span></div>'
@@ -14935,6 +14959,33 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(m){ return m[1] + '年级' + (m[2] === '上' ? '上册' : '下册'); }
     if(s.indexOf('年级') >= 0) return s;
     return s || '五年级上册';
+  }
+  /* ===== v1.13.0 档案：手动年级（简称）+ 生日自动算周岁 ===== */
+  var PROFILE_GRADES = ['一上','一下','二上','二下','三上','三下','四上','四下','五上','五下','六上','六下'];
+  function v113GradeShort(g){
+    var s = String(g == null ? '' : g).trim();
+    if(!s) return '';
+    /* 同时兼容简称“五上”与全称“五年级上册 / 五年级上”，统一收成“五上” */
+    var m = s.match(/^([一二三四五六])\s*(?:年级)?\s*([上下])\s*册?$/);
+    if(m) return m[1] + m[2];
+    return s;
+  }
+  function v113Age(birthday){
+    try{
+      var s = String(birthday == null ? '' : birthday).trim();
+      var m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if(!m) return null;
+      var y = +m[1], mo = +m[2], d = +m[3];
+      if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+      var b = new Date(y, mo - 1, d);
+      if(isNaN(b.getTime())) return null;
+      var now = new Date();
+      var age = now.getFullYear() - y;
+      var hadBirthday = (now.getMonth() > mo - 1) || (now.getMonth() === mo - 1 && now.getDate() >= d);
+      if(!hadBirthday) age--;
+      if(age < 0 || age > 120) return null;
+      return age;
+    }catch(e){ return null; }
   }
   function v112Milestones(){
     return [
@@ -15065,7 +15116,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   /* 我的小档案弹层：目前只编辑名字/昵称（册次仍在积累册顶部切换，避免状态打架） */
   function profileSheetHtml(){
     var prof = v140Profile();
-    var draft = (v140.profileDraft && v140.profileDraft.name != null) ? v140.profileDraft.name : (prof.name || '');
+    var draft = v140.profileDraft || {};
+    var draftName = (draft.name != null) ? draft.name : (prof.name || '');
+    var curGrade = v113GradeShort(draft.grade || prof.grade) || '五上';
+    var todayStr = dateKey(new Date());
+    var curAge = v113Age(prof.birthday);
+    var ageHint = curAge == null ? '选好生日后，会自动算出年龄并显示在档案卡上。' : ('按生日算，今年 ' + curAge + ' 岁，档案卡会显示「🎂 ' + curAge + '岁」。');
     return '<div class="speech-mask guide-mask" style="position:fixed;z-index:1000" data-act="profile-close">'
       + '<div class="speech-sheet guide-sheet" data-act="profile-stop" role="dialog" aria-modal="true" aria-label="编辑我的资料">'
       + '<div class="sm-grab"></div><button type="button" class="sp-x" data-act="profile-close" aria-label="关闭">✕</button>'
@@ -15083,8 +15139,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +     '</div>'
       +   '</div>'
       +   '<label class="pf-label" for="pfName">我的名字 / 昵称</label>'
-      +   '<input id="pfName" class="pf-input" type="text" maxlength="12" placeholder="写上名字，打卡更有仪式感" value="' + esc(draft) + '" />'
-      +   '<p class="pf-tip">名字和头像都只保存在这台设备上，不会上传；换设备时可用「素材本 · 导出备份」带走。</p>'
+      +   '<input id="pfName" class="pf-input" type="text" maxlength="12" placeholder="写上名字，打卡更有仪式感" value="' + esc(draftName) + '" />'
+      +   '<label class="pf-label">我的年级（固定显示在档案卡，不随积累册次变动）</label>'
+      +   '<div class="pf-grades" id="pfGrades">' + PROFILE_GRADES.map(function(g){ return '<button type="button" class="pf-grade' + (g === curGrade ? ' on' : '') + '" data-act="profile-grade" data-grade="' + g + '">' + g + '</button>'; }).join('') + '</div>'
+      +   '<label class="pf-label" for="pfBirthday">生日（选好后自动换算年龄）</label>'
+      +   '<input id="pfBirthday" class="pf-input" type="date" max="' + todayStr + '" value="' + esc(prof.birthday || '') + '" />'
+      +   '<p class="pf-age-hint" id="pfAgeHint">' + ageHint + '</p>'
+      +   '<p class="pf-tip">名字、年级、生日和头像都只保存在这台设备上，不会上传；换设备时可用「素材本 · 导出备份」带走。</p>'
       + '</div>'
       + '<div class="sp-foot"><button type="button" class="ghost" data-act="profile-close">取消</button>'
       + '<button type="button" class="cta" data-act="profile-save">保存资料</button></div>'
@@ -17850,7 +17911,7 @@ function v140Profile(){
 function v140OpenProfile(){
   try{
     var prof = v140Profile();
-    v140.profileDraft = { name: prof.name || '' };
+    v140.profileDraft = { name: prof.name || '', grade: v113GradeShort(prof.grade) || '五上', birthday: prof.birthday || '' };
     v140.profileOpen = true;
     v140RenderModal();
     setTimeout(function(){ var i = document.getElementById('pfName'); if(i){ i.focus(); try{ i.select(); }catch(e){} } }, 120);
@@ -17864,14 +17925,21 @@ function v140SaveProfile(){
   try{
     var i = document.getElementById('pfName');
     var name = i ? String(i.value || '').trim().slice(0, 12) : '';
-    if(!name){ showToast('先写上你的名字或昵称吧'); if(i) i.focus(); return; }
+    if(!name) name = '小书苗'; /* v1.13.0：名字留空时用默认昵称，方便只改年级/生日 */
+    var bd = document.getElementById('pfBirthday');
+    var birthday = bd ? String(bd.value || '').trim() : '';
+    if(birthday && !/^\d{4}-\d{2}-\d{2}$/.test(birthday)) birthday = '';
     var prof = v140Profile();
+    var grade = v113GradeShort((v140.profileDraft && v140.profileDraft.grade) || prof.grade) || '五上';
     prof.name = name;
+    prof.grade = grade;
+    prof.birthday = birthday;
     saveData();
     v140.profileOpen = false; v140.profileDraft = null;
     v140RenderModal();
     render();
-    showToast('资料保存好啦，' + name + ' 同学，继续加油！');
+    var age = v113Age(birthday);
+    showToast('资料保存好啦，' + name + (age != null ? ' · ' + age + '岁' : '') + '，继续加油！');
   }catch(e){}
 }
 function v140Init(){
@@ -17886,6 +17954,15 @@ function v140Init(){
     /* v1.6.0：护眼模式已移除，替换为暖深色模式；旧的 eyeCare 字段不再使用 */
     if(typeof P.darkMode === 'undefined') P.darkMode = false;
     if(state.syncTab === 'out') state.syncTab = 'general';
+    /* v1.13.0：档案年级首次迁移——老用户没有 profile.grade 时，继承当前积累册次作为初始档案年级并持久化；
+       此后年级只在「我的小档案」里手动修改，不再随积累册次 / 素材年级变动 */
+    try{
+      if(!P.profile || typeof P.profile !== 'object') P.profile = {};
+      if(P.profile.grade == null){
+        P.profile.grade = v113GradeShort(state.vol) || '五上';
+        saveData();
+      }
+    }catch(e2){}
   }catch(e){}
 }
 function v140Hash(s){ s=String(s||''); var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))>>>0; } return h; }
@@ -19682,6 +19759,14 @@ document.addEventListener('click', function(e){
     v140CloseProfile();
   }else if(act === 'profile-save'){
     v140SaveProfile();
+  }else if(act === 'profile-grade'){
+    var __pg = el.dataset.grade;
+    if(__pg){
+      v140.profileDraft = v140.profileDraft || {};
+      v140.profileDraft.grade = __pg;
+      var __box = el.closest('.pf-grades');
+      if(__box){ var __pbs = __box.querySelectorAll('.pf-grade'); for(var __pk=0;__pk<__pbs.length;__pk++){ __pbs[__pk].classList.toggle('on', __pbs[__pk] === el); } }
+    }
   }else if(act === 'profile-stop'){
     /* 点资料弹层内部空白不关闭 */
   }else if(act === 'dark-mode'){
@@ -19696,6 +19781,17 @@ document.addEventListener('click', function(e){
   }
   if(handled){ e.preventDefault(); e.stopPropagation(); }
 }, true);
+
+/* v1.13.0：档案弹层生日输入实时换算年龄提示（弹窗宿主挂在 #xm-view 外，用 document 委托） */
+document.addEventListener('input', function(e){
+  try{
+    if(e.target && e.target.id === 'pfBirthday'){
+      var __hint = document.getElementById('pfAgeHint');
+      var __a = v113Age(e.target.value);
+      if(__hint) __hint.textContent = (__a == null) ? '选好生日后，会自动算出年龄并显示在档案卡上。' : ('按生日算，今年 ' + __a + ' 岁，档案卡会显示「🎂 ' + __a + '岁」。');
+    }
+  }catch(_){}
+});
 
 /* 键盘 Esc 关闭最上层弹窗 */
 document.addEventListener('keydown', function(e){
@@ -20104,6 +20200,12 @@ try{
     window.__xm.v112VolFull = v112VolFull;
     window.__xm.essayTagShort = essayTagShort;
     window.__xm.growthView = growthView;
+    /* v1.13.0 验收钩子：档案手动年级（简称）/ 生日周岁 / 档案弹层（仅 ?test=1） */
+    window.__xm.v113Age = v113Age;
+    window.__xm.v113GradeShort = v113GradeShort;
+    window.__xm.PROFILE_GRADES = PROFILE_GRADES;
+    window.__xm.v140OpenProfile = v140OpenProfile;
+    window.__xm.v140SaveProfile = v140SaveProfile;
   }
 }catch(e){}
 
