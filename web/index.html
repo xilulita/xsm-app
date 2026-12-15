@@ -182,12 +182,14 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .status .bat{width:17px;height:8px;border:1px solid currentColor;border-radius:2px;position:relative;opacity:.8}
 #xm-app .status .bat::after{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;right:5px;background:currentColor;border-radius:1px}
 
-#xm-app .top{display:flex;align-items:center;gap:7px;padding:6px 0 0}
+#xm-app .top{display:flex;align-items:center;gap:6px;padding:6px 0 0}
 #xm-app .mark{width:24px;height:24px;border-radius:7px;background:#3A342C;display:grid;place-items:center;flex:0 0 auto}
 #xm-app .mark svg{width:13px;height:13px}
-#xm-app .brand{font-size:11.5px;font-weight:800;letter-spacing:.1em}
-#xm-app .date{margin-left:auto;font-size:10px;font-weight:700;color:#8C7F6C;letter-spacing:.05em;display:flex;align-items:center;gap:5px}
+#xm-app .brand{font-size:11.5px;font-weight:800;letter-spacing:.1em;flex:0 0 auto}
+#xm-app .date{margin-left:auto;font-size:10px;font-weight:700;color:#8C7F6C;letter-spacing:.03em;display:flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
 #xm-app .date i{font-style:normal;padding:2px 5px;border:1px solid #E2D5C0;border-radius:5px;font-size:9px;background:#FFFDF7}
+#xm-app .top .guide-toggle{margin-left:0}
+#xm-app .top .dark-toggle{flex:0 0 auto;padding:5px 9px;font-size:10px}
 
 #xm-app .hi{font-family:"KaiTi","STKaiti","楷体",Georgia,serif;font-size:26px;line-height:1.36;font-weight:600;letter-spacing:.02em;margin:13px 0 0;color:#332E27}
 #xm-app .hi span{position:relative;display:inline-block}
@@ -200,18 +202,25 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .quote .hl{background:linear-gradient(transparent 56%,rgba(243,200,96,.72) 56%,rgba(243,200,96,.72) 90%,transparent 90%);padding:0 1px;font-weight:700}
 #xm-app .src{display:block;text-align:right;margin-top:9px;font-size:10.5px;color:#9B8B72;letter-spacing:.04em}
 #xm-app .ministamp{
-  position:absolute;right:12px;bottom:-16px;width:64px;height:64px;border-radius:50%;
+  position:absolute;right:12px;bottom:-16px;width:62px;height:62px;border-radius:50%;
   border:1.5px dashed rgba(228,112,91,.6);background:#FBF5EA;transform:rotate(-9deg);
-  display:grid;place-items:center;text-align:center;color:#C4573F;line-height:1.15;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;color:#C4573F;line-height:1.1;
   box-shadow:0 6px 14px -10px rgba(196,87,63,.8);
 }
-#xm-app .ministamp b{display:block;font-size:14px;font-weight:800;letter-spacing:.04em}
-#xm-app .ministamp span{display:block;font-size:8px;letter-spacing:.12em;margin-top:2px;color:#B46A55}
+#xm-app .ministamp b{display:block;font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1.1}
+#xm-app .ministamp span{display:block;font-size:8px;letter-spacing:.08em;margin-top:0;color:#B46A55;line-height:1.1}
 
 #xm-app .sec{display:flex;align-items:baseline;gap:6px;margin:22px 1px 9px}
 #xm-app .sec h3{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.12em}
 #xm-app .sec b{font:700 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#A79A86}
-#xm-app .words{display:flex;flex-wrap:wrap;gap:8px}
+#xm-app .words{display:flex;flex-wrap:wrap;gap:10px 12px}
+/* v1.9.0 首页“今天捡到的词”默认完整露出两行（折叠高度由 JS 按实际胶囊精确测量，这里给稳妥兜底），其余点“展开全部”查看 */
+#xm-app .words-clamp{max-height:76px;overflow:hidden;position:relative;transition:max-height .28s ease}
+#xm-app .words-clamp.open{max-height:420px}
+#xm-app .words-more{display:block;margin:10px auto 0;padding:6px 16px;border-radius:999px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;font-size:11px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#xm-app .words-more:active{transform:scale(.96)}
+#xm-app .words-more[hidden]{display:none}
+#xm-app.dark .words-more{background:#332C22;border-color:#4A3F30;color:#E0B37A}
 #xm-app .wchip{padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#F3C860;color:#54462C;box-shadow:0 0 0 3px #FFFDF7,0 8px 12px -9px rgba(100,80,40,.55);transform:rotate(-1.2deg)}
 #xm-app .wchip:nth-child(2){background:#C9B7E2;transform:rotate(1.1deg)}
 #xm-app .wchip:nth-child(3){background:#B9CE9E;transform:rotate(-.5deg)}
@@ -796,7 +805,7 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .appr-row p{margin:0;font-size:11.5px;line-height:1.85;color:#6E4A54}
 
 /* ===== 范文精读标注：重点下划线 / 荧光词 / 开关 ===== */
-#xm-app .rnotetop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+#xm-app .rnotetop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;margin-bottom:9px}
 #xm-app .rnotetop .rtag{margin-bottom:0}
 #xm-app .marktoggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;border-radius:99px;padding:3px 10px;font-size:9.5px;font-weight:800;line-height:1.4;cursor:pointer;transition:all .15s ease}
 #xm-app .marktoggle:active{transform:scale(.95)}
@@ -896,7 +905,7 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .core-txt{font-size:12.5px;line-height:1.7;font-weight:800;color:#9C4A38}
 
 /* ===== 范文卡顶部：精读展开切换 + 重点标注开关 ===== */
-#xm-app .rt-actions{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+#xm-app .rt-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;flex:1 1 auto;min-width:0;flex-wrap:wrap}
 #xm-app .annottoggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;border-radius:99px;padding:3px 10px;font-size:9.5px;font-weight:800;line-height:1.4;cursor:pointer;transition:all .15s ease}
 #xm-app .annottoggle:active{transform:scale(.95)}
 #xm-app .annottoggle .at-ico{font-size:10px;line-height:1}
@@ -1478,6 +1487,22 @@ html,body{background:#FBF5EA}
 #xm-app .readwords-btn.playing{background:#FDEEE9;border-color:#EFC3B4;color:#C4573F}
 #xm-app .readwords-btn.done{background:#EAF3E2;border:1.5px solid #C9DDB0;color:#46602F}
 #xm-app .pick-speak:active{transform:scale(.95)}
+/* ===== v1.8.0 选素材：按模式只显示一个确认按钮，主按钮更醒目、达标变绿 ===== */
+#xm-app .pick-read-row{margin:8px 0 3px}
+#xm-app .pick-read-row .pick-speak{flex:1 1 auto;justify-content:center;padding:7px 14px;border-radius:999px;font-size:11.5px;letter-spacing:.03em;background:linear-gradient(135deg,#F1EAF9,#E7DDF5);border-color:#C9B6E6;color:#5E3E96;box-shadow:0 4px 10px -7px rgba(106,78,154,.8)}
+#xm-app .pick-read-row .pick-speak.done{background:#EAF3E2;border-color:#C9DDB0;color:#46602F;box-shadow:none}
+#xm-app .pick-read-row .pick-read{flex:1 1 auto;justify-content:center;padding:7px 14px;border-radius:999px;font-size:11.5px;letter-spacing:.03em}
+#xm-app .readwords-btn.is-listen{border-style:solid;border-color:#C9B6E6;background:linear-gradient(135deg,#F4EFFB,#EAE1F7);color:#5E3E96}
+#xm-app .readwords-btn.is-listen.done{background:#EAF3E2;border-color:#C9DDB0;color:#46602F}
+#xm-app .readwords-btn.is-direct{border-style:dashed}
+#xm-app .sp-target.sp-words{text-align:center;font-size:19px;line-height:1.9;letter-spacing:.08em;color:#5E3E96;background:#F6F1FC;border:1px dashed #C9B6E6;border-radius:14px;padding:14px 12px;margin-bottom:12px}
+#xm-app.dark .pick-read-row .pick-speak{background:#332C40;border-color:#5A4A78;color:#C9B6E6;box-shadow:none}
+#xm-app.dark .pick-read-row .pick-speak.done{background:#2C3324;border-color:#4E6038;color:#BFD6A0}
+#xm-app.dark .pick-read-row .pick-read{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .pick-read-row .pick-read.done{background:#2C3324;border-color:#4E6038;color:#BFD6A0}
+#xm-app.dark .readwords-btn.is-listen{background:#332C40;border-color:#5A4A78;color:#C9B6E6}
+#xm-app.dark .readwords-btn.is-listen.done{background:#2C3324;border-color:#4E6038;color:#BFD6A0}
+#xm-app.dark .sp-target.sp-words{background:#2C2636;border-color:#5A4A78;color:#D6C6F0}
 /* 已打卡后优先读完当前篇提醒 */
 #xm-app .readpriority{margin:8px 0 2px;padding:9px 12px;border-radius:12px;background:#FDF3E2;border:1px solid #F0D9A8;color:#8A5A1E;font-size:10.5px;line-height:1.6;font-weight:700}
 /* 跟读评分入口按钮 */
@@ -1665,8 +1690,9 @@ body.eye-on::after{content:"";position:fixed;inset:0;z-index:99998;pointer-event
 #xm-app .scroll.dual .coreline{margin:6px 0}
 #xm-app .scroll.dual .utask{margin:6px 0 10px}
 /* v1.7.0：范文正文标签改成精致手账胶囊（小书本图标 + 暖金渐变 + 细描边 + 轻投影），不再是朴素灰字 */
-#xm-app .rnotetop .rtag-plain{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#FBEFD6,#F4E2BE);color:#8A5A24;border:1px solid #E3C489;border-radius:999px;padding:4px 12px 4px 10px;font-size:10.5px;font-weight:900;letter-spacing:.12em;box-shadow:0 4px 10px -6px rgba(150,105,40,.7),inset 0 1px 0 rgba(255,255,255,.7);margin-bottom:0}
-#xm-app .rnotetop .rtag-plain::before{content:"📖";font-size:11px;line-height:1;letter-spacing:0}
+#xm-app .rnotetop .rtag-plain{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap;background:linear-gradient(135deg,#FBEFD6,#F4E2BE);color:#8A5A24;border:1px solid #E3C489;border-radius:999px;padding:3px 10px 3px 8px;font-size:10px;font-weight:900;letter-spacing:.06em;box-shadow:0 4px 10px -6px rgba(150,105,40,.7),inset 0 1px 0 rgba(255,255,255,.7);margin-bottom:0;line-height:1.5}
+#xm-app .rnotetop .rtag-plain::before{content:"📖";font-size:10.5px;line-height:1;letter-spacing:0}
+@media (max-width:360px){#xm-app .rnotetop .rtag-plain{font-size:9.5px;padding:3px 9px 3px 7px;letter-spacing:.04em}#xm-app .rnotetop .rtag-plain::before{font-size:10px}}
 
 /* —— 旁批布局修复：段标签独立成行，绝不压住原文首字 —— */
 #xm-app .annot-para-full{display:block;position:relative}
@@ -2176,7 +2202,7 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app.dark .gatehint.gatedirect{background:#24303E;color:#A9CDEC;border-color:#3E5A78}
 
 /* ===== v1.7.0 使用指南弹层（家长/孩子说明书） ===== */
-#xm-app .guide-toggle{display:inline-flex;align-items:center;gap:4px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;border-radius:99px;padding:5px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;margin-left:auto;flex:0 0 auto}
+#xm-app .guide-toggle{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;border-radius:50%;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;margin-left:auto;flex:0 0 auto;line-height:1}
 #xm-app .top .dark-toggle{margin-left:0}
 #xm-app.dark .guide-toggle{background:#332C22;border-color:#4A3F30;color:#E0B37A}
 #xm-app .guide-toggle:active{transform:scale(.95)}
@@ -2205,6 +2231,231 @@ body.xm-native #xm-app .panel{display:none!important}
   #xm-app .guide-item .gi-txt b{font-size:12.5px}
   #xm-app .guide-item .gi-txt p{font-size:11.5px}
 }
+
+/* ================= v1.8.0 「我的」页 / 子页返回条 / 资料弹层 ================= */
+#xm-app .subback{display:inline-flex;align-items:center;gap:2px;margin:2px 0 10px;padding:6px 14px 6px 10px;border-radius:999px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A7B46;font-size:11.5px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#xm-app .subback:active{transform:scale(.96)}
+#xm-app .mine-scroll{padding-top:12px;padding-bottom:18px}
+#xm-app .mine-hero{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:20px;background:linear-gradient(135deg,#FBEFD6,#F6E3C2);border:1px solid #EAD2A4;box-shadow:0 10px 24px -16px rgba(150,105,40,.8)}
+#xm-app .mine-avatar{flex:0 0 auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff8ec;border:2px solid #E3C489;color:#B07A2E;box-shadow:inset 0 1px 0 #fff}
+#xm-app .mine-avatar svg{width:30px;height:30px}
+#xm-app .mine-id{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+#xm-app .mine-name{font-size:18px;font-weight:900;color:#5A3E1C;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xm-app .mine-sub{font-size:10.5px;color:#9A7B46;font-weight:700}
+#xm-app .mine-edit{flex:0 0 auto;padding:6px 12px;border-radius:999px;border:1px solid #D9B98A;background:#FFFDF7;color:#9A6A2E;font-size:11px;font-weight:900;cursor:pointer}
+#xm-app .mine-edit:active{transform:scale(.95)}
+#xm-app .mine-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 0}
+#xm-app .mine-stats>div{background:#FFFDF7;border:1px solid #EFE2C8;border-radius:15px;padding:11px 4px;text-align:center;box-shadow:0 6px 14px -12px rgba(120,90,40,.7)}
+#xm-app .mine-stats b{display:block;font-size:19px;font-weight:900;color:#C4573F;line-height:1.1}
+#xm-app .mine-stats span{display:block;margin-top:3px;font-size:10px;color:#A2937C;font-weight:700}
+#xm-app .mine-fold{margin-top:12px;background:#FFFDF7;border:1px solid #EFE2C8;border-radius:17px;overflow:hidden;box-shadow:0 8px 18px -16px rgba(120,90,40,.8)}
+#xm-app .mine-fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#xm-app .mine-fold>summary::-webkit-details-marker{display:none}
+#xm-app .mf-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+#xm-app .mf-ico svg{width:19px;height:19px}
+#xm-app .mf-book{background:#F3E8D2;color:#9A6A2E}
+#xm-app .mf-star{background:#FBEFD6}
+#xm-app .mf-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#xm-app .mf-txt b{font-size:13.5px;font-weight:900;color:#3A342C}
+#xm-app .mf-txt em{font-style:normal;font-size:10px;color:#A2937C;font-weight:700}
+#xm-app .mf-arrow{flex:0 0 auto;color:#B7A488;font-size:13px;transition:transform .2s ease}
+#xm-app .mine-fold[open] .mf-arrow{transform:rotate(180deg)}
+#xm-app .mine-fold-body{padding:2px 14px 14px;border-top:1px dashed #EFE2C8}
+#xm-app .mine-mat{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dashed #F0E6D2}
+#xm-app .mine-mat:last-of-type{border-bottom:0}
+#xm-app .mm-kind{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#9A6A2E;background:#F6EBD4;border-radius:7px;padding:2px 7px}
+#xm-app .mm-text{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.6;color:#5E4A2E;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#xm-app .mm-date{flex:0 0 auto;font-size:9.5px;color:#B7A488}
+#xm-app .mine-empty{margin:10px 0;font-size:11.5px;line-height:1.7;color:#A2937C;text-align:center}
+#xm-app .mine-stkgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 4px}
+#xm-app .mine-stk{aspect-ratio:1;display:grid;place-items:center;background:#FBF3E2;border:1px solid #EFE2C8;border-radius:12px;padding:4px}
+#xm-app .mine-stk svg{width:100%;height:100%}
+#xm-app .mine-enter{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A6A2E;font-size:12px;font-weight:900;cursor:pointer}
+#xm-app .mine-enter:active{transform:scale(.98)}
+#xm-app .mine-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+#xm-app .mine-tool{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border-radius:14px;border:1px solid #EFE2C8;background:#FFFDF7;color:#6E5A3C;font-size:12px;font-weight:800;cursor:pointer}
+#xm-app .mine-tool span{font-size:15px}
+#xm-app .mine-tool:active{transform:scale(.97)}
+#xm-app .mine-foot{margin:18px 0 4px;text-align:center;font-size:10px;color:#B7A488;letter-spacing:.08em}
+#xm-app .pf-label{display:block;margin:12px 0 6px;font-size:12px;font-weight:900;color:#6E5A3C}
+#xm-app .pf-input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:13px;border:1.5px solid #E3C9A0;background:#FFFDF7;font-size:15px;font-weight:800;color:#3A342C;outline:none}
+#xm-app .pf-input:focus{border-color:#E0A45C;box-shadow:0 0 0 3px rgba(224,164,92,.18)}
+#xm-app .pf-tip{margin:10px 2px 0;font-size:10.5px;line-height:1.7;color:#A2937C}
+/* 我的页深色 */
+#xm-app.dark .subback{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .mine-hero{background:linear-gradient(135deg,#3A2E1C,#33291C);border-color:#5A4628}
+#xm-app.dark .mine-avatar{background:#2C261E;border-color:#6A5636;color:#E0B37A}
+#xm-app.dark .mine-name{color:#F0C98F}
+#xm-app.dark .mine-sub{color:#B9AC97}
+#xm-app.dark .mine-edit{background:#2C261E;border-color:#5A4628;color:#E0B37A}
+#xm-app.dark .mine-stats>div,#xm-app.dark .mine-fold,#xm-app.dark .mine-tool{background:#2C261E;border-color:#43392C}
+#xm-app.dark .mine-stats b{color:#F0A48E}
+#xm-app.dark .mine-stats span,#xm-app.dark .mf-txt em,#xm-app.dark .mine-empty,#xm-app.dark .mine-foot{color:#8C7F6C}
+#xm-app.dark .mf-txt b{color:#EFE4D0}
+#xm-app.dark .mf-book{background:#3A2E1C;color:#E0B37A}
+#xm-app.dark .mine-fold-body{border-top-color:#43392C}
+#xm-app.dark .mine-mat{border-bottom-color:#3A3128}
+#xm-app.dark .mm-kind{background:#3A2E1C;color:#E0B37A}
+#xm-app.dark .mm-text{color:#E7DCC6}
+#xm-app.dark .mm-date{color:#8C7F6C}
+#xm-app.dark .mine-stk{background:#332C22;border-color:#43392C}
+#xm-app.dark .mine-enter{background:#332C22;border-color:#4A3F30;color:#E0B37A}
+#xm-app.dark .mine-tool{color:#E7DCC6}
+#xm-app.dark .pf-label{color:#E0B37A}
+#xm-app.dark .pf-input{background:#241F19;border-color:#4A3F30;color:#EFE4D0}
+#xm-app.dark .pf-tip{color:#8C7F6C}
+@media (max-width:360px){
+  #xm-app .mine-stkgrid{grid-template-columns:repeat(5,1fr)}
+  #xm-app .mine-name{font-size:16.5px}
+  #xm-app .mine-avatar{width:48px;height:48px}
+}
+/* ===== v1.8.0 step1 底栏重做：圆麦克风 + 弹性主按钮一行，闸门提示整行，窄屏不溢出 ===== */
+#xm-app .pickbar.pickbar-step1{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 13px calc(10px + env(safe-area-inset-bottom))}
+#xm-app .pickbar-step1 .pb-mainrow{display:flex;align-items:center;gap:10px;min-width:0;width:100%}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow .micbtn.mic-round{flex:0 0 auto;width:46px;min-width:46px;height:46px;padding:0;margin:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FDEEE9,#FBE0D6);border:1px solid #EFC2B2;color:#C4573F;box-shadow:0 5px 12px -7px rgba(196,87,63,.65)}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow .micbtn.mic-round svg{width:21px;height:21px;display:block}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow .stampbtn{flex:1 1 auto;min-width:0;width:auto;height:46px;margin:0;font-size:15px;font-weight:900;border-radius:14px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xm-app .pickbar.pickbar-step1 .gatehint{flex:0 0 auto;width:100%;margin:0;box-sizing:border-box;padding:8px 11px;border-radius:11px;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+#xm-app .pickbar-step1 .gatehint .gh-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#xm-app .pickbar-step1 .gatehint .gh-line>span{min-width:0}
+#xm-app .pickbar-step1 .gatehint .gh-meta{flex:0 0 auto;font-weight:900;font-size:10px;opacity:.9;white-space:nowrap}
+#xm-app .pickbar-step1 .gatehint .gh-bar{margin-top:6px;height:6px}
+#xm-app.dark .pickbar.pickbar-step1 .pb-mainrow .micbtn.mic-round{background:#3A2A22;border-color:#6E4A38;color:#F2A58E;box-shadow:none}
+@media (max-width:360px){
+  #xm-app .pickbar.pickbar-step1{padding-left:11px;padding-right:11px;gap:7px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow{gap:9px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow .micbtn.mic-round{width:42px;min-width:42px;height:42px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow .micbtn.mic-round svg{width:19px;height:19px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow .stampbtn{height:43px;font-size:14px;border-radius:13px;padding:0 10px}
+  #xm-app .pickbar.pickbar-step1 .gatehint{font-size:10px;padding:7px 10px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .mic-readbig{height:43px;font-size:14px;border-radius:13px}
+  #xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .stampbtn{height:43px;font-size:14px;border-radius:13px}
+  #xm-app .tts-listen.open .tl-prog{max-width:132px}
+}
+/* ===== v1.9.0 我的页：打卡天数情感化横幅（连续鼓励 + 累计里程碑） ===== */
+#xm-app .mine-streak{display:flex;align-items:flex-start;gap:10px;margin:12px 0 2px;padding:12px 13px;border-radius:16px;background:linear-gradient(135deg,#FFF3DF,#FDE7D2);border:1px solid #F0D3A8;box-shadow:0 10px 20px -16px rgba(180,120,40,.8)}
+#xm-app .mine-streak .ms-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:linear-gradient(135deg,#F6B95C,#E8845C);box-shadow:0 6px 12px -6px rgba(210,110,60,.8)}
+#xm-app .mine-streak .ms-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#xm-app .mine-streak .ms-body b{font-size:12.5px;font-weight:900;color:#9A4A26;line-height:1.4}
+#xm-app .mine-streak .ms-body>span{font-size:10.5px;line-height:1.55;color:#A2764E}
+#xm-app .mine-streak .ms-bar{height:7px;border-radius:99px;background:rgba(180,120,50,.18);overflow:hidden;margin-top:3px}
+#xm-app .mine-streak .ms-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B45C,#E4705B);transition:width .5s ease}
+#xm-app .mine-streak .ms-bar.full i{background:linear-gradient(90deg,#8FAE6B,#5E7442)}
+#xm-app .mine-streak .ms-body em{font-style:normal;font-size:9.5px;font-weight:800;color:#B07A44;line-height:1.4}
+#xm-app.dark .mine-streak{background:linear-gradient(135deg,#3A2C1C,#33261C);border-color:#6A4E2C;box-shadow:none}
+#xm-app.dark .mine-streak .ms-body b{color:#F0C08A}
+#xm-app.dark .mine-streak .ms-body>span{color:#C9A87E}
+#xm-app.dark .mine-streak .ms-body em{color:#D8B483}
+#xm-app.dark .mine-streak .ms-bar{background:rgba(240,200,140,.18)}
+/* ===== v1.9.0 选模式页：两种读法的侧重点小标签 ===== */
+#xm-app .modecard .mc-body span.mc-focus{align-self:flex-start;margin-top:2px;padding:3px 9px;border-radius:99px;font-size:9.5px;font-weight:900;line-height:1.4;background:#FBEBDD;color:#C4573F;border:1px solid #F0CDB8}
+#xm-app .modecard.direct .mc-body span.mc-focus{background:#E7F1FB;color:#2F5E93;border-color:#C2D8EE}
+#xm-app.dark .modecard .mc-body span.mc-focus{background:#3A2A20;color:#F0A48E;border-color:#6E4636}
+#xm-app.dark .modecard.direct .mc-body span.mc-focus{background:#24344A;color:#A9CDEC;border-color:#3E5A78}
+/* ===== v1.9.0 直接读模式底栏：“直接朗读”大胶囊与“选素材”按钮各占一半 ===== */
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct{gap:10px}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .mic-readbig{flex:1 1 0;min-width:0;width:auto;height:48px;margin:0;padding:0 12px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#FDEEE9,#FBE0D6);border:1px solid #EFC2B2;color:#C4573F;font-size:15px;font-weight:900;letter-spacing:.02em;box-shadow:0 5px 12px -7px rgba(196,87,63,.65);cursor:pointer;transition:transform .12s ease}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .mic-readbig:active{transform:scale(.96)}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .mic-readbig svg{width:21px;height:21px;flex:0 0 auto}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .mic-readbig .mr-txt{white-space:nowrap}
+#xm-app .pickbar.pickbar-step1 .pb-mainrow.direct .stampbtn{flex:1 1 0;min-width:0;width:auto;height:48px;margin:0;border-radius:14px;font-size:15px}
+#xm-app .mic-readbig.shake{animation:xmShake .55s ease 1}
+/* ===== v1.9.0 整篇听读：喇叭图标+“听读”小按钮，进度条从按钮旁滑动展开 ===== */
+#xm-app .tts-toolbar-listen{gap:10px;align-items:center}
+#xm-app .tts-listen{display:inline-flex;align-items:center;min-width:0}
+#xm-app .tts-listen .tl-btn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#EC8269,#D25C44);color:#FFF7EF;font-size:12px;font-weight:900;letter-spacing:.05em;cursor:pointer;box-shadow:0 9px 15px -9px rgba(210,92,68,.95),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .15s ease}
+#xm-app .tts-listen .tl-btn:active{transform:scale(.94)}
+#xm-app .tts-listen .tl-btn .tl-ico{font-size:13px;line-height:1;display:inline-block}
+#xm-app .tts-listen .tl-btn .tl-txt{line-height:1}
+#xm-app .tts-listen .tl-btn .tl-wave{display:none;align-items:flex-end;gap:2px;height:12px;margin-left:1px}
+#xm-app .tts-listen .tl-btn .tl-wave i{width:2.5px;border-radius:2px;background:#FFF7EF;height:5px;animation:tlWave .9s ease-in-out infinite}
+#xm-app .tts-listen .tl-btn .tl-wave i:nth-child(2){animation-delay:.18s;height:10px}
+#xm-app .tts-listen .tl-btn .tl-wave i:nth-child(3){animation-delay:.36s;height:7px}
+#xm-app .tts-listen.playing .tl-btn .tl-wave{display:inline-flex}
+#xm-app .tts-listen.playing .tl-btn .tl-ico{animation:tlPulse 1.1s ease-in-out infinite}
+@keyframes tlWave{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.25)}}
+@keyframes tlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+#xm-app .tts-listen .tl-prog{display:inline-flex;align-items:center;gap:6px;max-width:0;opacity:0;overflow:hidden;margin-left:0;transition:max-width .38s cubic-bezier(.22,.9,.3,1),opacity .25s ease,margin-left .38s ease}
+#xm-app .tts-listen.open .tl-prog{max-width:168px;opacity:1;margin-left:8px}
+#xm-app .tts-listen .tl-track{flex:0 0 auto;width:96px;height:6px;border-radius:99px;background:#F0E2C6;overflow:hidden}
+#xm-app .tts-listen .tl-fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E8A45C,#E4705B);transition:width .18s linear}
+#xm-app .tts-listen .tl-count{flex:0 0 auto;font-style:normal;font-size:9.5px;font-weight:900;color:#9A7B46;white-space:nowrap;min-width:26px}
+#xm-app .tts-listen .tl-stop{flex:0 0 auto;width:22px;height:22px;border:0;border-radius:50%;background:#F3E7DA;color:#A98A6E;font-size:8px;cursor:pointer;display:grid;place-items:center;line-height:1;padding:0}
+#xm-app .tts-listen .tl-stop:active{transform:scale(.9)}
+#xm-app.dark .tts-listen .tl-track{background:#3A3128}
+#xm-app.dark .tts-listen .tl-count{color:#D8C9AE}
+#xm-app.dark .tts-listen .tl-stop{background:#3A3128;color:#D8C9AE}
+/* ===== v1.9.0 直接读提示条：蓝色进度条 ===== */
+#xm-app .gatehint.gatedirect .gh-bar{background:rgba(47,94,147,.16)}
+#xm-app .gatehint.gatedirect .gh-bar i{background:linear-gradient(90deg,#7FA8D8,#2F5E93)}
+#xm-app.dark .gatehint.gatedirect .gh-bar{background:rgba(169,205,236,.18)}
+/* ===== v1.8.0 跟读弹层：范文区限高、提示紧凑，小屏完整可见不被裁 ===== */
+#xm-app .speech-sheet .sp-target{max-height:min(30vh,200px);font-size:13.5px;line-height:1.85}
+#xm-app .speech-sheet .sp-target.sp-words{max-height:none}
+#xm-app .speech-sheet .sp-tip{font-size:11px;line-height:1.65;padding:9px 11px;margin-bottom:12px}
+@media (max-height:700px){
+  #xm-app .speech-sheet .sp-target{max-height:24vh}
+}
+/* ===== v1.8.0 多次积累：完成页奖励条 + 首页次链接 + 我的页成长值/朗读脚印 ===== */
+#xm-app .dgain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin:12px 0 2px;padding:9px 12px;border-radius:14px;background:linear-gradient(135deg,#FDF1E2,#FBE7D2);border:1px dashed #E8B98A;font-size:11px;line-height:1.5}
+#xm-app .dgain .dg-badge{font-weight:900;color:#B8542F;background:#FBE0C8;border-radius:99px;padding:3px 10px;white-space:nowrap}
+#xm-app .dgain .dg-gain{font-weight:900;color:#C2573F;white-space:nowrap}
+#xm-app .dgain .dg-total{color:#8A6A45;font-size:10.5px;white-space:nowrap}
+#xm-app .dacts-row{display:flex;gap:9px;width:100%}
+#xm-app .dacts-row .ghost{flex:1 1 0;min-width:0;margin:0;height:44px;border-radius:13px;font-size:13.5px}
+#xm-app .cta-link{display:block;width:100%;margin:2px 0 0;padding:6px 0;background:none;border:0;color:#C2573F;font-size:12.5px;font-weight:700;text-align:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#xm-app .cta-link:active{opacity:.7}
+#xm-app .mine-grow{margin:12px 0 10px;padding:13px 14px 11px;border-radius:16px;background:linear-gradient(150deg,#FFF8EC,#FDF0DC);border:1px solid #F0DDBE;box-shadow:0 8px 18px -14px rgba(150,100,40,.8)}
+#xm-app .mg-head{display:flex;align-items:center;gap:10px}
+#xm-app .mg-badge{flex:0 0 auto;font-size:13px;font-weight:900;color:#8A5A24;background:linear-gradient(135deg,#F6D9A8,#EFC27E);border:1px solid #E3B266;border-radius:99px;padding:4px 12px;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
+#xm-app .mg-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+#xm-app .mg-info b{font-size:14px;color:#5E4326}
+#xm-app .mg-info span{font-size:10px;color:#A0865E}
+#xm-app .mg-lv{flex:0 0 auto;font-size:12px;font-weight:900;color:#C2573F;background:#FBE3D6;border-radius:10px;padding:3px 8px}
+#xm-app .mg-bar{height:8px;border-radius:99px;background:#F0E0C4;overflow:hidden;margin:10px 0 11px}
+#xm-app .mg-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E8B45C,#E4705B);transition:width .4s ease}
+#xm-app .mg-read{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#xm-app .mg-read>div{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.62);border:1px solid #F1E2C6;border-radius:11px;padding:7px 2px}
+#xm-app .mg-read b{font-size:16px;color:#B8542F;line-height:1.1}
+#xm-app .mg-read span{font-size:9.5px;color:#9A8464;text-align:center;line-height:1.2}
+#xm-app .mg-tip{margin:9px 0 0;font-size:10px;line-height:1.55;color:#A0865E;text-align:center}
+#xm-app.dark .dgain{background:linear-gradient(135deg,#3A2C1E,#33281C);border-color:#6E5230}
+#xm-app.dark .dgain .dg-badge{background:#4A3520;color:#F0C98F}
+#xm-app.dark .dgain .dg-gain{color:#F0A48E}
+#xm-app.dark .dgain .dg-total{color:#C4AC84}
+#xm-app.dark .cta-link{color:#F0A48E}
+#xm-app.dark .mine-grow{background:linear-gradient(150deg,#332A1E,#2C261E);border-color:#4A3D28;box-shadow:none}
+#xm-app.dark .mg-badge{background:linear-gradient(135deg,#5A4220,#4A3518);border-color:#6E5230;color:#F0C98F}
+#xm-app.dark .mg-info b{color:#F0D9B0}
+#xm-app.dark .mg-info span{color:#A99674}
+#xm-app.dark .mg-lv{background:#3A2A22;color:#F0A48E}
+#xm-app.dark .mg-bar{background:#3A3128}
+#xm-app.dark .mg-read>div{background:#241F19;border-color:#43392C}
+#xm-app.dark .mg-read b{color:#F0A48E}
+#xm-app.dark .mg-read span{color:#A99674}
+#xm-app.dark .mg-tip{color:#9A8868}
+@media (max-width:360px){
+  #xm-app .mg-read{gap:5px}
+  #xm-app .mg-read b{font-size:15px}
+  #xm-app .mg-read span{font-size:9px}
+  #xm-app .dgain{gap:5px 8px;padding:8px 10px}
+}
+/* v1.8.0 多次积累、本次无新贴纸时的安静汇总条（替代单个旧贴纸占位，避免误解） */
+#xm-app .dsticker.dsticker-quiet{flex-direction:row;align-items:center;gap:11px;padding:12px 14px;background:linear-gradient(135deg,#FFF6E6,#FFFCF4);border-color:#E8D3AC}
+#xm-app .dsticker-quiet .dsa-ico{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:23px;line-height:1;background:radial-gradient(circle at 35% 30%,#FDF2D8,#F3C860);box-shadow:0 0 0 3px #fff,0 8px 14px -8px rgba(150,110,40,.55)}
+#xm-app .dsticker-quiet .dstk-info{flex:1;min-width:0;display:block}
+#xm-app .dsticker-quiet .dstk-info>div{min-width:0}
+#xm-app .dsticker-quiet .dstk-info b{display:block;font-size:13px;line-height:1.45;color:#7A5A2E}
+#xm-app .dsticker-quiet .dstk-info .dnext{display:block;margin-top:3px;font-size:10.5px;line-height:1.55;color:#9A8464}
+#xm-app.dark .dsticker.dsticker-quiet{background:linear-gradient(135deg,#3A2E1E,#2C261E);border-color:#5A4628}
+#xm-app.dark .dsticker-quiet .dsa-ico{box-shadow:0 0 0 3px #2C261E,0 8px 14px -8px rgba(0,0,0,.6)}
+#xm-app.dark .dsticker-quiet .dstk-info b{color:#F0D9B0}
+#xm-app.dark .dsticker-quiet .dstk-info .dnext{color:#B3A17E}
+@media (max-width:360px){
+  #xm-app .dsticker-quiet{gap:9px;padding:11px 12px}
+  #xm-app .dsticker-quiet .dsa-ico{width:42px;height:42px;font-size:21px}
+  #xm-app .dsticker-quiet .dstk-info b{font-size:12.5px}
+}
 </style>
 
 <script src="audio/manifest.js"></script>
@@ -2228,14 +2479,42 @@ body.xm-native #xm-app .panel{display:none!important}
   })();
   window.__XM_NATIVE__ = IS_NATIVE;
   if(IS_NATIVE && document.body) document.body.classList.add('xm-native');
-  /* 向原生壳申请麦克风运行时权限：壳注入 XMNative.requestAudioPermission() 返回 Promise<boolean>；
-     浏览器环境没有该桥，直接放行交给 getUserMedia 自身的授权弹窗。 */
+  /* 向原生壳申请麦克风运行时权限。
+     v1.8.0 新协议（修复安卓首次授权后闪退）：壳注入 XMNative.requestAudioPermission(cbId)，
+     原生自己接管系统授权弹窗与 onRequestPermissionsResult，结果通过全局
+     window.__xmAudioPermResult(cbId, granted) 异步回传；授权成功后这里再延迟约 450ms 才 resolve，
+     让音频 HAL 完成冷启动，避开“权限刚点允许、立刻 getUserMedia/MediaRecorder”在部分国产 ROM
+     上的原生层竞态崩溃（第二次进入权限已授予、不再走申请回调，所以旧版第二次正常）。
+     同时兼容桥方法直接返回 Promise 的旧写法；浏览器/PWA 没有该桥时直接放行，交给 getUserMedia。 */
   function ensureAudioPermission(){
     return new Promise(function(resolve){
+      var done = false;
+      var finish = function(ok){
+        if(done) return; done = true;
+        try{ window.__xmAudioPermResult = null; }catch(e){}
+        resolve(ok === true);
+      };
       try{
-        if(window.XMNative && typeof window.XMNative.requestAudioPermission === 'function'){
-          Promise.resolve(window.XMNative.requestAudioPermission()).then(function(ok){ resolve(ok === true); }, function(){ resolve(false); });
-        }else{ resolve(true); }
+        var bridge = window.XMNative;
+        if(bridge && typeof bridge.requestAudioPermission === 'function'){
+          var cbId = 'xm_audio_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+          window.__xmAudioPermResult = function(id, granted){
+            if(id !== cbId) return;
+            if(granted === true){ setTimeout(function(){ finish(true); }, 450); }
+            else { finish(false); }
+          };
+          var ret;
+          try{ ret = bridge.requestAudioPermission(cbId); }catch(e){ ret = undefined; }
+          /* 兼容桥方法直接返回 Promise<boolean> 的实现 */
+          if(ret && typeof ret.then === 'function'){
+            ret.then(function(ok){ if(ok === true){ setTimeout(function(){ finish(true); }, 450); } else { finish(false); } },
+                   function(){ finish(false); });
+          }
+          /* 兜底：个别 ROM 回调丢失时 65 秒后失败，避免录音永久卡在“正在授权”；正常机型会立即回调 */
+          setTimeout(function(){ finish(false); }, 65000);
+        }else{
+          resolve(true);
+        }
       }catch(e){ resolve(true); }
     });
   }
@@ -12440,29 +12719,21 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           if(a.start > cur) html += state.showMarks === false ? esc(p.slice(cur, a.start)) : highlightParagraph(p.slice(cur, a.start), buildMarks(essay), new Set());
           const seg = p.slice(a.start, a.end);
           const inner = state.showMarks === false ? esc(seg) : highlightParagraph(seg, buildMarks(essay), new Set());
-          html += '<span role="button" tabindex="0" class="crayon c' + a.color + '" data-act="note" data-note="' + a.idx + '" aria-label="查看这句的老师旁批"><span class="crayon-no">' + (a.color + 1) + '</span>' + inner + '</span>';
+          html += '<span role="button" tabindex="0" class="crayon c' + a.color + '" data-act="note" data-note="' + a.idx + '" aria-label="查看这句的老师旁批"><span class="crayon-no">' + (a.idx + 1) + '</span>' + inner + '</span>';
           cur = a.end;
         });
         if(cur < p.length) html += state.showMarks === false ? esc(p.slice(cur)) : highlightParagraph(p.slice(cur), buildMarks(essay), new Set());
         fullHtml = '<p class="rtext' + (pcls ? ' ' + pcls : '') + '">' + html + '</p>';
       }
-      /* 批注卡：同色蜡笔圆点+色号标签+批注正文，不再重复 quote 原文 */
-      const lines = items.length ? items.map((it, j) => {
-          const flatIdx = flatOf[i + ':' + j];
-          const color = cmap.map[flatIdx];
-          return '<div class="annot-line crayon-note c' + color + '">'
-            + '<div class="cn-head"><span class="cn-dot">' + (color + 1) + '</span><span class="cn-tag">第' + (i + 1) + '段 · 第' + (j + 1) + '句批注</span></div>'
-            + '<div class="al-note">' + esc(it.note || '') + '</div>'
-            + '</div>';
-        }).join('')
-        : '<div class="annot-empty"><span>本段可结合上方色块体会</span></div>';
+      /* v1.8.0：不再在每段下方插入大段批注卡（长批注会把对应原文挤出屏幕、滑到批注看不到原句）。
+         只保留带蜡笔色块的原文，孩子点任意彩色句子，就从底部弹出这一句的批注卡片（noteSheet，
+         可上一条/下一条连续看）。色块上的编号用该批注在全文的全局序号，唯一不重复。 */
       return '<div class="annot-para">'
         + '<div class="annot-para-full"><span class="ap-tag">第' + (i + 1) + '段</span>' + fullHtml + '</div>'
-        + '<div class="annot-lines">' + lines + '</div>'
         + '</div>';
     }).join('');
     return '<div class="annot-rows" id="sec-annot">'
-      + '<div class="annot-tip"><span class="at-dot">🎨</span>原文里涂了颜色的句子，和下面同色批注一一对应，点色块也能看讲解</div>'
+      + '<div class="annot-tip"><span class="at-dot">🎨</span>点一下涂了颜色的句子，就能看老师的逐句批注，还能上一句、下一句连着看</div>'
       + blocks + '</div>';
   }
   /* ===== 点句精读：默认干净范文，把每条批注的 quote 包成可点锚点；点击从底部弹卡看讲解 ===== */
@@ -12471,7 +12742,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(!essay || !essay.lineNotes) return flat;
     essay.lineNotes.forEach(g => {
       (g.items || []).forEach((it, j) => {
-        flat.push({ para:g.para, no:(g.para + 1) + '.' + (j + 1), item:it });
+        /* v1.8.0 修复：补全局序号 idx。收起态句内锚点 data-note 与 openNote 都靠它定位，
+           缺了它会导致锚点被当成普通文本、跨句标记 data-note=undefined 点不开。
+           遍历顺序与 annotRowsHtml 的 flatOf 完全一致（先 para 后 items），两种精读形态共用同一套序号。 */
+        flat.push({ idx:flat.length, para:g.para, no:(g.para + 1) + '.' + (j + 1), item:it });
       });
     });
     return flat;
@@ -13196,7 +13470,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     /* 朗读记录只保留可序列化的元数据（音频二进制在 IndexedDB，不进 JSON） */
     out.recordings = Array.isArray(raw.recordings) ? raw.recordings
       .filter(r => r && r.id && r.unit)
-      .map(r => ({ id:String(r.id), unit:String(r.unit), date:r.date || '', seconds:Number(r.seconds) || 0, demo:!!r.demo, hasAudio:r.hasAudio !== false })) : [];
+      .map(r => ({ id:String(r.id), unit:String(r.unit), date:r.date || '', seconds:Number(r.seconds) || 0, demo:!!r.demo, hasAudio:r.hasAudio !== false, essayId:r.essayId ? String(r.essayId) : '', unitId:r.unitId ? String(r.unitId) : '', target:r.target ? String(r.target) : '' })) : [];
     if(Array.isArray(raw.stickers)){
       const sm = {};
       raw.stickers.forEach(s => { if(s && s.id) sm[s.id] = s; });
@@ -13230,7 +13504,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     P.lastDate = dateKey();
     P.materials = state.materials;
     /* 只存录音元数据（不含 blob URL / 二进制），音频本体在 IndexedDB */
-    P.recordings = (state.recordings || []).map(r => ({ id:r.id, unit:r.unit, date:r.date, seconds:r.seconds, demo:!!r.demo, hasAudio:r.hasAudio !== false }));
+    P.recordings = (state.recordings || []).map(r => ({ id:r.id, unit:r.unit, date:r.date, seconds:r.seconds, demo:!!r.demo, hasAudio:r.hasAudio !== false, essayId:r.essayId || '', unitId:r.unitId || '', target:r.target || '' }));
     P.stickers = state.stickers.map(s => ({id:s.id, unlocked:!!s.unlocked, date:s.date || ''}));
     P.settings = {
       vol:state.vol, unitId:state.unitId, unitView:state.unitView, syncTab:state.syncTab,
@@ -13316,6 +13590,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const rec = P.checkins[key];
     if(rec){
       state.checked = true;
+      state.roundsToday = rec.rounds || 1;
       state.todayChars = rec.chars || 0;
       if(rec.unitId && allUnits().some(u => u.id === rec.unitId)) state.unitId = rec.unitId;
       state.essayId = rec.essayId || null;
@@ -13324,6 +13599,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       state.step = 1; state.readFrom = 'home'; state.screen = 'home';
     }else{
       state.checked = false;
+      state.roundsToday = 0;
       state.todayChars = 0;
       state.selected = []; state.picked = []; state.step = 1; state.readFrom = 'home'; state.screen = 'home';
       const todayEssay = pickTodayEssay();
@@ -13438,6 +13714,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     importUnit:null,
     extract:null,
     checked:false,
+    /* v1.8.0 同一天可多次积累：roundsToday=今日已完成轮次；lastGain/lastRoundNo=最近一次奖励，供完成页展示 */
+    roundsToday:0,
+    lastGain:0,
+    lastRoundNo:0,
+    stampLock:0,
     streak:0,
     /* 我的素材本初始为空：PICK_LIB 是产品提供、打卡时可挑选的原料库，不是“已经收下”的收藏 */
     materials:[],
@@ -13489,6 +13770,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     sync:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3.6" width="16" height="16.8" rx="2.4"/><path d="M7.6 8h8.8M7.6 12h8.8M7.6 16h5.4"/></svg>',
     stack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11.5" rx="2.2"/><path d="M7 19.5h10"/></svg>',
     star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.7-5 2.7.9-5.6-4-3.9 5.6-.8z"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.8 3.8-5.6 7.2-5.6s6.3 1.8 7.2 5.6"/></svg>',
+    folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.2c0-1 .8-1.8 1.8-1.8h4l2 2.2h7.4c1 0 1.8.8 1.8 1.8v8.4c0 1-.8 1.8-1.8 1.8H5.3c-1 0-1.8-.8-1.8-1.8z"/></svg>',
     stamp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4.5 20h15"/><path d="M7.2 16.4h9.6l-.9-3.3H8.1z"/><circle cx="12" cy="7.2" r="3.1"/><path d="M12 10.3v2.8"/></svg>',
     mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.4" width="6" height="11" rx="3"/><path d="M5.4 11.4a6.6 6.6 0 0 0 13.2 0M12 18v3.2"/></svg>',
     snowman:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="15.8" r="4.3"/><circle cx="12" cy="8.6" r="3.1"/><path d="M9.3 5.8h5.4l-.5-2.1h-4.4z"/><path d="M10.9 8.4h.01M13.1 8.4h.01"/><path d="M12 10.6v1.2"/><path d="M10.4 14.2h.01M13.6 14.2h.01"/></svg>',
@@ -13512,7 +13795,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   const stickerCount = () => state.stickers.filter(s => s.unlocked).length;
 
   function nav(active){
-    const items = [['home','今日','book'],['sync','积累册','sync'],['book','素材本','stack'],['album','贴纸册','star']];
+    /* v1.8.0：底部从 4 个 tab 精简为 3 个——今日 / 积累册 / 我的。
+       素材本、贴纸册整合进「我的」页（折叠预览 + 进入完整页），不再占用底部位置。 */
+    const items = [['home','今日','book'],['sync','积累册','sync'],['mine','我的','user']];
     return '<nav class="nav" aria-label="主导航">' + items.map(it =>
       '<button type="button" data-act="go" data-screen="' + it[0] + '" class="' + (active === it[0] ? 'on' : '') + '" aria-current="' + (active === it[0] ? 'page' : 'false') + '">' + ICO[it[2]] + it[1] + '</button>'
     ).join('') + '</nav>';
@@ -13577,12 +13862,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           ${state.checked ? '<span class="ministamp"><b>已盖章</b><span>' + TODAY_LABEL + '</span></span>' : ''}
         </div>
         <div class="sec"><h3>今天捡到的词</h3><b>${u.words.length} 个</b></div>
-        <div class="words">${u.words.map(w => '<span class="wchip">' + w + '</span>').join('')}</div>
+        <div class="words words-clamp" id="homeWords">${u.words.map(w => '<span class="wchip">' + w + '</span>').join('')}</div>
+        <button type="button" class="words-more" id="homeWordsMore" data-act="home-words-toggle" hidden>展开全部 ${u.words.length} 个词 ▾</button>
         <div class="sec"><h3>这周的印章</h3><b>${wk.filter(Boolean).length} / 7</b></div>
         <div class="week">${DAYS.map((d,i) => `<span class="st ${wk[i] ? 'on' : (i === todayIdx ? 'now' : 'off')}">${d}</span>`).join('')}</div>
         ${state.checked
-          ? `<button type="button" class="cta" data-act="go" data-screen="book">看看今天的收获</button>
-             <div class="foot">今天已打卡 · 积累 ${state.todayChars} 字 · 连续 ${streak} 天</div>`
+          ? `<button type="button" class="cta" data-act="again-stamp">🔁 再积累一次</button>
+             <button type="button" class="cta-link" data-act="go" data-screen="done">看看今天的收获 →</button>
+             <div class="foot">今日已积累 ${state.roundsToday || 1} 次 · 连续 ${streak} 天 · 成长值 ${P.points || 0}</div>`
           : `<button type="button" class="cta" data-act="go" data-screen="read">${ICO.stamp}开始今天的打卡</button>
              <div class="foot">${streak > 0 ? '已连续打卡 ' + streak + ' 天 · 素材本 ' + n + ' 条' : '今天是第一天，先打个卡吧'}</div>`}
         <div class="sec" style="margin-top:20px"><h3>最近收下</h3>${n > 0 ? `<button type="button" class="linkmore" data-act="go" data-screen="book">全部 ${n} 条 →</button>` : '<button type="button" class="linkmore" data-act="go" data-screen="read">去打卡 →</button>'}</div>
@@ -13614,28 +13901,30 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       <div class="scroll">
         <div class="modehero">
           <span class="modehero-ico">🌱</span>
-          <h2>今天这篇《${esc(title)}》，<br>你想怎么读？</h2>
+          <h2>今天这篇你想怎么读？</h2>
           <p>选一个最适合你的方式，两种都能完成今天的积累、盖上小印章。</p>
         </div>
         <button type="button" class="modecard listen" data-act="read-mode" data-mode="listen">
           <span class="mc-ico">🔊</span>
           <span class="mc-body">
-            <b>我先听再读</b>
+            <b>先听再读</b>
             <em>推荐第一次读、还不太熟的小朋友</em>
-            <span>先点句子听老师读，听够要求的句数，再自己跟读、挑好词好句，最后盖章。</span>
+            <span>先点句子进行听读，认真听老师读、把文章内容听熟、积累下来；听够要求的句数后，再自己跟读、挑好词好句，最后盖章。</span>
+            <span class="mc-focus">🎯 侧重：积累文章内容，把范文听熟</span>
           </span>
           <span class="mc-go">开始 ›</span>
         </button>
         <button type="button" class="modecard direct" data-act="read-mode" data-mode="direct">
           <span class="mc-ico">📖</span>
           <span class="mc-body">
-            <b>我直接读</b>
+            <b>直接读</b>
             <em>已经会读、想快点完成的小朋友</em>
-            <span>不用先听，也不用逐条跟读，直接读一遍范文、挑好词句就能盖章；想跟读也可以点左下角麦克风。</span>
+            <span>不用先听，进来就直接大声朗读整篇范文，系统会跟读评分、帮你留下录音；读满 1 分钟、有了录音，就能去挑好词好句、盖章。</span>
+            <span class="mc-focus">🎯 侧重：锻炼口才表达，同时积累素材</span>
           </span>
           <span class="mc-go">开始 ›</span>
         </button>
-        <p class="modenote">💡 家长提示：「先听再读」会记录孩子听读的句数，帮孩子把范文读熟；「直接读」适合孩子已经能流利朗读时使用。进入后随时可以在顶部切换方式。</p>
+        <p class="modenote">💡 家长提示：「先听再读」先听熟范文、积累文章内容，再跟读；「直接读」让孩子开口朗读、锻炼口才，需要读满 1 分钟留下录音才能继续。进入后随时可以在顶部切换方式。</p>
       </div>
     </div>`;
   }
@@ -13643,21 +13932,82 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   /* 读一读页顶部的当前模式条：显示现在用哪种方式，点“换一种”回到选择屏，位置固定不跳动 */
   function readModeBarHtml(){
     const direct = isDirectRead();
+    /* v1.8.0：副文案随步骤变化，选素材步直接告诉孩子每条素材要做什么，减少“点了没反应”的困惑 */
+    var sub;
+    if(state.step === 2){
+      sub = direct ? '选好后，每条点「听读确认」即可' : '选好后，每条点「跟读评分」读一遍';
+    }else{
+      sub = direct ? '先大声朗读满 1 分钟，再选素材' : '先听够句数，再选素材';
+    }
     return '<div class="modebar ' + (direct ? 'direct' : 'listen') + '">'
       + '<span class="mb-ico">' + (direct ? '📖' : '🔊') + '</span>'
-      + '<span class="mb-txt"><b>' + (direct ? '我直接读' : '我先听再读') + '</b><em>' + (direct ? '已会读，可直接选素材' : '先听够句数，再选素材') + '</em></span>'
+      + '<span class="mb-txt"><b>' + (direct ? '直接读' : '先听再读') + '</b><em>' + sub + '</em></span>'
       + '<button type="button" class="mb-switch" data-act="read-mode-switch">换一种</button>'
       + '</div>';
   }
 
+  /* v1.9.0 统一的“整篇听读”小按钮：原喇叭图标 + “听读”两字；点击后进度条从按钮右侧滑动展开。
+     所有作文整篇朗读入口都用它（当前打卡第1步），播放/暂停/停止与 TTS 引擎共用。 */
+  function ttsListenHtml(essay){
+    if(!essay || !essay.id) return '';
+    return '<span class="tts-listen" id="ttsListen" data-kind="essay" data-id="' + essay.id + '">'
+      + '<button type="button" class="tl-btn" data-act="tts-play" data-kind="essay" data-id="' + essay.id + '" data-si="0" aria-label="整篇听读">'
+      +   '<span class="tl-ico">🔊</span><span class="tl-txt">听读</span>'
+      +   '<span class="tl-wave" aria-hidden="true"><i></i><i></i><i></i></span>'
+      + '</button>'
+      + '<span class="tl-prog" id="tlProg" aria-hidden="true">'
+      +   '<span class="tl-track"><i class="tl-fill" id="tlFill"></i></span>'
+      +   '<em class="tl-count" id="tlCount"></em>'
+      +   '<button type="button" class="tl-stop" data-act="tts-stop" aria-label="停止听读">■</button>'
+      + '</span>'
+      + '</span>';
+  }
+  /* 根据 TTS 当前播放状态，同步内联“听读”按钮的展开/进度/播放态（只更新内部节点，不重建 DOM，避免打断动画） */
+  function v140SyncTtsListen(){
+    try{
+      var root = document.getElementById('ttsListen');
+      if(!root) return;
+      var t = (typeof TTS !== 'undefined') ? TTS : null;
+      var active = !!(t && t.ctx && t.ctx.kind === 'essay' && String(t.ctx.id) === String(root.dataset.id));
+      var btn = root.querySelector('.tl-btn');
+      var fill = document.getElementById('tlFill');
+      var count = document.getElementById('tlCount');
+      if(!active){
+        root.classList.remove('open','playing');
+        if(btn){ btn.classList.remove('is-playing'); btn.setAttribute('data-act','tts-play'); btn.setAttribute('aria-label','整篇听读'); }
+        if(fill) fill.style.width = '0%';
+        if(count) count.textContent = '';
+        return;
+      }
+      var playing = t.engine === 'sys' ? !!t.sysPlaying : (t.el && !t.el.paused);
+      root.classList.add('open');
+      root.classList.toggle('playing', !!playing);
+      if(btn){
+        btn.classList.toggle('is-playing', !!playing);
+        /* 播放中/暂停中再点按钮都走 toggle（暂停/继续）；未开始时才是 tts-play 从头播放 */
+        btn.setAttribute('data-act','tts-toggle');
+        btn.setAttribute('aria-label', playing ? '暂停听读' : '继续听读');
+      }
+      var segs = (t.ctx.entry && t.ctx.entry.segs) || [];
+      var total = segs.length;
+      var pct = 0;
+      if(t.engine === 'audio' && t.el && t.el.duration){
+        pct = Math.min(100, Math.round((t.el.currentTime / t.el.duration) * 100));
+      }else if(total){
+        pct = Math.round(((t.si + 1) / total) * 100);
+      }
+      if(fill) fill.style.width = pct + '%';
+      if(count) count.textContent = total ? (t.si + 1) + '/' + total : '';
+    }catch(e){}
+  }
   function readStep1(){
     const u = currentUnit();
     const essay = u._essay || getEssays(u)[0];
     const hasAudio = !!xmEssayAudio(essay && essay.id);
     const canRead = hasAudio || SysTTS.canUseSync();
-    const ttsBar = canRead ? `<div class="tts-toolbar">
-        <button type="button" class="tts-playbtn" data-act="tts-play" data-kind="essay" data-id="${essay.id}" data-si="0">🔊 整篇朗读</button>
-        <span class="tts-hint">${hasAudio ? '点任意句子，听老师读给你听' : '点任意句子，跟着读、听发音'}</span>
+    const ttsBar = canRead ? `<div class="tts-toolbar tts-toolbar-listen">
+        ${ttsListenHtml(essay)}
+        <span class="tts-hint">${hasAudio ? '点句子也能逐句听读' : '点句子跟着读、听发音'}</span>
       </div>` : '';
     return `<div class="scr">
       ${status()}
@@ -13679,9 +14029,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <p class="rlen">全文 ${unitChars(u)} 字 · ${gradeLabel(u.band)} · 今日目标 100 字</p>
       </div>
       <div class="pickbar pickbar-step1">
-        <div class="pickinfo"><b>读完了吗？</b><span>下一步，把喜欢的词句挑出来</span></div>
-        <button type="button" class="micbtn micbtn-speech" data-act="speech-open" data-target="essay" aria-label="跟读评分：点我大声读一遍，自动打分并保存录音" title="跟读评分 · 录音可回放">${ICO.mic}<span class="mic-tip">跟读</span></button>
-        ${step2BtnHtml()}
+        <div class="pb-mainrow${isDirectRead() ? ' direct' : ''}">
+          ${isDirectRead()
+            ? '<button type="button" class="micbtn mic-readbig" data-act="speech-open" data-target="essay" aria-label="直接朗读整篇范文，读满1分钟解锁选素材" title="直接朗读 · 读满1分钟留下录音">' + ICO.mic + '<span class="mr-txt">直接朗读</span></button>'
+            : '<button type="button" class="micbtn micbtn-speech mic-round" data-act="speech-open" data-target="essay" aria-label="跟读评分：大声读一遍，自动打分并保存录音" title="跟读评分 · 录音可回放">' + ICO.mic + '</button>'}
+          ${step2BtnHtml()}
+        </div>
         ${gateHintHtml()}
       </div>
     </div>`;
@@ -13780,8 +14133,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(fresh.length){
       return '<div class="dsticker">' + artRow(fresh) + '<div><b>新贴纸 · ' + fresh.map(s => s.name).join('、') + '</b><span>贴纸册已收 ' + stickerCount() + ' / ' + state.stickers.length + ' 枚</span><span class="dnext">' + nextStickerTip() + '</span></div></div>';
     }
-    const s0 = state.stickers.find(s => s.id === 's1') || state.stickers[0];
-    return '<div class="dsticker">' + artRow([s0]) + '<div><b>今天的积累已收好</b><span>贴纸册已收 ' + stickerCount() + ' / ' + state.stickers.length + ' 枚</span><span class="dnext">' + nextStickerTip() + '</span></div></div>';
+    return v140DoneQuietStickerHtml();
   }
 
   function doneView(){
@@ -13792,21 +14144,35 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const picked = state.picked.map(id => findPickById(id, u)).filter(Boolean);
     const main = picked.slice().sort((a,b) => charsOf(b.text) - charsOf(a.text))[0];
     const pieces = picked.length + (state.selected.length ? 1 : 0);
+    /* v1.8.0 多次积累：第几次、本次成长值、累计成长值与称号 */
+    const roundNo = state.lastRoundNo || state.roundsToday || v140TodayRounds() || 1;
+    const gain = state.lastGain || 0;
+    const lv = v140Level(P.points || 0);
+    const gainHtml = '<div class="dgain">'
+      + '<span class="dg-badge">🎉 今日第 ' + roundNo + ' 次积累</span>'
+      + (gain ? '<span class="dg-gain">本次 +' + gain + ' 成长值</span>' : '')
+      + '<span class="dg-total">累计 ' + (P.points || 0) + ' 成长值 · ' + lv.title + ' Lv.' + lv.lv + '</span>'
+      + '</div>';
+    const dTitle = roundNo > 1 ? '又收下一批好素材' : '今天也收下了';
     return `<div class="scr">
       ${status()}
       <div class="dwrap">
         <div class="seal"><div class="sealin"><em>第</em><strong>${streak}</strong><small>天</small></div></div>
-        <h2 class="dtitle">今天也收下了</h2>
+        <h2 class="dtitle">${dTitle}</h2>
         <p class="dsub">${chars} 字 · ${pieces} 件素材，够今天的 100 字啦</p>
+        ${gainHtml}
         ${rec ? `<div class="drec">${ICO.mic}<span>朗读录音 ${fmt(rec.seconds)}${rec.demo ? '（示例）' : ''} · 已存进朗读记录</span></div>` : ''}
         <div class="dquote"><span class="tp"></span>${main ? '<span class="dkind">' + main.kind + (main.note ? ' · ' + main.note : '') + '</span>' : ''}<p>“${main ? main.text : u.model[0]}”</p></div>
         ${state.selected.length ? '<div class="dwords"><span class="dlab">好词</span>' + state.selected.map(w => '<span>' + w + '</span>').join('') + '</div>' : ''}
         ${doneStickerHtml()}
         <div class="dacts">
-          <button type="button" class="cta" data-act="go" data-screen="book">去素材本看看</button>
-          <button type="button" class="ghost" data-act="go" data-screen="home">回到今日</button>
+          <button type="button" class="cta" data-act="again-stamp">🔁 再积累一次</button>
+          <div class="dacts-row">
+            <button type="button" class="ghost" data-act="go" data-screen="book">去素材本看看</button>
+            <button type="button" class="ghost" data-act="go" data-screen="home">回到今日</button>
+          </div>
         </div>
-        <div class="dfoot">明天见，小书苗在等你</div>
+        <div class="dfoot">${roundNo > 1 ? '今天已经积累 ' + roundNo + ' 次啦，明天继续' : '明天见，小书苗在等你'}</div>
       </div>
     </div>`;
   }
@@ -13891,6 +14257,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     return `<div class="scr">
       ${status()}
       <div class="scroll">
+        <button type="button" class="subback" data-act="back">‹ 返回我的</button>
         <div class="bhead bhead-col"><div class="bhead-title"><h2>我的素材本</h2><button type="button" class="addmat-entry" data-act="openaddmat">＋ 添加素材</button></div><p class="bhead-sub">${n ? '已收下 ' + n + ' 条 · 连续 ' + computeStreak() + ' 天' : '还没有收下素材，从今天的打卡开始'}</p></div>
         ${state.recordings.length ? `<div class="reclist">
           <div class="reclist-h"><span>最近朗读记录</span><b>${state.recordings.length} 条</b></div>
@@ -13915,7 +14282,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <div class="mlist" id="mlist" tabindex="-1">${matList()}</div>
         ${dataManageHtml()}
       </div>
-      ${nav('book')}
+      ${nav('mine')}
       ${sheetView()}
       ${state.filterOpen ? filterSheetHtml() : ''}
       ${state.addMatOpen ? addMatSheetHtml() : ''}
@@ -14161,6 +14528,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     return `<div class="scr">
       ${status()}
       <div class="scroll">
+        <button type="button" class="subback" data-act="back">‹ 返回我的</button>
         <div class="abhead"><h2>我的贴纸册</h2><span class="cnt">${un} / ${total}</span></div>
         ${un > 0 ? `<div class="abprog"><i style="width:${Math.round(un / total * 100)}%"></i></div>` : ''}
         <div class="streak">
@@ -14178,8 +14546,126 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <div class="rule"><b>怎么收集贴纸？</b><span>连续打卡、积累好词好句、读完课外阅读里的故事并通过小测，都能解锁新贴纸；「故事岛」的 16 枚专属贴纸，读完对应故事就能收集。已解锁的贴纸永久保留，断签也不会收回。</span></div>
         <button type="button" class="reset" data-act="go" data-screen="book">备份 / 清空我的数据</button>
       </div>
-      ${nav('album')}
+      ${nav('mine')}
     </div>`;
+  }
+
+  /* v1.8.0「我的」页：个人资料 + 素材本/贴纸册折叠预览 + 常用功能入口。
+     素材本、贴纸册仍是完整子页（bookView/albumView），这里只做折叠预览与入口，避免重写复杂功能。 */
+  function mineView(){
+    var prof = v140Profile();
+    var nMat = state.materials.length;
+    var nCheck = totalCheckins();
+    var nStk = stickerCount();
+    var streak = computeStreak();
+    var unlockedStickers = state.stickers.filter(function(s){ return s.unlocked; });
+    var previewMats = state.materials.slice(0, 5);
+    var previewStk = unlockedStickers.slice(0, 12);
+    var name = (prof.name && String(prof.name).trim()) ? String(prof.name).trim() : '小书苗';
+    var vol = state.vol || '五上';
+    var matRows = previewMats.length ? previewMats.map(function(m){
+      var txt = m.kind === '好词' ? m.text : ('“' + m.text + '”');
+      return '<div class="mine-mat"><span class="mm-kind">' + esc(m.kind || '素材') + '</span><span class="mm-text">' + esc(txt) + '</span><span class="mm-date">' + esc(m.date || '') + '</span></div>';
+    }).join('') : '<p class="mine-empty">还没有收下素材，去「今日」页打卡，挑几句喜欢的好词好句吧～</p>';
+    var stkCells = previewStk.length ? previewStk.map(function(s){
+      return '<span class="mine-stk" title="' + esc(s.name) + '">' + stickerSvg(s) + '</span>';
+    }).join('') : '<p class="mine-empty">还没有收集到贴纸，坚持打卡、读完课外阅读就能解锁哦～</p>';
+    /* v1.8.0 成长值等级 + 朗读小脚印：不打卡只听读/跟读也有累计反馈 */
+    var lv = v140Level(P.points || 0);
+    var rs = v140ReadStats();
+    /* v1.9.0 打卡天数情感化：累计天数做长期里程碑，连续天数做当下鼓励，不再只甩一个干巴巴的数字 */
+    var streakMsg = (function(){
+      if(nCheck <= 0 && streak <= 0) return {t:'今天就是第一天，迈出第一步吧', s:'小书苗陪你每天积累一点点，慢慢长成小书虫 🌱'};
+      if(streak >= 30) return {t:'哇，已经连续坚持 ' + streak + ' 天啦', s:'日积月累，你就是班里的小书虫，太了不起了 🏆'};
+      if(streak >= 7) return {t:'连续打卡 ' + streak + ' 天，坚持一周以上啦', s:'好的开始是成功的一半，继续保持，你会越来越厉害 ✨'};
+      if(streak >= 1) return {t:'已经连续打卡 ' + streak + ' 天啦', s:'明天再来读一篇、摘几句，坚持就是超能力 🔥'};
+      return {t:'累计打卡 ' + nCheck + ' 天，今天重新出发也很棒', s:'断签没关系，今天接着读，小书苗一直陪着你 💪'};
+    })();
+    var milestones = [7,15,30,60,100,200,365];
+    var nextMs = null;
+    for(var mi = 0; mi < milestones.length; mi++){ if(nCheck < milestones[mi]){ nextMs = milestones[mi]; break; } }
+    var msHtml = '';
+    if(nextMs){
+      var leftMs = nextMs - nCheck;
+      var pctMs = Math.min(100, Math.round(nCheck / nextMs * 100));
+      var msName = nextMs >= 100 ? '百日小书虫' : (nextMs >= 30 ? '月度坚持星' : (nextMs >= 15 ? '半月积累家' : '一周小达人'));
+      msHtml = '<div class="ms-bar"><i style="width:' + pctMs + '%"></i></div>'
+        + '<em>再积累 ' + leftMs + ' 天，点亮「' + msName + '」</em>';
+    }else{
+      msHtml = '<div class="ms-bar full"><i style="width:100%"></i></div><em>你已经集齐所有坚持里程碑，太厉害啦 👑</em>';
+    }
+    var streakHtml = '<div class="mine-streak">'
+      + '<span class="ms-ico">🔥</span>'
+      + '<div class="ms-body"><b>' + streakMsg.t + '</b><span>' + streakMsg.s + '</span>' + msHtml + '</div>'
+      + '</div>';
+    var growHtml = '<div class="mine-grow">'
+      + '<div class="mg-head"><span class="mg-badge">' + lv.title + '</span>'
+      +   '<div class="mg-info"><b>' + (P.points || 0) + ' 成长值</b><span>再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (lv.lv + 1) + '</span></div>'
+      +   '<span class="mg-lv">Lv.' + lv.lv + '</span></div>'
+      + '<div class="mg-bar"><i style="width:' + lv.pct + '%"></i></div>'
+      + '<div class="mg-read">'
+      +   '<div><b>' + rs.heardSentences + '</b><span>累计听读句</span></div>'
+      +   '<div><b>' + rs.speechTotal + '</b><span>跟读次数</span></div>'
+      +   '<div><b>' + rs.speechPass + '</b><span>跟读达标</span></div>'
+      +   '<div><b>' + rs.recordings + '</b><span>录音回放</span></div>'
+      + '</div>'
+      + '<p class="mg-tip">不打卡也没关系，听读、跟读都会记在这里，攒成长值升级哦～</p>'
+      + '</div>';
+    return '<div class="scr">'
+      + status()
+      + '<div class="scroll mine-scroll">'
+      + '<div class="mine-hero">'
+      +   '<div class="mine-avatar">' + ICO.user + '</div>'
+      +   '<div class="mine-id"><b class="mine-name">' + esc(name) + '</b><span class="mine-sub">' + esc(vol) + ' · ' + (streak > 0 ? ('🔥 已连续打卡 ' + streak + ' 天') : (nCheck > 0 ? ('累计打卡 ' + nCheck + ' 天') : '今天是打卡第一天')) + '</span></div>'
+      +   '<button type="button" class="mine-edit" data-act="profile-open">✏️ 编辑</button>'
+      + '</div>'
+      + '<div class="mine-stats">'
+      +   '<div><b>' + nCheck + '</b><span>累计打卡</span></div>'
+      +   '<div><b>' + nMat + '</b><span>素材</span></div>'
+      +   '<div><b>' + nStk + '/' + state.stickers.length + '</b><span>贴纸</span></div>'
+      + '</div>'
+      + streakHtml
+      + growHtml
+      + '<details class="mine-fold" open>'
+      +   '<summary class="mine-fold-sum"><span class="mf-ico mf-book">' + ICO.folder + '</span><span class="mf-txt"><b>我的素材本</b><em>' + nMat + ' 条素材 · 朗读记录</em></span><span class="mf-arrow">▾</span></summary>'
+      +   '<div class="mine-fold-body">' + matRows
+      +     '<button type="button" class="mine-enter" data-act="go" data-screen="book">进入完整素材本 →</button>'
+      +   '</div>'
+      + '</details>'
+      + '<details class="mine-fold">'
+      +   '<summary class="mine-fold-sum"><span class="mf-ico mf-star">⭐</span><span class="mf-txt"><b>我的贴纸册</b><em>已收集 ' + nStk + ' / ' + state.stickers.length + ' 枚</em></span><span class="mf-arrow">▾</span></summary>'
+      +   '<div class="mine-fold-body"><div class="mine-stkgrid">' + stkCells + '</div>'
+      +     '<button type="button" class="mine-enter" data-act="go" data-screen="album">进入完整贴纸册 →</button>'
+      +   '</div>'
+      + '</details>'
+      + '<div class="mine-tools">'
+      +   '<button type="button" class="mine-tool" data-act="go" data-screen="records"><span>🎙️</span>朗读记录</button>'
+      +   '<button type="button" class="mine-tool" data-act="guide-open"><span>❓</span>使用指南</button>'
+      +   '<button type="button" class="mine-tool" data-act="dark-mode"><span>' + (P.darkMode ? '☀️' : '🌙') + '</span>' + (P.darkMode ? '浅色模式' : '深色模式') + '</button>'
+      +   '<button type="button" class="mine-tool" data-act="go" data-screen="book"><span>💾</span>备份 / 清空</button>'
+      + '</div>'
+      + '<p class="mine-foot">小书苗 · 每天积累一点点，语文进步看得见</p>'
+      + '</div>'
+      + nav('mine')
+      + '</div>';
+  }
+
+  /* 我的小档案弹层：目前只编辑名字/昵称（册次仍在积累册顶部切换，避免状态打架） */
+  function profileSheetHtml(){
+    var prof = v140Profile();
+    var draft = (v140.profileDraft && v140.profileDraft.name != null) ? v140.profileDraft.name : (prof.name || '');
+    return '<div class="speech-mask guide-mask" style="position:fixed;z-index:1000" data-act="profile-close">'
+      + '<div class="speech-sheet guide-sheet" data-act="profile-stop" role="dialog" aria-modal="true" aria-label="编辑我的资料">'
+      + '<div class="sm-grab"></div><button type="button" class="sp-x" data-act="profile-close" aria-label="关闭">✕</button>'
+      + '<h3>✏️ 我的小档案</h3>'
+      + '<div class="sp-body">'
+      +   '<label class="pf-label" for="pfName">我的名字 / 昵称</label>'
+      +   '<input id="pfName" class="pf-input" type="text" maxlength="12" placeholder="写上名字，打卡更有仪式感" value="' + esc(draft) + '" />'
+      +   '<p class="pf-tip">名字只保存在这台设备上，不会上传；换设备时可用「素材本 · 导出备份」带走。</p>'
+      + '</div>'
+      + '<div class="sp-foot"><button type="button" class="ghost" data-act="profile-close">取消</button>'
+      + '<button type="button" class="cta" data-act="profile-save">保存资料</button></div>'
+      + '</div></div>';
   }
 
   function unitCard(u){
@@ -14242,7 +14728,6 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         </button>
         <span class="volcount">共 ${n} 个单元</span>
       </div>
-      <div class="inintro"><b>跟着课本单元积累</b><span>每个单元都有习作范文、写作思路和好词好句，点进去就能读、能摘、能打卡；绘本和整本书阅读都在「课外阅读」，跟着教材推荐读名著。</span></div>
       <div class="sec"><h3>课本单元 · 习作范文</h3><b>${n} 个单元</b></div>
       <div class="units" id="unitlist">${unitCards()}</div>
       <p class="synctip">每天一篇，读完至少留下 100 字。</p>`;
@@ -14493,8 +14978,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <p class="rlen">全文 ${unitChars(u)} 字 · ${gradeLabel(u.band)}</p>
       </div>
       <div class="pickbar">
-        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇' : '今天已经打过卡啦') : '准备好了吗？'}</b><span>${state.checked ? '明天再来读一篇新的' : '用这篇开始今天的积累'}</span></div>
-        <button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}" ${state.checked ? 'disabled' : ''}>${state.checked ? '已打卡' : '开始积累'}</button>
+        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇，可再积累一次' : '今天已打过卡，也能再积累这篇') : '准备好了吗？'}</b><span>${state.checked ? '多挑些好词好句，每次都有成长值' : '用这篇开始今天的积累'}</span></div>
+        <button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}">${state.checked ? '再积累一次' : '开始积累'}</button>
       </div>
       <div class="note-sheet-mask" id="noteMask" data-act="note-close"></div>
       <div class="note-sheet" id="noteSheet" role="dialog" aria-modal="true" aria-label="名师旁批">
@@ -14537,7 +15022,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   }
 
   function startUnit(){
-    if(state.checked) return;
+    /* v1.8.0：同一天可多次积累，不再因已打卡而拦截 */
     state.unitId = state.unitView;
     const u = currentUnit();
     ensureEssay(u);
@@ -14867,7 +15352,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         if(blob && state.recordings.some(x => x.id === r.id)){
           r.url = URL.createObjectURL(blob);
           r._urlReady = true;
-          if(state.screen === 'book') render();
+          if(state.screen === 'book' || state.screen === 'records') render();
         }
       }).catch(function(){});
     });
@@ -14909,7 +15394,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
 
   function render(){
     ensureDay();
-    view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
+    view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
     /* 范文精读页（有范文时）在宽屏启用“范文左 · 赏析右”对照布局 */
     const app = document.getElementById('xm-app');
     if(app){
@@ -14933,7 +15418,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
      子页（read/unit/bookread/import/records/done）按“进入层级”压栈，页面内返回键、安卓返回键、
      侧滑/浏览器后退都按层级栈回退到上一级，不再按“点过哪些按钮”的访问顺序倒推。
      navStack 是应用内导航的唯一权威；浏览器 history 仅用于接收系统返回手势（popstate）。 */
-  const NAV_TABS = ['home','sync','book','album'];
+  /* v1.8.0：底部根 tab 精简为 今日/积累册/我的；book(素材本)、album(贴纸册) 改为“我的”里的子页 */
+  const NAV_TABS = ['home','sync','mine'];
   let navStack = ['home'];
   let navDepth = 0;
   let navLastBackAt = 0;
@@ -15248,12 +15734,20 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'pick') togglePick(btn.dataset.id, btn);
     else if(act === 'step'){
       const __ns = Number(btn.dataset.step) || 1;
-      /* v1.6.0：第1步→第2步必须先听够句数；未达标时按钮置灰，点击给明确引导并抖动进度条，不跳转 */
+      /* v1.6.0：第1步→第2步必须先过闸门；未达标时按钮置灰，点击给明确引导并抖动提示，不跳转。
+         v1.9.0：直接读模式的闸门是“当前范文满 1 分钟朗读录音”，提示语与听读模式区分。 */
       if(state.step === 1 && __ns !== 1 && !readGateStatus().ready){
-        const s = readGateStatus();
-        showToast('先点句子或「整篇朗读」听够 ' + s.need + ' 句（已听 ' + s.heard + '/' + s.total + '），再去选素材哦');
-        const rp = document.querySelector('.readprog');
-        if(rp){ rp.classList.remove('shake'); void rp.offsetWidth; rp.classList.add('shake'); setTimeout(function(){ rp.classList.remove('shake'); }, 700); }
+        if(isDirectRead()){
+          const secs = Math.min(60, v140DirectReadSeconds());
+          showToast('先点下方「直接朗读」，大声读满 1 分钟、留下录音，再去选素材哦（已读 ' + secs + '/60 秒）');
+          const mic = document.querySelector('.pickbar-step1 .mic-readbig');
+          if(mic){ mic.classList.remove('shake'); void mic.offsetWidth; mic.classList.add('shake'); setTimeout(function(){ mic.classList.remove('shake'); }, 700); }
+        }else{
+          const s = readGateStatus();
+          showToast('先点句子或「整篇朗读」听够 ' + s.need + ' 句（已听 ' + Math.min(s.heard, s.need) + '/' + s.need + '），再去选素材哦');
+          const rp = document.querySelector('.readprog');
+          if(rp){ rp.classList.remove('shake'); void rp.offsetWidth; rp.classList.add('shake'); setTimeout(function(){ rp.classList.remove('shake'); }, 700); }
+        }
         const b2 = document.querySelector('.pickbar .stampbtn[data-step="2"]');
         if(b2){ b2.classList.remove('shake'); void b2.offsetWidth; b2.classList.add('shake'); setTimeout(function(){ b2.classList.remove('shake'); }, 700); }
         return;
@@ -15266,6 +15760,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'read-mode') setReadMode(btn.dataset.mode);
     else if(act === 'read-mode-switch'){ state.readMode = null; state.step = 1; render(); }
     else if(act === 'stamp') doStamp();
+    else if(act === 'again-stamp') v140AgainStamp();
     else if(act === 'sheet') openSheet(btn.dataset.id);
     else if(act === 'closesheet'){
       const inSheet = e.target.closest('.sheet');
@@ -16121,7 +16616,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         this.ctx.entry.segs.forEach(function(s, i){ this.track.heard[i] = true; }, this);
       }
       this.saveTrack();
-      this.refreshBar();
+      /* v1.9.0：系统朗读整篇结束后同样让内联进度条满格停留片刻再收起 */
+      if(document.getElementById('ttsListen') && this.list){
+        this.refreshBar();
+        const self = this;
+        setTimeout(function(){ try{ if(self.ctx && self.ctx.kind === 'essay') self.stop(true); }catch(e){} }, 800);
+      }else{
+        this.refreshBar();
+      }
     },
     sysRate(){
       const r = this.rate || 1;
@@ -16176,6 +16678,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }
       const fill = document.getElementById('ttsProgFill');
       if(fill && this.el.duration){ fill.style.width = Math.min(100, (t / this.el.duration) * 100) + '%'; }
+      /* v1.9.0：同步内联“听读”进度条的平滑宽度 */
+      const tlFill = document.getElementById('tlFill');
+      if(tlFill && this.el.duration){ tlFill.style.width = Math.min(100, (t / this.el.duration) * 100) + '%'; }
       if(this.ctx.kind === 'book') this.updateBookProg();
     },
     onEnded(){
@@ -16184,7 +16689,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         segs.forEach((s, i) => { if(this.track) this.track.heard[i] = true; });
       }
       this.saveTrack();
-      this.refreshBar();
+      /* v1.9.0：打卡页整篇听读结束后，让进度条满格停留片刻再自动收起，回到“听读”按钮态 */
+      if(document.getElementById('ttsListen') && this.list){
+        this.refreshBar();
+        const self = this;
+        setTimeout(function(){ try{ if(self.ctx && self.ctx.kind === 'essay') self.stop(true); }catch(e){} }, 800);
+      }else{
+        this.refreshBar();
+      }
     },
     toggle(){
       if(!this.ctx) return;
@@ -16226,6 +16738,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       this.ctx = null; this.track = null; this.si = 0; this.list = false; this.engine = null;
       /* v1.5.0：停止后直接移除播放器槽位，避免空进度条/占位残留在切页后 */
       try{ const __slot = document.getElementById('ttsBarSlot'); if(__slot && __slot.parentNode) __slot.parentNode.removeChild(__slot); }catch(e){}
+      /* v1.9.0：同步收起内联“听读”组件 */
+      try{ if(typeof v140SyncTtsListen === 'function') v140SyncTtsListen(); }catch(e){}
       if(!silent) this.saveTrack();
     },
     highlight(si){
@@ -16280,6 +16794,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       return slot;
     },
     refreshBar(){
+      /* v1.9.0：打卡第1步改用“听读”内联组件（按钮旁滑出进度条），优先同步它，不再渲染底部旧播放器，避免两条进度条重复 */
+      try{ if(typeof v140SyncTtsListen === 'function') v140SyncTtsListen(); }catch(e){}
+      if(document.getElementById('ttsListen')){
+        const __old = document.getElementById('ttsBarSlot');
+        if(__old && __old.parentNode) __old.parentNode.removeChild(__old);
+        return;
+      }
       const slot = this.ensureSlot();
       if(!slot) return;
       slot.innerHTML = ttsBarHtml();
@@ -16330,14 +16851,36 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const e = (u && (u._essay || getEssays(u)[0])) || null;
     return e ? e.id : null;
   }
+  /* v1.9.0 直接读模式：必须留下“当前这篇范文、今天、单条时长≥60秒”的真实朗读录音，才允许去选素材。
+     录音来自跟读评分弹层（v140SaveSpeechRec 写入 state.recordings + IndexedDB），这里只做查询。 */
+  function v140DirectEssayRecs(){
+    try{
+      const eid = currentEssayId();
+      const u = currentUnit();
+      const today = dateKey();
+      let title = '';
+      try{ const e = (u && (u._essay || getEssays(u)[0])) || null; title = e ? (e.title || '') : ''; }catch(e){}
+      return (state.recordings || []).filter(function(r){
+        if(!r || r.date !== today) return false;
+        if(!(Number(r.seconds) >= 1)) return false;
+        if(r.essayId && eid) return r.essayId === eid;
+        /* 兼容 v1.9.0 之前保存的旧录音：unit 形如“跟读·五上·第3单元《标题》”，用标题匹配 */
+        if(title && r.unit && String(r.unit).indexOf(title) >= 0) return true;
+        return false;
+      });
+    }catch(e){ return []; }
+  }
+  function v140DirectReadSeconds(){
+    let mx = 0;
+    v140DirectEssayRecs().forEach(function(r){ const s = Number(r.seconds) || 0; if(s > mx) mx = s; });
+    return mx;
+  }
+  function v140DirectReadReady(){ return v140DirectReadSeconds() >= 60; }
   function readGateStatus(){
-    /* v1.7.0 “我直接读”模式：孩子显式选择已会读，跳过听读句数闸门（仍保留听读记录，只是不拦截） */
+    /* v1.9.0 “直接读”模式：不再无条件放行，必须有当前范文满 1 分钟的朗读录音才解锁选素材 */
     if(isDirectRead()){
-      const eid0 = currentEssayId();
-      const g0 = P.readGate && P.readGate[dateKey()];
-      const g = (g0 && g0.eid === eid0) ? g0 : null;
-      const heard = g ? Object.keys(g.heard || {}).length : 0;
-      return {available:false, ready:true, heard:heard, total:0, seconds:0, need:0, direct:true};
+      const secs = v140DirectReadSeconds();
+      return {available:false, ready:secs >= 60, heard:0, total:0, seconds:secs, need:60, direct:true};
     }
     const eid = currentEssayId();
     const entry = eid ? xmEssayAudio(eid) : null;
@@ -16368,12 +16911,20 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function stampReady(){ return todayChars() >= 100 && readGateStatus().ready; }
   function gateHintHtml(){
     if(isDirectRead()){
-      return '<div class="gatehint gatedirect">📖 直接读模式：你已会读，可直接去选素材；想跟读评分就点左下角「跟读」</div>';
+      const secs = v140DirectReadSeconds();
+      if(secs >= 60){
+        return '<div class="gatehint gateok">📖 朗读录音已留下，可以去选素材啦</div>';
+      }
+      const shown = Math.min(60, secs);
+      const pct = Math.min(100, Math.round(shown / 60 * 100));
+      return '<div class="gatehint gatedirect"><div class="gh-line"><span>📖 先点左边「直接朗读」，大声读满 1 分钟、留下录音，就能去选素材</span><b class="gh-meta">' + shown + '/60 秒</b></div><span class="gh-bar"><i style="width:' + pct + '%"></i></span></div>';
     }
     const s = readGateStatus();
     if(!s.available) return '';
-    if(s.ready) return '<div class="gatehint gateok">🔊 已认真听读，可以去选素材啦</div>';
-    return '<div class="gatehint gatewait">🔊 点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再去选素材（已听 ' + s.heard + '/' + s.total + '）</div>';
+    if(s.ready) return '<div class="gatehint gateok">🔊 听读达标，可以去选素材啦</div>';
+    const heard = Math.min(s.heard, s.need);
+    const pct = s.need ? Math.min(100, Math.round(heard / s.need * 100)) : 0;
+    return '<div class="gatehint gatewait"><div class="gh-line"><span>🔊 点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再继续</span><b class="gh-meta">' + heard + '/' + s.need + '</b></div><span class="gh-bar"><i style="width:' + pct + '%"></i></span></div>';
   }
   /* v1.7.0：闸门提示统一放在 .pickbar 直接子级（grid 第二行整行）。
      局部刷新时只更新这一个节点；若不存在则插到主按钮后面，避免旧逻辑把它塞进 #pickInfo 造成重复。 */
@@ -16400,9 +16951,13 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   }
   /* v1.6.0：打卡第1步底部“去选素材”按钮——未听够时置灰并直接写明还差几句，孩子不用看小字 */
   function step2BtnHtml(){
-    /* 直接读模式：不设听读门槛，按钮始终可点 */
+    /* v1.9.0 直接读模式：必须有当前范文满 1 分钟的朗读录音才解锁“去选素材” */
     if(isDirectRead()){
-      return '<button type="button" class="stampbtn wide" data-act="step" data-step="2">去选素材</button>';
+      if(v140DirectReadReady()){
+        return '<button type="button" class="stampbtn wide" data-act="step" data-step="2">去选素材</button>';
+      }
+      const secs = Math.min(60, v140DirectReadSeconds());
+      return '<button type="button" class="stampbtn wide locked" data-act="step" data-step="2" aria-disabled="true">🔒 朗读 ' + secs + '/60 秒</button>';
     }
     const s = readGateStatus();
     if(!s.available || s.ready){
@@ -16672,7 +17227,38 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
 /* ===== v1.4.0 补丁开始 ===== */
 
 /* ===================== v1.4.0 补丁（一）：框架 / 导航 / 视觉增强 / 通用积累 / 贴纸弹窗 ===================== */
-var v140 = { scrollMem:{}, genScene:'all', genGrade:'all', stickerMore:false, speech:null, guideOpen:false, pickReading:{}, genSpeaking:null, genTok:0, genTimer:null, genStartAt:0, genMarked:false, speechRec:null, readTok:0, readingId:null, readingWords:false, _pickTimer:null, _wordsTimer:null };
+var v140 = { scrollMem:{}, genScene:'all', genGrade:'all', stickerMore:false, speech:null, guideOpen:false, profileOpen:false, profileDraft:null, homeWordsOpen:false, pickReading:{}, genSpeaking:null, genTok:0, genTimer:null, genStartAt:0, genMarked:false, speechRec:null, readTok:0, readingId:null, readingWords:false, _pickTimer:null, _wordsTimer:null };
+/* v1.8.0「我的」页个人资料：只存本机 P.profile（名字/昵称等），缺省为空时界面显示“小书苗” */
+function v140Profile(){
+  try{ if(!P.profile || typeof P.profile !== 'object') P.profile = {}; return P.profile; }catch(e){ return {}; }
+}
+function v140OpenProfile(){
+  try{
+    var prof = v140Profile();
+    v140.profileDraft = { name: prof.name || '' };
+    v140.profileOpen = true;
+    v140RenderModal();
+    setTimeout(function(){ var i = document.getElementById('pfName'); if(i){ i.focus(); try{ i.select(); }catch(e){} } }, 120);
+  }catch(e){}
+}
+function v140CloseProfile(){
+  v140.profileOpen = false; v140.profileDraft = null;
+  v140RenderModal();
+}
+function v140SaveProfile(){
+  try{
+    var i = document.getElementById('pfName');
+    var name = i ? String(i.value || '').trim().slice(0, 12) : '';
+    if(!name){ showToast('先写上你的名字或昵称吧'); if(i) i.focus(); return; }
+    var prof = v140Profile();
+    prof.name = name;
+    saveData();
+    v140.profileOpen = false; v140.profileDraft = null;
+    v140RenderModal();
+    render();
+    showToast('资料保存好啦，' + name + ' 同学，继续加油！');
+  }catch(e){}
+}
 function v140Init(){
   try{
     if(!P.pickRead) P.pickRead = {};
@@ -16861,12 +17447,20 @@ function v140InjectPickRead(){
 function v140RefreshPickReadUI(){
   try{
     var read = v140TodayRead();
+    /* direct 模式：TTS 听读确认按钮 */
     view.querySelectorAll('.pick-read').forEach(function(el){
       var id = el.dataset.id;
       var playing = (v140.readingId === id) || v140.pickReading[id];
       el.classList.toggle('done', !!read[id] && !playing);
       el.classList.toggle('playing', !!playing);
       el.textContent = playing ? '⏸ 正在朗读…' : (read[id] ? '✓ 已听读确认' : '🔊 听读确认');
+    });
+    /* listen 模式：录音跟读评分按钮，达标后变绿勾 */
+    view.querySelectorAll('.pick-speak').forEach(function(el){
+      var id = el.dataset.id;
+      var done = !!read[id];
+      el.classList.toggle('done', done);
+      el.textContent = done ? '✓ 已跟读达标（可再读）' : '🎤 跟读评分';
     });
   }catch(e){}
 }
@@ -16916,6 +17510,61 @@ function v140SyncBookDone(){
 }
 /* 首页注入护眼开关 */
 /* v1.6.0：护眼模式移除（只是改色调、对比不够），改为真正不刺眼、文字清晰的暖深色模式 */
+/* v1.8.0 首页“今天捡到的词”两行折叠：渲染后测量是否溢出，决定是否显示“展开全部” */
+function v140SyncHomeWords(){
+  try{
+    if(state.screen !== 'home') return;
+    var box = document.getElementById('homeWords');
+    var more = document.getElementById('homeWordsMore');
+    if(!box || !more) return;
+    var chips = Array.prototype.slice.call(box.querySelectorAll('.wchip') || []);
+    var total = chips.length;
+    var open = !!v140.homeWordsOpen;
+    if(open){
+      /* 展开：清除内联折叠高度，交给 .open 的 max-height 过渡，按钮显示“收起” */
+      box.classList.add('open');
+      box.style.maxHeight = '';
+      more.hidden = false;
+      more.textContent = '收起 ▴';
+      return;
+    }
+    /* 折叠：v1.9.0 修复“收起后按钮消失”——旧逻辑在 max-height 过渡动画刚开始时就读 clientHeight，
+       高度还没收缩到两行，误判为不溢出。这里先临时关闭过渡、解除高度限制，强制同步布局后
+       测量“完整内容高度”和“精确两行高度”，再把容器设回刚好容纳两行的高度，保证第二行完整不被裁。 */
+    box.classList.remove('open');
+    var prevTrans = box.style.transition;
+    box.style.transition = 'none';
+    box.style.maxHeight = 'none';
+    void box.offsetHeight; /* 强制同步布局，让 max-height:none 立即生效 */
+    var fullH = box.scrollHeight;
+    var firstTop = chips.length ? chips[0].offsetTop : 0;
+    var row2 = null;
+    for(var i = 1; i < chips.length; i++){
+      if(chips[i].offsetTop > firstTop + 2){ row2 = chips[i]; break; }
+    }
+    var clampH;
+    if(row2){
+      clampH = row2.offsetTop + row2.offsetHeight + 7; /* +7 容纳胶囊外圈描边/阴影与呼吸间距 */
+    }else if(chips.length){
+      clampH = chips[0].offsetTop + chips[0].offsetHeight + 7;
+    }else{
+      clampH = 76;
+    }
+    box.style.maxHeight = clampH + 'px';
+    box.style.transition = prevTrans;
+    var overflow = fullH > clampH + 2;
+    if(overflow){
+      more.hidden = false;
+      more.textContent = '展开全部 ' + total + ' 个词 ▾';
+    }else{
+      more.hidden = true;
+    }
+  }catch(e){}
+}
+function v140ToggleHomeWords(){
+  v140.homeWordsOpen = !v140.homeWordsOpen;
+  v140SyncHomeWords();
+}
 function v140InjectEyeToggle(){
   try{
     if(state.screen !== 'home') return;
@@ -16927,7 +17576,10 @@ function v140InjectEyeToggle(){
         g.type = 'button';
         g.className = 'guide-toggle';
         g.setAttribute('data-act','guide-open');
-        g.textContent = '❓ 指南';
+        g.setAttribute('aria-label','使用指南');
+        g.title = '使用指南';
+        /* v1.8.0：首页顶部空间紧张，只保留问号图标，去掉“指南”二字，避免挤到左侧日期周几 */
+        g.textContent = '❓';
         top.appendChild(g);
       }
       var b = document.createElement('button');
@@ -16935,6 +17587,7 @@ function v140InjectEyeToggle(){
       b.className = 'dark-toggle' + (P.darkMode ? ' on' : '');
       b.setAttribute('data-act','dark-mode');
       b.setAttribute('aria-pressed', String(!!P.darkMode));
+      b.title = P.darkMode ? '切换到浅色模式' : '切换到深色模式';
       b.textContent = P.darkMode ? '☀️ 浅色' : '🌙 深色';
       top.appendChild(b);
     }
@@ -16944,12 +17597,13 @@ function v140InjectEyeToggle(){
 function v140RenderModal(){
   try{
     var host = document.getElementById('v140ModalHost');
-    if(!v140.stickerMore && !v140.speech && !v140.volOpen && !v140.guideOpen){ if(host) host.remove(); return; }
+    if(!v140.stickerMore && !v140.speech && !v140.volOpen && !v140.guideOpen && !v140.profileOpen){ if(host) host.remove(); return; }
     if(!host){ host = document.createElement('div'); host.id = 'v140ModalHost'; (document.getElementById('xm-app') || document.body).appendChild(host); }
     if(v140.stickerMore){ host.innerHTML = stickerMoreHtml(); }
     else if(v140.speech){ host.innerHTML = speechSheetHtml(); }
     else if(v140.volOpen){ host.innerHTML = volSheetHtml(); }
     else if(v140.guideOpen){ host.innerHTML = guideSheetHtml(); }
+    else if(v140.profileOpen){ host.innerHTML = profileSheetHtml(); }
   }catch(e){}
 }
 function v140AfterRender(){
@@ -16975,6 +17629,7 @@ function v140AfterRender(){
   v140InjectEyeToggle();
   v140InjectSpeechEntry();
   v140FixKdCopy();
+  v140SyncHomeWords();
   v140RenderModal();
   /* v1.5.0：离开通用积累页时停止该页朗读，避免声音带到别的页面 */
   try{
@@ -16985,7 +17640,7 @@ function v140AfterRender(){
 /* 覆盖 render：保留原流程，末尾挂 v140 增强 */
 function render(){
   ensureDay();
-  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
+  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView})[state.screen]();
   var app = document.getElementById('xm-app');
   if(app){
     var dual = false;
@@ -17115,9 +17770,7 @@ function generalPanel(){
   var emptyHtml = (hiddenDone > 0 && !showDone)
     ? '<div class="empty"><b>这一类还没积累新素材</b><p>下面「已积累 ' + hiddenDone + ' 条」里可以回看，<br>或换个分类、年级看看新素材。</p></div>'
     : '<div class="empty"><b>这一类还在整理</b><p>先看看其他类型或年级吧。</p></div>';
-  return '<div class="genhero"><h3>通用积累 · 练表达</h3>'
-    +'<p>不绑定课本单元，写人、写景、写事、状物、口才晨读、发言稿……每天读几条、收几条。先点「🎤 跟读评分」大声读一遍，小书苗按字数和开口声音判断你有没有真的读完，达标后再「收进素材本」，读熟的素材才真正是自己的。收进素材本后会自动从这里的待积累列表收起，去「素材本」就能看到。</p></div>'
-    + chipsHtml + gradeHtml
+  return chipsHtml + gradeHtml
     + '<div class="sec"><h3>'+sceneTitle+gradeTitle+'</h3><b>'+list.length+' 条待积累</b></div>'
     + '<div class="genlist">'+(cards || emptyHtml)+'</div>'
     + doneBar
@@ -17175,6 +17828,17 @@ function v140RefreshGen(){
   }catch(e){}
 }
 
+/* v1.8.0 同日再次积累、本次没有新贴纸时：不再单独展示一枚旧贴纸（避免孩子误以为只获得了它），
+   改为“已收好 + 贴纸册进度 + 下一枚激励”的安静汇总条，多次打卡也清楚、不重复刷屏 */
+function v140DoneQuietStickerHtml(){
+  var sc = stickerCount(), tot = state.stickers.length;
+  return '<div class="dsticker dsticker-quiet">'
+    + '<span class="dsa-ico" aria-hidden="true">🏅</span>'
+    + '<div class="dstk-info"><div>'
+    + '<b>今天的积累已收好 · 贴纸册 ' + sc + ' / ' + tot + ' 枚</b>'
+    + '<span class="dnext">' + nextStickerTip() + '</span>'
+    + '</div></div></div>';
+}
 /* 打卡成功页：贴纸最多 6 格（两行三列），超出用加号弹窗 */
 function doneStickerHtml(){
   var fresh = state.lastUnlocked || [];
@@ -17190,9 +17854,7 @@ function doneStickerHtml(){
       +'<span>贴纸册已收 '+stickerCount()+' / '+state.stickers.length+' 枚</span>'
       +'<span class="dnext">'+nextStickerTip()+'</span></div></div></div>';
   }
-  var s0 = state.stickers.find(function(s){ return s.id === 's1'; }) || state.stickers[0];
-  return '<div class="dsticker"><div class="dstk-grid"><span class="dstk-cell"><span class="dstk-art">'+stickerSvg(s0)+'</span><b>'+esc(s0.name)+'</b></span></div>'
-    +'<div class="dstk-info"><div><b>今天的积累已收好</b><span>贴纸册已收 '+stickerCount()+' / '+state.stickers.length+' 枚</span><span class="dnext">'+nextStickerTip()+'</span></div></div></div>';
+  return v140DoneQuietStickerHtml();
 }
 function stickerMoreHtml(){
   var fresh = state.lastUnlocked || [];
@@ -17272,13 +17934,14 @@ function togglePick(id, btn){
   updatePick();
 }
 
-/* ---------- 盖章条件：100 字 + 范文听读闸门 + 所选素材全部二次听读确认（防伪） ----------
-   v1.7.0 双模式：listen（先听再读）保留全部防伪校验；direct（我直接读）孩子已显式声明会读，
-   只要求凑够 100 字，不再强制听读闸门与逐条素材跟读。 */
+/* ---------- 盖章条件：100 字 + 所选素材逐条确认（防伪） ----------
+   v1.8.0 双模式统一为“每条选中的好词好句都要确认一遍”，只是确认方式不同：
+   listen（先听再读）：先过范文听读闸门，再逐条“跟读评分”录音达标；
+   direct（我直接读）：不要求范文听读闸门，逐条“听读确认”（TTS 听一遍）即可。
+   两种模式都要求所选素材全部确认，避免按钮点了没反应、孩子以为能直接盖章。 */
 function stampReady(){
   if(todayChars() < 100) return false;
-  if(state.readMode === 'direct') return true;
-  if(!readGateStatus().ready) return false;
+  if(state.readMode !== 'direct' && !readGateStatus().ready) return false;
   var read = v140TodayRead();
   var unread = state.picked.filter(function(id){ return !read[id]; });
   if(unread.length) return false;
@@ -17286,21 +17949,99 @@ function stampReady(){
   return true;
 }
 
-/* ---------- 盖章：完整保留原入库逻辑，增加二次朗读校验与解锁音效 ---------- */
+/* ---------- v1.8.0 同一天可多次积累：成长值、等级、朗读记录统计、再次积累 ---------- */
+function v140TodayRounds(){
+  var key = dateKey();
+  var rec = P.checkins[key];
+  if(rec && rec.rounds) return rec.rounds;
+  if(Array.isArray(P.rounds)) return P.rounds.filter(function(r){ return r.key === key; }).length;
+  return rec ? 1 : 0;
+}
+function v140StampGain(chars, wordsN, picksN, first){
+  var g = 10 + Math.round((chars || 0) / 10) + (wordsN || 0) * 2 + (picksN || 0) * 3;
+  if(first) g += 20; /* 当天第一次打卡额外奖励 */
+  return g;
+}
+function v140Level(points){
+  var titles = ['小书童','小书迷','小书虫','小书家','小书博士','语文小达人'];
+  var per = 120;
+  var lv = Math.floor((points || 0) / per) + 1;
+  var idx = Math.min(titles.length - 1, lv - 1);
+  var into = (points || 0) % per;
+  return {lv:lv, title:titles[idx], into:into, need:per, pct:Math.round(into / per * 100)};
+}
+function v140ReadStats(){
+  var heardSentences = 0, readSeconds = 0, readDays = 0;
+  try{
+    var rg = P.readGate || {};
+    Object.keys(rg).forEach(function(k){
+      var g = rg[k]; if(!g) return;
+      readDays++;
+      heardSentences += Object.keys(g.heard || {}).length;
+      readSeconds += Math.round(g.seconds || 0);
+    });
+  }catch(e){}
+  var ss = P.speechStats || {total:0, pass:0, seconds:0};
+  return {
+    heardSentences:heardSentences, readSeconds:readSeconds, readDays:readDays,
+    speechTotal:ss.total || 0, speechPass:ss.pass || 0, speechSeconds:ss.seconds || 0,
+    recordings:(P.recordings || []).length
+  };
+}
+function v140BumpSpeechStats(sp){
+  try{
+    if(!P.speechStats) P.speechStats = {total:0, pass:0, seconds:0};
+    P.speechStats.total++;
+    if(sp && sp.score && sp.score.pass) P.speechStats.pass++;
+    P.speechStats.seconds += (sp && sp.seconds) || 0;
+    saveData();
+  }catch(e){}
+}
+function v140AgainStamp(){
+  /* 清空本次挑选，回到第一步重新积累；保留读法（顶部可“换一种”），从完成页进入时替换栈顶 */
+  var fromDone = state.screen === 'done';
+  state.selected = [];
+  state.picked = [];
+  state.step = 1;
+  state.todayChars = 0;
+  if(!state.readMode) state.readMode = 'listen';
+  state.readFrom = 'home';
+  state.screen = 'read';
+  if(fromDone) navReplace('read'); else navPush();
+  render();
+  var b = view.querySelector('.pickbar-step1 .mic-round') || view.querySelector('.pickbar .stampbtn');
+  if(b) b.focus({preventScroll:true});
+}
+
+/* ---------- 盖章：v1.8.0 解除“一天只能一次”，支持多次积累、每次发成长值并留流水 ---------- */
 function doStamp(){
-  if(state.checked || P.checkins[dateKey()]) return;
   var chars = todayChars();
-  if(chars < 100) return;
-  /* 直接读模式：跳过听读闸门与素材二次跟读强制（孩子已选择“我会读”），但仍记录模式便于家长查看 */
-  if(state.readMode === 'direct'){
-    /* 直接走下方入库逻辑，不做听读/跟读拦截 */
-  }else{
+  if(chars < 100){ showToast('再积累一点，凑够 100 字就能盖章啦'); return; }
+  /* v1.8.0：两种模式都要把选中的素材逐条确认完才能盖章；区别只在确认方式。
+     listen 还要先过范文听读闸门；v1.9.0 起 direct 也要先留下满 1 分钟的朗读录音。 */
+  var v140Read = v140TodayRead();
+  if(state.readMode !== 'direct'){
     if(!readGateStatus().ready){ showToast('先点范文听一听，听够了再盖章哦'); return; }
-    var v140Read = v140TodayRead();
-    var v140Unread = state.picked.filter(function(id){ return !v140Read[id]; });
-    if(v140Unread.length){ showToast('还有 ' + v140Unread.length + ' 条素材没读完，点素材下方「听读确认」或「跟读评分」读一遍再盖章'); return; }
-    if(state.selected && state.selected.length && !v140Read['__words__']){ showToast('先点「朗读所选好词」把选中的好词读一遍，再盖章哦'); return; }
+  }else{
+    if(!v140DirectReadReady()){ showToast('先点「直接朗读」读满 1 分钟、留下录音，再盖章哦'); return; }
   }
+  var v140Unread = state.picked.filter(function(id){ return !v140Read[id]; });
+  if(v140Unread.length){
+    showToast(state.readMode === 'direct'
+      ? '还有 ' + v140Unread.length + ' 条素材没确认，点素材下方「听读确认」听一遍再盖章'
+      : '还有 ' + v140Unread.length + ' 条素材没跟读，点素材下方「跟读评分」大声读一遍再盖章');
+    return;
+  }
+  if(state.selected && state.selected.length && !v140Read['__words__']){
+    showToast(state.readMode === 'direct'
+      ? '先点「听读我选的好词」把好词听一遍，再盖章哦'
+      : '先点「跟读我选的好词」把选中的好词大声读一遍，再盖章哦');
+    return;
+  }
+  /* 校验全部通过后再加短锁，防止双击重复提交（不影响孩子主动“再积累一次”） */
+  if(state.stampLock && Date.now() - state.stampLock < 1200) return;
+  state.stampLock = Date.now();
+
   var u = currentUnit();
   var words = state.selected.slice();
   var picks = state.picked.map(function(id){ return findPickById(id, u); }).filter(Boolean);
@@ -17308,13 +18049,21 @@ function doStamp(){
   var unitLabel = u.grade === '课外' ? u.genre : u.grade + '·' + u.unit;
   var key = dateKey();
   var newMatIds = [];
+  /* 同一天重复积累相同内容不重复入库，避免素材本被同一条刷屏；不同内容照常收藏 */
+  function todayHasMat(kind, text){
+    return state.materials.some(function(m){ return m.dateKey === key && m.kind === kind && String(m.text) === String(text); });
+  }
   if(words.length){
-    var id = 'nw-' + Date.now();
-    state.materials.unshift({id:id, kind:'好词', text:words.join(' · '), src:src, date:TODAY, dateKey:key, grade:u.band, unit:unitLabel, scene:'', fresh:true});
-    newMatIds.push(id);
+    var wtext = words.join(' · ');
+    if(!todayHasMat('好词', wtext)){
+      var id = 'nw-' + Date.now();
+      state.materials.unshift({id:id, kind:'好词', text:wtext, src:src, date:TODAY, dateKey:key, grade:u.band, unit:unitLabel, scene:'', fresh:true});
+      newMatIds.push(id);
+    }
   }
   picks.forEach(function(p, i){
     if(p.custom && state.materials.some(function(m){ return m.id === p.id; })) return;
+    if(todayHasMat(p.kind, p.text)) return;
     var pid = 'np' + i + '-' + Date.now();
     state.materials.unshift({id:pid, kind:p.kind, text:p.text, note:p.note || '', src:src, date:TODAY, dateKey:key, grade:u.band, unit:unitLabel, scene:p.scene || '', fresh:true});
     newMatIds.push(pid);
@@ -17322,19 +18071,49 @@ function doStamp(){
   state.todayChars = chars;
   state.checked = true;
   var gateNow = (function(){ var g0 = P.readGate && P.readGate[dateKey()]; var eid0 = currentEssayId(); return (g0 && g0.eid === eid0) ? {eid:g0.eid, heard:Object.keys(g0.heard || {}).length, seconds:Math.round(g0.seconds || 0)} : null; })();
-  var rec = {
-    date:key, md:TODAY, week:TODAY_WEEK,
-    unitId:state.unitId, essayId:state.essayId,
-    chars:chars, words:words, pickIds:state.picked.slice(),
-    picks:picks.map(function(p){ return {id:p.id, kind:p.kind, text:p.text, note:p.note || '', scene:p.scene || '', src:src, unit:unitLabel, grade:u.band}; }),
-    materialIds:newMatIds, stickerIds:[], at:Date.now(),
-    readGate:gateNow, readMode:state.readMode || 'listen'
-  };
-  P.checkins[key] = rec;
+  var first = !P.checkins[key];
+  var rec;
+  if(first){
+    rec = {
+      date:key, md:TODAY, week:TODAY_WEEK,
+      unitId:state.unitId, essayId:state.essayId,
+      chars:chars, words:words, pickIds:state.picked.slice(),
+      picks:picks.map(function(p){ return {id:p.id, kind:p.kind, text:p.text, note:p.note || '', scene:p.scene || '', src:src, unit:unitLabel, grade:u.band}; }),
+      materialIds:newMatIds, stickerIds:[], at:Date.now(),
+      readGate:gateNow, readMode:state.readMode || 'listen',
+      rounds:1, points:0, lastAt:Date.now()
+    };
+    P.checkins[key] = rec;
+  }else{
+    /* 同日再次积累：保留首次主记录（印章/连续/贴纸依据），只累加轮次与奖励，不覆盖首次快照 */
+    rec = P.checkins[key];
+    rec.rounds = (rec.rounds || 1) + 1;
+    rec.lastAt = Date.now();
+    rec.lastChars = chars;
+    rec.lastUnitId = state.unitId;
+  }
+  var roundNo = rec.rounds;
+  var gain = v140StampGain(chars, words.length, picks.length, first);
+  P.points = (P.points || 0) + gain;
+  rec.points = (rec.points || 0) + gain;
   state.streak = computeStreak();
   state.lastUnlocked = [];
   var v140Newly = refreshStickers();
   v140Newly.forEach(function(s){ rec.stickerIds.push(s.id); });
+  /* 每次积累都留一条流水，供“我的”页和完成页展示第几次、奖励多少 */
+  if(!Array.isArray(P.rounds)) P.rounds = [];
+  P.rounds.push({
+    key:key, at:Date.now(), n:roundNo, first:first,
+    chars:chars, words:words.length, picks:picks.length,
+    gain:gain, points:P.points,
+    unitId:state.unitId, essayId:state.essayId,
+    readMode:state.readMode || 'listen',
+    materialIds:newMatIds, stickerIds:v140Newly.map(function(s){ return s.id; })
+  });
+  if(P.rounds.length > 300) P.rounds = P.rounds.slice(-300);
+  state.roundsToday = roundNo;
+  state.lastGain = gain;
+  state.lastRoundNo = roundNo;
   saveData();
   if(v140Newly.length) v140UnlockSound();
   state.screen = 'done';
@@ -17386,17 +18165,27 @@ function refreshScenePicks(){
 function v140InjectPickRead(){
   try{
     if(state.screen !== 'read' || state.step !== 2) return;
+    /* v1.8.0：两种读法只显示对应的一个确认按钮，避免“听读确认 + 跟读评分”并排让孩子不知道先点哪个。
+       「我先听再读」(listen)：每条好句好段都要开口跟读、录音评分达标才算读完（防伪）；
+       「我直接读」(direct)：孩子已声明会读，只做轻量“听读确认”（点一下听老师读这条），不强制录音。 */
+    var direct = isDirectRead();
     var read = v140TodayRead();
     view.querySelectorAll('.pk').forEach(function(card){
       var id = card.dataset.id;
       if(!id) return;
-      var nx = card.nextElementSibling;
-      if(nx && nx.classList && nx.classList.contains('pick-read-row')) return;
+      /* 每次重绘先清掉旧的按钮行，模式切换后能正确换成另一种按钮 */
+      var old = card.nextElementSibling;
+      if(old && old.classList && old.classList.contains('pick-read-row')) old.remove();
       var done = !!read[id];
       var row = document.createElement('div');
-      row.className = 'pick-read-row';
-      row.innerHTML = '<button type="button" class="pick-read' + (done ? ' done' : '') + '" data-act="pick-read" data-id="' + id + '" aria-pressed="' + done + '">' + (done ? '✓ 已听读确认' : '🔊 听读确认') + '</button>'
-        + '<button type="button" class="pick-speak" data-act="speech-open" data-target="pick" data-id="' + id + '">🎤 跟读评分</button>';
+      row.className = 'pick-read-row ' + (direct ? 'is-direct' : 'is-listen');
+      if(direct){
+        row.innerHTML = '<button type="button" class="pick-read' + (done ? ' done' : '') + '" data-act="pick-read" data-id="' + id + '" aria-pressed="' + done + '">'
+          + (done ? '✓ 已听读确认' : '🔊 听读确认') + '</button>';
+      }else{
+        row.innerHTML = '<button type="button" class="pick-speak' + (done ? ' done' : '') + '" data-act="speech-open" data-target="pick" data-id="' + id + '" aria-pressed="' + done + '">'
+          + (done ? '✓ 已跟读达标（可再读）' : '🎤 跟读评分') + '</button>';
+      }
       card.insertAdjacentElement('afterend', row);
     });
   }catch(e){}
@@ -17412,11 +18201,13 @@ function v140InjectReadWords(){
     var n = (state.selected || []).length;
     var exist = view.querySelector('#readWordsBtn');
     if(n === 0){ if(exist) exist.remove(); return; }
+    /* v1.8.0：好词也要“真的开口读”。listen 模式接录音跟读评分（与好句好段同一套评分），
+       不再点一下 TTS 播放就自动算已读；direct 模式用轻量 TTS 听读确认。 */
+    var direct = isDirectRead();
     if(!exist){
       var b = document.createElement('button');
       b.type = 'button'; b.id = 'readWordsBtn';
-      b.className = 'readwords-btn';
-      b.setAttribute('data-act','read-words');
+      b.className = 'readwords-btn ' + (direct ? 'is-direct' : 'is-listen');
       wchips.insertAdjacentElement('afterend', b);
     }
     var read = v140TodayRead();
@@ -17426,7 +18217,16 @@ function v140InjectReadWords(){
     if(btn){
       btn.classList.toggle('done', done && !reading);
       btn.classList.toggle('playing', reading);
-      btn.textContent = reading ? '⏸ 正在朗读好词…（再点停止）' : (done ? '✓ 所选好词已朗读（可再读一遍）' : '🔊 朗读我选的 ' + n + ' 个好词');
+      if(direct){
+        btn.setAttribute('data-act','read-words');
+        btn.removeAttribute('data-target');
+        btn.textContent = reading ? '⏸ 正在朗读好词…（再点停止）' : (done ? '✓ 好词已听读确认（可再读一遍）' : '🔊 听读我选的 ' + n + ' 个好词');
+      }else{
+        btn.setAttribute('data-act','speech-open');
+        btn.setAttribute('data-target','words');
+        btn.removeAttribute('data-id');
+        btn.textContent = done ? '✓ 好词已跟读达标（可再读一遍）' : '🎤 跟读我选的 ' + n + ' 个好词';
+      }
     }
   }catch(e){}
 }
@@ -17534,7 +18334,7 @@ function v140InjectReadProgress(){
       + '<div class="rp-bar"><i style="width:' + pct + '%"></i></div>'
       + '<div class="rp-tip">' + (s.ready ? '✅ 已达到听读要求，可以去选素材啦；没读完的句子下次进来会保留进度。' : '点句子或「整篇朗读」听读，听够 ' + s.need + ' 句再去选素材；中途退出进度会保留。') + '</div></div>';
     if(state.checked && !s.ready){
-      html += '<div class="readpriority">🌱 今天的卡已经打完啦，这一篇还没读完。建议先把当前这篇听完读熟，再换另一篇，积累更扎实哦。</div>';
+      html += '<div class="readpriority">🌱 今天已经积累过啦，这一篇还没听够。先把当前这篇听完读熟，再去选素材，多积累一次更扎实哦。</div>';
     }
     note.insertAdjacentHTML('afterend', html);
   }catch(e){}
@@ -17663,6 +18463,12 @@ function v140ScoreSpeech(target, heard, meta){
   var expectSec = ex.expect, minSec = ex.min;
   var voiceRatio = (openMs && seconds) ? Math.min(1, openMs / (seconds * 1000)) : 0;
   var complete = 0, acc = 0, cpm = 0, fluency = 0, stars = 3, comment = '', pass = false, failReason = '';
+  /* v1.8.0：好词跟读是几个短词，不套用整句的时长下限，避免孩子读得干脆反而被判“太快没读完”。
+     短词以“确实开口、把词读全”为主：最低时长压到 1 秒，标准时长也按短词重算。 */
+  if(meta.words){
+    minSec = Math.max(1.0, ex.expect * 0.5);
+    expectSec = Math.max(1.6, ex.expect);
+  }
   /* 硬门槛一：有效人声（至少 1 秒发声、发声占比不低于 16%，排除全程静音/底噪） */
   var voiceOk = openMs >= 1000 && voiceRatio >= 0.16;
   /* 硬门槛二：时长达到按字数估算的下限（6 秒读完整篇长文直接判未读完） */
@@ -17707,10 +18513,10 @@ function v140ScoreSpeech(target, heard, meta){
   /* 不达标时给孩子一句看得懂的引导（覆盖默认 comment 的鼓励语气） */
   var tip = '';
   if(!pass){
-    if(failReason === 'voice') tip = '刚才没怎么听到你的声音哦，要对着麦克风大声、清楚地读出来，小书苗才能给你打分呀。';
-    else if(failReason === 'short') tip = '这一段有 ' + fullLen + ' 个字，正常读完大约要 ' + Math.round(expectSec) + ' 秒，你只用了 ' + seconds + ' 秒，好像读得太快、没读完哦。先点「整篇朗读」听老师读，再一句一句跟着读完吧。';
-    else if(failReason === 'complete') tip = '你只读到了一部分，还有些句子没读到。跟着音频把整段读完，再来挑战一次吧。';
-    else tip = '已经开口读啦，再放慢一点、把每个字读清楚，多练两遍就更顺了。';
+    if(failReason === 'voice') tip = '没太听到你的声音，对着麦克风大声、清楚地读，小书苗才能打分哦。';
+    else if(failReason === 'short') tip = '这段约 ' + fullLen + ' 字，正常读完约 ' + Math.round(expectSec) + ' 秒，你只用了 ' + seconds + ' 秒，可能读太快、没读完。先听老师读，再跟着读完吧。';
+    else if(failReason === 'complete') tip = '还有句子没读到，跟着音频把整段读完，再试一次吧。';
+    else tip = '已经开口啦，再放慢一点、把每个字读清楚，多练两遍就更顺。';
   }
   return {
     stars:stars, complete:Math.round(complete * 100), acc:Math.round(acc * 100), speed:cpm,
@@ -17739,18 +18545,28 @@ function v140OpenSpeech(target, id){
     }else if(target === 'gen' && id){
       var gm = allPickLib().find(function(x){ return x.id === id; });
       if(gm){ text = gm.text || ''; source = '通用积累·' + (typeof sceneLabel === 'function' ? sceneLabel(gm.scene) : (gm.scene || '素材')); }
+    }else if(target === 'words'){
+      /* v1.8.0：把本次选中的多个好词拼成一段，让孩子一次性跟读，达标后回写 __words__ */
+      var ws = (state.selected || []).slice();
+      text = ws.join('，');
+      source = '好词跟读';
     }
   }catch(e){}
-  if(!text || text.length < 4){ showToast('还没找到要读的内容'); return; }
-  v140.speech = { text:text, source:source, target:target, tid:id, status:'idle', seconds:0, score:null, heard:'', interim:'', openMs:0, silenceMs:0, level:0 };
+  /* 好词可能只有两三个字（如“稳稳”），长度门槛放宽到 2；其它素材仍要求至少 4 字 */
+  var minLen = (target === 'words') ? 2 : 4;
+  if(!text || text.length < minLen){ showToast('还没找到要读的内容'); return; }
+  v140.speech = { text:text, source:source, target:target, tid:id, status:'idle', seconds:0, score:null, heard:'', interim:'', openMs:0, silenceMs:0, level:0, words:(target === 'words') };
   v140RenderModal();
 }
 function speechSheetHtml(){
   var sp = v140.speech; if(!sp) return '';
   var body = '', foot = '';
   if(sp.status === 'idle'){
-    body = '<p class="sp-target">' + esc(sp.text) + '</p>'
-      + '<div class="sp-tip">点「开始跟读」，照着读一遍。支持语音识别的设备会评完整度、准确度、语速和流畅度；不支持的设备会用声音检测开口情况，录音同样保存在本机，方便家长回放。</div>';
+    var idleTip = sp.target === 'words'
+      ? '把上面的好词逐个大声读清楚，读全、读准就达标，达标后自动记为“已跟读”。'
+      : '照着范文大声读一遍，系统会评完整度、准确度、语速和流畅度；录音只存在本机，方便家长回放。';
+    body = '<p class="sp-target' + (sp.target === 'words' ? ' sp-words' : '') + '">' + esc(sp.text) + '</p>'
+      + '<div class="sp-tip">' + idleTip + '</div>';
     foot = '<button type="button" class="sp-start" data-act="speech-start">🎤 开始跟读</button>';
   }else if(sp.status === 'recording'){
     body = '<p class="sp-target">' + esc(sp.text) + '</p>'
@@ -17761,9 +18577,20 @@ function speechSheetHtml(){
     var pass = !!sc.pass;
     var headTitle = pass ? v140Verdict(sc.stars) : (sc.failReason === 'voice' ? '没太听到你的声音哦' : (sc.failReason === 'short' ? '好像还没读完哦' : '再读一遍会更棒'));
     var timeHint = '<div class="sp-timehint' + (pass ? ' ok' : ' wait') + '">⏱ 建议约 ' + sc.expectSec + ' 秒读完 · 你读了 ' + sc.seconds + ' 秒 · 开口约 ' + sc.voiceRatio + '%</div>';
-    var unlockHint = (sp.target === 'gen')
-      ? (pass ? '<p class="sp-unlock ok">🔓 达标啦，这条已经解锁「收进素材本」</p>' : '<p class="sp-unlock no">🔒 还没达标，读完读准后才能收进素材本，再试一次吧</p>')
-      : '';
+    var unlockHint = '';
+    if(sp.target === 'gen'){
+      unlockHint = pass
+        ? '<p class="sp-unlock ok">🔓 达标啦，这条已经解锁「收进素材本」</p>'
+        : '<p class="sp-unlock no">🔒 还没达标，读完读准后才能收进素材本，再试一次吧</p>';
+    }else if(sp.target === 'pick'){
+      unlockHint = pass
+        ? '<p class="sp-unlock ok">✅ 这条好句好段已跟读达标，可以去盖章啦</p>'
+        : '<p class="sp-unlock no">🔒 还没达标，跟着音频多读两遍，达标后才能盖章哦</p>';
+    }else if(sp.target === 'words'){
+      unlockHint = pass
+        ? '<p class="sp-unlock ok">✅ 选中的好词都跟读达标啦，可以去盖章啦</p>'
+        : '<p class="sp-unlock no">🔒 好词还没读全，对着词一个一个读清楚，再试一次吧</p>';
+    }
     body = '<div class="sp-score' + (pass ? ' pass' : ' fail') + '"><div class="sp-stars">' + [1,2,3,4,5].map(function(i){ return '<span class="' + (i <= sc.stars ? 'on' : '') + '">★</span>'; }).join('') + '</div>'
       + '<div class="sp-verdict">' + esc(headTitle) + '</div></div>'
       + timeHint
@@ -17789,13 +18616,14 @@ function speechSheetHtml(){
 /* v1.7.0 使用指南：给家长和孩子看的大白话说明书，讲清两种读法、跟读、素材本、蜡笔批注、读书吧 */
 function guideSheetHtml(){
   var rows = [
-    {ico:'🌱', t:'每天怎么打卡（两种读法，任选一种）', d:'点首页「开始积累」后，先选一种读法。<b>「我先听再读」</b>适合第一次读、还不太熟的孩子：先点句子或「整篇朗读」听老师读，听够要求的句数，再挑好词好句、盖章，系统会记录听读句数，防止没读就打卡。<b>「我直接读」</b>适合已经会读、想快点完成的孩子：不用先听、也不用逐条跟读，直接读一遍范文、挑好词好句就能盖章；想跟读评分，随时点左下角「🎤 跟读」。两种方式都能完成当天积累、盖上小印章，进入后顶部随时可以「换一种」。'},
-    {ico:'🎤', t:'跟读评分在哪里', d:'打卡读文章时，左下角有一个「🎤 跟读」小胶囊，点它就打开大窗口，照着范文大声读一遍，会评完整度、准确度、语速和流畅度，录音自动保存在「素材本 · 最近朗读记录」，家长可以回放。快乐读书吧里也是同一个入口：先听够本章句数、答对 3 道小题，左下角「跟读」就会点亮。'},
-    {ico:'🖍️', t:'逐句精读的彩色批注怎么看', d:'在「积累册 · 课内素材」打开一篇范文，点「逐句精读」，原文里每一句都用不同颜色的蜡笔色块涂出来，旁边有同色的小圆点编号；下面的批注卡用同样的颜色和编号对应，不用再对照大段原文，看颜色就知道是哪一句的讲解。点色块也能直接看这一句的批注。'},
-    {ico:'📒', t:'素材本和「已积累」去哪了', d:'跟读评分达标后，点「收进素材本」，这条素材就存进素材本。已经收进素材本的素材，会自动从「积累册 · 通用积累」的待积累列表里藏起来，页面底部有一条绿色「已积累 N 条（已收进素材本）」，点开就能回看，不会和还没积累的混在一起。'},
+    {ico:'🧭', t:'底部三个按钮怎么用', d:'v1.8.0 起底部只有三个按钮：<b>「今日」</b>看今天的句子、捡好词、看印章；<b>「积累册」</b>看课内范文、通用积累和课外阅读；<b>「我的」</b>里可以填名字、看素材本和贴纸册、回放朗读录音、备份数据。素材本和贴纸册都收进了「我的」，点一下功能条就能展开预览，再点「进入完整素材本 / 贴纸册」看全部。'},
+    {ico:'🌱', t:'每天怎么打卡（两种读法，任选一种）', d:'点首页「开始今天的打卡」后，先选一种读法。<b>「先听再读」</b>适合第一次读、还不太熟的孩子，侧重积累文章内容：先点句子进行听读、听老师读，听够要求的句数，再到选素材页挑好词好句；这一种模式下，每条好词好句都要点「🎤 跟读评分」大声读一遍、达标后才能盖章。<b>「直接读」</b>适合已经会读、想快点完成的孩子，侧重锻炼口才表达：进来先点底部「直接朗读」大声读整篇范文，系统会跟读评分并留下录音，读满 1 分钟、有了录音才能去选素材；选好素材后每条点「🔊 听读确认」听一遍即可。进入后顶部随时可以「换一种」。<b>一天可以多次积累</b>：盖完章还想再读再摘，点完成页或首页的「🔁 再积累一次」就行，每次都有成长值，攒够能升级；就算不打卡，只听读、跟读，这些练习也会记在「我的」页的朗读小脚印里。'},
+    {ico:'🎤', t:'选素材时的按钮怎么点（重点）', d:'选素材页里，<b>每种读法只显示对应的一个按钮</b>，不会两个按钮摆在一起让孩子分不清：「先听再读」时，好词下方是「🎤 跟读我选的 N 个好词」，每条好句好段下方是「🎤 跟读评分」，点进去照着读、系统打分，达标后按钮变绿勾；「直接读」时，要先在文章页点底部「直接朗读」读满 1 分钟、留下录音，才能进入选素材，选素材后好词下方是「🔊 听读我选的 N 个好词」，每条素材下方是「🔊 听读确认」，点一下听老师读这条，听完自动打勾。所有选中的好词好句都确认完、凑够 100 字，「盖章」按钮才会亮。'},
+    {ico:'🖍️', t:'逐句精读的彩色批注怎么看', d:'在「积累册 · 课内素材」打开一篇范文，点「逐句精读」，原文里有批注的句子会用不同颜色的蜡笔色块涂出来，色块上的数字是第几条批注。<b>直接点彩色句子</b>，就会从底部弹出这一句的老师批注卡片，还能用「上一句 / 下一句」连着看；不再在文章中间插长长的批注卡，避免滑到批注却看不到对应原句。'},
+    {ico:'📒', t:'素材本、贴纸册和「已积累」去哪了', d:'底部点「我的」，就能看到「我的素材本」和「我的贴纸册」两个折叠条，点开先看最近的素材和已收集的贴纸，再点「进入完整素材本 / 贴纸册」看全部。跟读评分达标后点「收进素材本」，这条素材就存进素材本；已经收进素材本的素材会从「积累册 · 通用积累」的待积累列表里藏起来，底部绿色「已积累 N 条」点开可回看。'},
     {ico:'📚', t:'快乐读书吧（课外阅读）', d:'底部导航「积累册」里切到「课外阅读」，选年级和书，进入章节后先点「听这一章」听读，再做 3 道小题，全部答对就能完成本章、点亮左下角跟读。进度会自动保存，下次进来接着读。'},
-    {ico:'🌙', t:'深色模式和字号', d:'首页右上角「🌙 深色 / ☀️ 浅色」可以切换护眼深色模式，晚上看更柔和。所有卡片、弹层、朗读条在深色下都做了配色，文字清晰不刺眼。'},
-    {ico:'🔒', t:'为什么要听够、跟读才能盖章', d:'听读句数、跟读评分和小测都是为了保证孩子真的读了、读懂了，而不是点一下就打卡。这些进度只保存在这台设备的浏览器里，不会上传，家长可以放心。'}
+    {ico:'🌙', t:'深色模式和字号', d:'首页右上角的「❓」是使用指南，旁边「🌙 深色 / ☀️ 浅色」可以切换护眼深色模式，晚上看更柔和。所有卡片、弹层、朗读条在深色下都做了配色，文字清晰不刺眼。'},
+    {ico:'🔒', t:'为什么要听够、跟读才能盖章', d:'听读句数、跟读评分和小测都是为了保证孩子真的读了、读懂了，而不是点一下就打卡。这些进度和名字都只保存在这台设备上，不会上传，家长可以放心。'}
   ];
   var body = rows.map(function(r){
     return '<div class="guide-item"><span class="gi-ico">'+r.ico+'</span><div class="gi-txt"><b>'+r.t+'</b><p>'+r.d+'</p></div></div>';
@@ -17896,13 +18724,27 @@ function v140StopSpeech(){
   sp.seconds = Math.max(1, Math.round((Date.now() - sp.t0) / 1000));
   try{ if(sp.recog) sp.recog.stop(); }catch(e){}
   try{ if(sp.mr && sp.mr.state !== 'inactive') sp.mr.stop(); }catch(e){}
-  sp.score = v140ScoreSpeech(sp.text, sp.heard, {seconds:sp.seconds, openMs:sp.openMs, silenceMs:sp.silenceMs});
+  sp.score = v140ScoreSpeech(sp.text, sp.heard, {seconds:sp.seconds, openMs:sp.openMs, silenceMs:sp.silenceMs, words:!!sp.words});
   sp.status = 'done';
-  /* v1.6.0 防伪：通用积累每句必须“跟读评分达标”才回写已读、解锁收藏；不达标不标记，孩子可再读 */
+  /* v1.8.0：无论是否盖章，每次跟读评分都计入“我的 · 朗读小脚印”，不打卡也有积累反馈 */
+  try{ v140BumpSpeechStats(sp); }catch(e){}
+  /* v1.6.0 防伪：通用积累每句必须“跟读评分达标”才回写已读、解锁收藏；不达标不标记，孩子可再读。
+     v1.8.0：选素材页的好句好段(pick)与所选好词(words)同样在跟读达标后回写已读，
+     修复旧版 pick 跟读达标却不标记、孩子读完仍无法盖章的问题。 */
   try{
-    if(sp.target === 'gen' && sp.tid && sp.score && sp.score.pass){
-      v140GenMarkRead(sp.tid, sp.seconds, sp.score.stars);
-      v140RefreshGen();
+    if(sp.score && sp.score.pass){
+      if(sp.target === 'gen' && sp.tid){
+        v140GenMarkRead(sp.tid, sp.seconds, sp.score.stars);
+        v140RefreshGen();
+      }else if(sp.target === 'pick' && sp.tid){
+        v140MarkPickRead(sp.tid);
+        v140RefreshPickReadUI();
+        v140SyncPickBar();
+      }else if(sp.target === 'words'){
+        v140MarkPickRead('__words__');
+        v140InjectReadWords();
+        v140SyncPickBar();
+      }
     }
   }catch(e){}
   v140RenderModal();
@@ -17911,13 +18753,23 @@ function v140StopSpeech(){
 function v140SaveSpeechRec(sp, blob){
   try{
     var id = 'sp' + Date.now();
-    var rec = { id:id, unit:'跟读·' + (sp.source || '朗读'), date:dateKey(), seconds:sp.seconds || 0, demo:false, hasAudio:true, url:sp.url, _urlReady:true };
+    /* v1.9.0：跟读录音关联当前范文/单元，供“直接读”模式按“当前范文+今天+满60秒”判定解锁 */
+    var eid = '', uid = '';
+    try{ eid = (typeof currentEssayId === 'function') ? (currentEssayId() || '') : ''; }catch(e){}
+    try{ uid = (typeof currentUnit === 'function' && currentUnit()) ? currentUnit().id : ''; }catch(e){}
+    var rec = { id:id, unit:'跟读·' + (sp.source || '朗读'), date:dateKey(), seconds:sp.seconds || 0, demo:false, hasAudio:true, url:sp.url, _urlReady:true, essayId:eid, unitId:uid, target:sp.target || '' };
     if(blob){ try{ idbPut(id, blob); }catch(e){} }
     state.recordings.unshift(rec);
     if(!P.speechLog) P.speechLog = [];
-    P.speechLog.unshift({ date:dateKey(), source:sp.source || '', text:String(sp.text || '').slice(0, 120), stars:sp.score ? sp.score.stars : 0, seconds:sp.seconds || 0, at:Date.now() });
+    P.speechLog.unshift({ date:dateKey(), source:sp.source || '', text:String(sp.text || '').slice(0, 120), stars:sp.score ? sp.score.stars : 0, pass:!!(sp.score && sp.score.pass), seconds:sp.seconds || 0, at:Date.now() });
     if(P.speechLog.length > 100) P.speechLog.length = 100;
     saveData();
+    /* 录音落库后，若正处在直接读模式第1步，立即刷新“去选素材”按钮与提示进度 */
+    try{
+      if(state.screen === 'read' && state.step === 1 && typeof isDirectRead === 'function' && isDirectRead() && typeof updateGateLive === 'function'){
+        updateGateLive();
+      }
+    }catch(e){}
   }catch(e){}
 }
 function v140CloseSpeech(){
@@ -17930,6 +18782,12 @@ function v140CloseSpeech(){
   }
   v140.speech = null;
   v140RenderModal();
+  /* v1.9.0：关闭跟读弹层后再刷新一次闸门，兜底 onstop 异步保存的时序 */
+  try{
+    if(state.screen === 'read' && state.step === 1 && typeof isDirectRead === 'function' && isDirectRead() && typeof updateGateLive === 'function'){
+      updateGateLive();
+    }
+  }catch(e){}
 }
 /* v1.6.0：读书吧“跟读本章并评分”解锁条件——先听读够句数、答对 3 道小题（完成本章任务），再开放跟读，
    避免孩子一进来就直接跟读、没完成本章任务。返回 {unlocked, bp, qs}。 */
@@ -18114,8 +18972,18 @@ document.addEventListener('click', function(e){
     v140.guideOpen = false; v140RenderModal();
   }else if(act === 'guide-stop'){
     /* 点指南弹层内部空白不关闭 */
+  }else if(act === 'profile-open'){
+    v140OpenProfile();
+  }else if(act === 'profile-close'){
+    v140CloseProfile();
+  }else if(act === 'profile-save'){
+    v140SaveProfile();
+  }else if(act === 'profile-stop'){
+    /* 点资料弹层内部空白不关闭 */
   }else if(act === 'dark-mode'){
     P.darkMode = !P.darkMode; saveData(); render();
+  }else if(act === 'home-words-toggle'){
+    v140ToggleHomeWords();
   }else if(act === 'unit-guide-close'){
     state.unitGuideDismissed = true;
     var ug = el.closest('.unit-guide'); if(ug) ug.remove();
@@ -18129,6 +18997,7 @@ document.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     if(v140.speech){ v140CloseSpeech(); return; }
+    if(v140.profileOpen){ v140CloseProfile(); return; }
     if(v140.volOpen){ v140.volOpen = false; v140RenderModal(); return; }
     if(v140.stickerMore){ v140.stickerMore = false; v140RenderModal(); return; }
   }
@@ -18138,6 +19007,7 @@ document.addEventListener('keydown', function(e){
 window.__xmHandleBack = function(){
   try{
     if(v140.speech){ v140CloseSpeech(); return true; }
+    if(v140.profileOpen){ v140CloseProfile(); return true; }
     if(v140.volOpen){ v140.volOpen = false; v140RenderModal(); return true; }
     if(v140.stickerMore){ v140.stickerMore = false; v140RenderModal(); return true; }
     if(state.filterOpen){ state.filterOpen = false; render(); return true; }
@@ -18187,6 +19057,10 @@ if(window.__xm){
       bookChapter:bookChapter, findBook:findBook,
       v140ParaClass:v140ParaClass, v140IsLetter:v140IsLetter,
       allPickLib:allPickLib, setVol:setVol, updateGateLive:updateGateLive,
+      /* v1.9.0 验收钩子：直接读录音解锁、整篇听读组件、首页词折叠 */
+      v140DirectReadReady:v140DirectReadReady, v140DirectReadSeconds:v140DirectReadSeconds, v140DirectEssayRecs:v140DirectEssayRecs,
+      v140SyncTtsListen:v140SyncTtsListen, v140SyncHomeWords:v140SyncHomeWords, v140ToggleHomeWords:v140ToggleHomeWords,
+      v140SaveSpeechRec:v140SaveSpeechRec, ttsListenHtml:ttsListenHtml,
       getP:()=>P,
       /* 模拟当前范文听读达标（写满 need 句），供自动化验收闸门逻辑 */
       __simGateReady:function(){
