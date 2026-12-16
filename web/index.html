@@ -2270,6 +2270,7 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .mm-date{flex:0 0 auto;font-size:9.5px;color:#B7A488}
 #xm-app .mine-empty{margin:10px 0;font-size:11.5px;line-height:1.7;color:#A2937C;text-align:center}
 #xm-app .mine-stkgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 4px}
+#xm-app .mine-stkgrid .mine-empty{grid-column:1 / -1;width:100%;margin:6px 0;box-sizing:border-box}
 #xm-app .mine-stk{aspect-ratio:1;display:grid;place-items:center;background:#FBF3E2;border:1px solid #EFE2C8;border-radius:12px;padding:4px}
 #xm-app .mine-stk svg{width:100%;height:100%}
 #xm-app .mine-enter{display:block;width:100%;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #E3C9A0;background:#FBF3E2;color:#9A6A2E;font-size:12px;font-weight:900;cursor:pointer}
@@ -2513,7 +2514,7 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .mine-avatar .ma-cam{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:#E4705B;color:#fff;display:grid;place-items:center;font-size:10px;border:2px solid #FFFCF6;box-shadow:0 3px 8px -3px rgba(196,87,63,.8)}
 #xm-app .mine-avatar .ma-ring{position:absolute;inset:-3px;border-radius:50%;border:2px dashed rgba(228,112,91,.55);opacity:0;transition:opacity .15s}
 #xm-app .mine-avatar:active .ma-ring{opacity:1}
-#xm-app .pf-avatar-row{display:flex;align-items:center;gap:13px;margin:2px 0 12px}
+#xm-app .pf-avatar-row{display:flex;align-items:flex-start;gap:13px;margin:2px 0 12px}
 #xm-app .pf-avatar{width:74px;height:74px;border-radius:50%;overflow:hidden;flex:0 0 auto;background:#fff8ec;border:2px solid #E3C489;display:grid;place-items:center;color:#B07A2E;position:relative;cursor:pointer}
 #xm-app .pf-avatar img{width:100%;height:100%;object-fit:cover}
 #xm-app .pf-avatar svg{width:32px;height:32px}
@@ -2602,8 +2603,8 @@ body.xm-native #xm-app .panel{display:none!important}
 
 /* ================= v1.12.0 我的页档案卡 / 成长体系 / 交互修复 ================= */
 /* 档案卡 v1.13.0：压回窄长条——头像缩小、上下内边距收窄、编辑钮绝对定位到右上角、年龄/年级/称号同一排（年龄最左，年级与称号在右、称号最右） */
-#xm-app .mine-hero{position:relative;display:flex;gap:11px;padding:12px 12px 12px 14px;align-items:center}
-#xm-app .mine-avatar{width:62px;height:62px;border-width:2.5px;flex:0 0 auto}
+#xm-app .mine-hero{position:relative;display:flex;gap:10px;padding:9px 12px 9px 13px;align-items:center}
+#xm-app .mine-avatar{width:56px;height:56px;border-width:2.5px;flex:0 0 auto}
 #xm-app .mine-avatar svg{width:30px;height:30px}
 #xm-app .mine-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 #xm-app .mine-avatar .ma-cam{width:19px;height:19px;font-size:10px;right:-3px;bottom:-3px;border-width:2px}
@@ -2617,16 +2618,16 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .mine-grade{background:#F3E7CE;border-color:#DFC189;color:#7A5420}
 #xm-app .mine-title-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:2.5px 8px;border-radius:99px;border:1px solid #E3B266;background:linear-gradient(135deg,#F8E3B8,#F0C87E);color:#8A5A24;font-family:inherit;font-size:10px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
 #xm-app .mine-title-badge:active{transform:scale(.95)}
-#xm-app .mine-edit{position:absolute;top:4px;right:8px;z-index:2;flex:0 0 auto;width:32px;height:32px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:14px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
+#xm-app .mine-edit{position:absolute;top:2px;right:7px;z-index:2;flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:13px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
 #xm-app .mine-edit:active{transform:scale(.92)}
 @media (max-width:360px){
-  #xm-app .mine-hero{padding:10px 10px 10px 12px;gap:9px}
-  #xm-app .mine-avatar{width:56px;height:56px}
-  #xm-app .mine-avatar svg{width:27px;height:27px}
-  #xm-app .mine-name{font-size:16px;padding-right:30px}
+  #xm-app .mine-hero{padding:8px 10px 8px 11px;gap:8px}
+  #xm-app .mine-avatar{width:52px;height:52px}
+  #xm-app .mine-avatar svg{width:25px;height:25px}
+  #xm-app .mine-name{font-size:16px;padding-right:28px}
   #xm-app .mine-age,#xm-app .mine-grade{font-size:9.5px;padding:2px 7px}
   #xm-app .mine-title-badge{font-size:9px;padding:2px 7px}
-  #xm-app .mine-edit{width:29px;height:29px;font-size:13px;top:4px;right:6px}
+  #xm-app .mine-edit{width:27px;height:27px;font-size:12px;top:2px;right:6px}
 }
 /* 档案弹层：年级选择胶囊 + 生日实时换算提示 */
 #xm-app .pf-grades{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 4px}
@@ -2634,6 +2635,25 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .pf-grade.on{background:linear-gradient(135deg,#F3D79A,#E9B968);border-color:#D99E45;color:#5E3A10;box-shadow:0 4px 10px -5px rgba(180,130,50,.9)}
 #xm-app .pf-grade:active{transform:scale(.94)}
 #xm-app .pf-age-hint{margin:7px 2px 0;font-size:11px;font-weight:800;color:#B07A2E;line-height:1.5}
+/* v1.14.0 年级/册次双下拉 + 弹层保存按钮（去掉取消钮后保存键全宽） */
+#xm-app .pf-grade-selects{display:flex;gap:10px;margin:2px 0 4px}
+#xm-app .pf-select{flex:1 1 0;min-width:0;width:100%;box-sizing:border-box;padding:12px 34px 12px 12px;border-radius:13px;border:1.5px solid #E3C9A0;background-color:#FFFDF7;color:#3A342C;font-family:inherit;font-size:14px;font-weight:800;outline:none;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#B08A4E 50%),linear-gradient(135deg,#B08A4E 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;cursor:pointer}
+#xm-app .pf-select:focus{border-color:#E0A45C;box-shadow:0 0 0 3px rgba(224,164,92,.18)}
+#xm-app .profile-sheet .sp-foot{padding-top:10px}
+#xm-app .profile-sheet .pf-save{margin-top:6px;height:48px;font-size:15.5px;border-radius:14px}
+#xm-app.dark .pf-select{background-color:#241F19;border-color:#4A3F30;color:#EFE4D0;background-image:linear-gradient(45deg,transparent 50%,#D8B36E 50%),linear-gradient(135deg,#D8B36E 50%,transparent 50%)}
+/* v1.14.0 页面转场动效：子页前进右滑入 / 返回左滑入，底部 tab 切换轻滑淡入；只用 transform+opacity（GPU 加速），不改变内部滚动位置 */
+@keyframes xmAnimFwd{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:translateX(0)}}
+@keyframes xmAnimBack{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes xmAnimTabR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes xmAnimTabL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+#xm-app .scr.xm-anim-fwd{animation:xmAnimFwd .28s cubic-bezier(.22,.9,.3,1) both}
+#xm-app .scr.xm-anim-back{animation:xmAnimBack .26s cubic-bezier(.22,.9,.3,1) both}
+#xm-app .scroll.xm-anim-tab-r{animation:xmAnimTabR .24s cubic-bezier(.22,.9,.3,1) both}
+#xm-app .scroll.xm-anim-tab-l{animation:xmAnimTabL .24s cubic-bezier(.22,.9,.3,1) both}
+@media (prefers-reduced-motion:reduce){
+  #xm-app .scr.xm-anim-fwd,#xm-app .scr.xm-anim-back,#xm-app .scroll.xm-anim-tab-r,#xm-app .scroll.xm-anim-tab-l{animation:none}
+}
 #xm-app.dark .mine-age{background:#2C261E;border-color:#5A4628;color:#E0B37A}
 #xm-app.dark .mine-age.is-empty{background:#262019;color:#9C8462;border-color:#4A3F30}
 #xm-app.dark .mine-grade{background:#33291C;border-color:#5A4628;color:#E8C489}
@@ -14852,8 +14872,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     var previewMats = state.materials.slice(0, 2);
     var previewStk = unlockedStickers.slice(0, 12);
     var name = (prof.name && String(prof.name).trim()) ? String(prof.name).trim() : '小书苗';
-    /* v1.13.0：年级改为档案里手动设置（不再随积累册次/素材年级变动），卡片显示简称；生日自动算周岁 */
-    var grade = v113GradeShort(prof.grade) || '五上';
+    /* v1.14.0：年级/生日/称号都按“已设置、已获得”才显示，未设置时档案卡保持干净（不再默认五上、不显示“设生日”占位）；生日自动算周岁 */
+    var grade = v113GradeShort(prof.grade);
     var age = v113Age(prof.birthday);
     var matRows = previewMats.length ? previewMats.map(function(m){
       var txt = m.kind === '好词' ? m.text : ('“' + m.text + '”');
@@ -14887,38 +14907,33 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '<div class="ms-body"><b>' + streakMsg.t + '</b><span>' + streakMsg.s + '</span>' + msHtml
       + '<span class="ms-more">查看打卡成就与里程碑 ›</span></div>'
       + '</div>';
-    var lvMax = lv.lv >= 6;
-    var lvNextText = lvMax ? ('已达最高称号「' + lv.title + '」，继续积累吧') : ('再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (lv.lv + 1));
-    var growHtml = '<div class="mine-grow clickable" data-act="go" data-screen="growth" data-tab="level" role="button" tabindex="0" aria-label="查看等级称号与成长值规则">'
-      + '<div class="mg-head"><span class="mg-badge">' + lv.title + '</span>'
-      +   '<div class="mg-info"><b>' + (P.points || 0) + ' 成长值</b><span>' + lvNextText + '</span></div>'
-      +   '<span class="mg-lv">Lv.' + Math.min(lv.lv, 6) + '</span></div>'
-      + '<div class="mg-bar"><i style="width:' + lv.pct + '%"></i></div>'
-      + '<div class="mg-read">'
-      +   '<div><b>' + rs.heardSentences + '</b><span>累计听读句</span></div>'
-      +   '<div><b>' + rs.speechTotal + '</b><span>跟读次数</span></div>'
-      +   '<div><b>' + rs.speechPass + '</b><span>跟读达标</span></div>'
-      +   '<div><b>' + rs.recordings + '</b><span>录音回放</span></div>'
-      + '</div>'
-      + '<p class="mg-tip">不打卡也没关系，听读、跟读都会记在这里，攒成长值升级哦～</p>'
-      + '<span class="mg-more">查看等级称号与成长值规则 ›</span>'
-      + '</div>';
+    /* v1.14.0：移除贴纸册上方的“成长值等级卡”，成长体系统一从档案卡称号徽章进入（Lv.0 未打卡时不显示徽章，可从连续打卡卡进入成就页） */
+    /* 档案卡信息排：年龄在最左（设了生日才显示），年级、称号在右、称号最右；任一未设置/未获得则不渲染对应胶囊，整排为空时不占位 */
+    var hasMeta = (age != null) || !!grade || (lv.lv >= 1);
+    var metaHtml = '';
+    if(hasMeta){
+      if(age != null){
+        metaHtml += '<button type="button" class="mine-age" data-act="profile-open" title="设置生日后自动算年龄">🎂 ' + age + '岁</button>';
+      }
+      metaHtml += '<span class="mine-meta-spacer"></span>';
+      if(grade){
+        metaHtml += '<button type="button" class="mine-grade" data-act="profile-open" title="设置我的年级">' + esc(grade) + '</button>';
+      }
+      if(lv.lv >= 1){
+        metaHtml += '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">' + (lv.icon || '🏅') + ' ' + esc(lv.title) + ' · Lv.' + lv.lv + '</button>';
+      }
+    }
     return '<div class="scr">'
       + status()
       + '<div class="scroll mine-scroll">'
       + '<div class="mine-hero">'
       +   '<div class="mine-avatar" data-act="avatar-pick" role="button" tabindex="0" aria-label="点击更换头像" title="点击更换头像">'
       +     (prof.avatar ? '<img src="' + prof.avatar + '" alt="我的头像">' : ICO.user)
-      +     '<span class="ma-cam">📷</span><span class="ma-ring"></span>'
+      +     '<span class="ma-ring"></span>'
       +   '</div>'
       +   '<div class="mine-id">'
       +     '<b class="mine-name">' + esc(name) + '</b>'
-      +     '<div class="mine-meta-row">'
-      +       '<button type="button" class="mine-age' + (age == null ? ' is-empty' : '') + '" data-act="profile-open" title="设置生日后自动算年龄">' + (age == null ? '🎂 设生日' : '🎂 ' + age + '岁') + '</button>'
-      +       '<span class="mine-meta-spacer"></span>'
-      +       '<button type="button" class="mine-grade" data-act="profile-open" title="设置我的年级">' + esc(grade) + '</button>'
-      +       '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">🏅 ' + esc(lv.title) + ' · Lv.' + Math.min(lv.lv, 6) + '</button>'
-      +     '</div>'
+      +     (hasMeta ? '<div class="mine-meta-row">' + metaHtml + '</div>' : '')
       +   '</div>'
       +   '<button type="button" class="mine-edit" data-act="profile-open" aria-label="编辑档案" title="编辑档案">✏️</button>'
       + '</div>'
@@ -14928,7 +14943,6 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       +   '<div><b>' + nStk + '/' + state.stickers.length + '</b><span>贴纸</span></div>'
       + '</div>'
       + streakHtml
-      + growHtml
       + '<details class="mine-fold" data-fold="stk" ' + (v110FoldOpen('stk') ? 'open' : '') + '>'
       +   '<summary class="mine-fold-sum"><span class="mf-ico mf-star">⭐</span><span class="mf-txt"><b>我的贴纸册</b><em>已收集 ' + nStk + ' / ' + state.stickers.length + ' 枚</em></span><span class="mf-arrow">▾</span></summary>'
       +   '<div class="mine-fold-body"><div class="mine-stkgrid">' + stkCells + '</div>'
@@ -15031,8 +15045,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function growthView(){
     var points = P.points || 0;
     var lv = v140Level(points);
-    var curLv = Math.min(lv.lv, 6);
-    var lvMax = lv.lv >= 6;
+    var curLv = lv.lv;
+    var lvMax = !!lv.max;
     var rs = v140ReadStats();
     var streak = computeStreak();
     var nCheck = totalCheckins();
@@ -15045,20 +15059,19 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       : streak >= 7 ? '连续打卡 ' + streak + ' 天，坚持一周以上啦，继续保持！'
       : streak >= 1 ? '已经连续打卡 ' + streak + ' 天啦，明天再来读一篇、摘几句吧～'
       : (nCheck > 0 ? '今天还没打卡，现在开始也不晚，小书苗陪你重新出发 💪' : '今天就是第一天，迈出第一步吧 🌱');
-    var LEVELS = [
-      {lv:1, title:'小书童',     min:0,   icon:'🌱', desc:'刚踏上积累之路，每天读一点、摘几句，慢慢长成小书苗'},
-      {lv:2, title:'小书迷',     min:120, icon:'📖', desc:'开始迷上阅读，好词好句越攒越多'},
-      {lv:3, title:'小书虫',     min:240, icon:'🐛', desc:'手不释卷，像小书虫啃叶子一样认真读书'},
-      {lv:4, title:'小书家',     min:360, icon:'✍️', desc:'能把读到的好写法，用到自己的作文里'},
-      {lv:5, title:'小书博士',   min:480, icon:'🎓', desc:'博览群书、积累丰厚，说起话来出口成章'},
-      {lv:6, title:'语文小达人', min:600, icon:'👑', desc:'语文功底扎实，是班里人人夸奖的小榜样'}
-    ];
+    /* v1.14.0：等级称号统一走 V114_LEVELS（含 Lv.0 萌芽，共 12 级），与档案卡/成长值计算共用一套 */
+    var LEVELS = V114_LEVELS;
+    var maxLv = V114_LEVELS[V114_LEVELS.length - 1].lv;
     var levelPanel = '<div class="gpanel"><div class="glist">' + LEVELS.map(function(L){
       var got = points >= L.min;
       var cur = L.lv === curLv;
       var cls = 'glevel' + (cur ? ' cur' : '') + (got ? ' got' : '');
-      var stateTxt = cur ? '<em class="gl-now">当前称号</em>' : (got ? '<em class="gl-done">已获得</em>' : '<em class="gl-lock">未解锁</em>');
-      var needTxt = L.lv === 1 ? '起步称号，打卡即可获得' : (L.lv === 6 ? '累计 600 成长值 · 最高称号' : '累计 ' + L.min + ' 成长值');
+      var stateTxt = cur ? '<em class="gl-now">当前称号</em>'
+        : (L.lv === 0 ? '<em class="gl-lock">起点</em>'
+        : (got ? '<em class="gl-done">已获得</em>' : '<em class="gl-lock">未解锁</em>'));
+      var needTxt = L.lv === 0 ? '还没开始积累 · 完成第一次打卡即可获得「小书童」'
+        : (L.lv === 1 ? '累计 ' + L.min + ' 成长值 · 打卡即可获得'
+        : (L.lv === maxLv ? '累计 ' + L.min + ' 成长值 · 最高称号' : '累计 ' + L.min + ' 成长值'));
       return '<div class="' + cls + '">'
         + '<span class="gl-icon">' + L.icon + '</span>'
         + '<div class="gl-body"><div class="gl-top"><b>Lv.' + L.lv + ' · ' + L.title + '</b>' + stateTxt + '</div>'
@@ -15067,7 +15080,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     }).join('') + '</div>'
       + '<div class="growth-rule"><h4>成长值怎么获得？</h4>'
       + '<p>每次完成一次打卡积累（盖章）都会获得成长值：基础 10 分，每积累 10 个字加 1 分，每个好词加 2 分、每处好句加 3 分；当天第一次打卡还会额外奖励 20 分。读得越认真、摘得越多，成长值越高。</p>'
-      + '<p>听读、跟读和朗读录音会记在「我的 · 朗读小脚印」里，帮你看见自己的进步；完成打卡积累后就能攒成长值、升级称号啦。</p></div></div>';
+      + '<p>前期升级比较快，打卡一两次就能拿到「小书童」；越往后称号越高级，需要的成长值也越多，坚持每天读一点、摘几句，才能一步步升到「语文小状元」。听读、跟读和朗读录音都会记在「我的 · 朗读小脚印」里。</p></div></div>';
     var milestonePanel = '<div class="gpanel">'
       + '<div class="gstreak-now"><span class="gsn-fire">🔥</span><div><b>已连续打卡 ' + streak + ' 天</b><span>' + streakWord + '</span></div></div>'
       + '<div class="gmilestones">' + v112Milestones().map(function(M){
@@ -15085,13 +15098,15 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '<div class="growth-rule"><h4>打卡小说明</h4>'
       + '<p>「连续打卡」是从今天往前连续打卡的天数，断签后会重新计算；「累计打卡」是你一共打卡的天数，只增不减，上面的里程碑按累计天数点亮，断签也不会收回已经获得的成就。</p>'
       + '<p>每天完成一次打卡积累（听读或朗读训练 + 挑好词好句 + 盖章）就算打卡成功；一天可以多次积累，每次盖章都有成长值。</p></div></div>';
-    var nextText = lvMax ? ('已达最高称号「' + lv.title + '」，继续积累吧') : ('再得 ' + (lv.need - lv.into) + ' 分升级 Lv.' + (curLv + 1));
+    var nextText = lvMax ? ('已达最高称号「' + lv.title + '」，你就是语文小状元啦 🏆')
+      : (lv.lv === 0 ? '完成第一次打卡，就能获得「小书童」称号'
+      : ('再得 ' + (lv.need - lv.into) + ' 分升级「' + (lv.next ? lv.next.title : '下一级') + '」'));
     return '<div class="scr">'
       + status()
       + '<div class="scroll growth-scroll">'
       + '<button type="button" class="subback" data-act="back" data-fallback="mine">‹ 返回我的</button>'
       + '<div class="growth-hero">'
-      +   '<div class="gh-top"><span class="gh-badge">🏅 ' + lv.title + ' · Lv.' + curLv + '</span><span class="gh-points"><b>' + points + '</b> 成长值</span></div>'
+      +   '<div class="gh-top"><span class="gh-badge">' + (lv.icon || '🏅') + ' ' + lv.title + ' · Lv.' + curLv + '</span><span class="gh-points"><b>' + points + '</b> 成长值</span></div>'
       +   '<h2>我的成长体系</h2>'
       +   '<p class="gh-sub">每天读一点、摘几句，成长值和打卡成就都会慢慢攒起来</p>'
       +   '<div class="gh-bar"><i style="width:' + lv.pct + '%"></i></div>'
@@ -15118,37 +15133,43 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     var prof = v140Profile();
     var draft = v140.profileDraft || {};
     var draftName = (draft.name != null) ? draft.name : (prof.name || '');
-    var curGrade = v113GradeShort(draft.grade || prof.grade) || '五上';
+    /* v1.14.0：年级改为“年级 + 册次”两个下拉；未设置时两个下拉都停在占位项，不再默认五上 */
+    var curGrade = v113GradeShort(draft.grade || prof.grade) || '';
+    var gy = curGrade ? curGrade.charAt(0) : '';
+    var gv = curGrade ? curGrade.charAt(1) : '';
     var todayStr = dateKey(new Date());
-    var curAge = v113Age(prof.birthday);
-    var ageHint = curAge == null ? '选好生日后，会自动算出年龄并显示在档案卡上。' : ('按生日算，今年 ' + curAge + ' 岁，档案卡会显示「🎂 ' + curAge + '岁」。');
+    var years = ['一','二','三','四','五','六'];
+    var yearOpts = '<option value="">选择年级</option>' + years.map(function(y){
+      return '<option value="' + y + '"' + (y === gy ? ' selected' : '') + '>' + y + '年级</option>';
+    }).join('');
+    var volOpts = '<option value="">选择册次</option>'
+      + '<option value="上"' + (gv === '上' ? ' selected' : '') + '>上册</option>'
+      + '<option value="下"' + (gv === '下' ? ' selected' : '') + '>下册</option>';
     return '<div class="speech-mask guide-mask" style="position:fixed;z-index:1000" data-act="profile-close">'
-      + '<div class="speech-sheet guide-sheet" data-act="profile-stop" role="dialog" aria-modal="true" aria-label="编辑我的资料">'
+      + '<div class="speech-sheet guide-sheet profile-sheet" data-act="profile-stop" role="dialog" aria-modal="true" aria-label="编辑我的资料">'
       + '<div class="sm-grab"></div><button type="button" class="sp-x" data-act="profile-close" aria-label="关闭">✕</button>'
       + '<h3>✏️ 我的小档案</h3>'
       + '<div class="sp-body">'
       +   '<div class="pf-avatar-row">'
       +     '<div class="pf-avatar" data-act="avatar-pick" role="button" tabindex="0" aria-label="上传头像">'
       +       (prof.avatar ? '<img src="' + prof.avatar + '" alt="我的头像">' : ICO.user)
-      +       '<span class="pa-cam">📷</span>'
       +     '</div>'
       +     '<div class="pf-avatar-acts">'
       +       '<button type="button" data-act="avatar-pick">📷 上传本地图片</button>'
       +       (prof.avatar ? '<button type="button" class="danger" data-act="avatar-remove">恢复默认头像</button>' : '')
-      +       '<small>头像只保存在这台设备上，不会上传。</small>'
       +     '</div>'
       +   '</div>'
       +   '<label class="pf-label" for="pfName">我的名字 / 昵称</label>'
       +   '<input id="pfName" class="pf-input" type="text" maxlength="12" placeholder="写上名字，打卡更有仪式感" value="' + esc(draftName) + '" />'
-      +   '<label class="pf-label">我的年级（固定显示在档案卡，不随积累册次变动）</label>'
-      +   '<div class="pf-grades" id="pfGrades">' + PROFILE_GRADES.map(function(g){ return '<button type="button" class="pf-grade' + (g === curGrade ? ' on' : '') + '" data-act="profile-grade" data-grade="' + g + '">' + g + '</button>'; }).join('') + '</div>'
-      +   '<label class="pf-label" for="pfBirthday">生日（选好后自动换算年龄）</label>'
+      +   '<label class="pf-label" for="pfBirthday">生日</label>'
       +   '<input id="pfBirthday" class="pf-input" type="date" max="' + todayStr + '" value="' + esc(prof.birthday || '') + '" />'
-      +   '<p class="pf-age-hint" id="pfAgeHint">' + ageHint + '</p>'
-      +   '<p class="pf-tip">名字、年级、生日和头像都只保存在这台设备上，不会上传；换设备时可用「素材本 · 导出备份」带走。</p>'
+      +   '<label class="pf-label" for="pfGradeYear">我的年级</label>'
+      +   '<div class="pf-grade-selects">'
+      +     '<select id="pfGradeYear" class="pf-select" aria-label="选择年级">' + yearOpts + '</select>'
+      +     '<select id="pfGradeVol" class="pf-select" aria-label="选择册次">' + volOpts + '</select>'
+      +   '</div>'
       + '</div>'
-      + '<div class="sp-foot"><button type="button" class="ghost" data-act="profile-close">取消</button>'
-      + '<button type="button" class="cta" data-act="profile-save">保存资料</button></div>'
+      + '<div class="sp-foot"><button type="button" class="cta pf-save" data-act="profile-save">保存资料</button></div>'
       + '</div></div>';
   }
 
@@ -17911,7 +17932,7 @@ function v140Profile(){
 function v140OpenProfile(){
   try{
     var prof = v140Profile();
-    v140.profileDraft = { name: prof.name || '', grade: v113GradeShort(prof.grade) || '五上', birthday: prof.birthday || '' };
+    v140.profileDraft = { name: prof.name || '', grade: v113GradeShort(prof.grade) || '', birthday: prof.birthday || '' };
     v140.profileOpen = true;
     v140RenderModal();
     setTimeout(function(){ var i = document.getElementById('pfName'); if(i){ i.focus(); try{ i.select(); }catch(e){} } }, 120);
@@ -17929,8 +17950,14 @@ function v140SaveProfile(){
     var bd = document.getElementById('pfBirthday');
     var birthday = bd ? String(bd.value || '').trim() : '';
     if(birthday && !/^\d{4}-\d{2}-\d{2}$/.test(birthday)) birthday = '';
+    /* v1.14.0：年级由“年级 + 册次”两个下拉组合；没选完整视为未设置（档案卡不显示年级），不再默认五上 */
+    var gyEl = document.getElementById('pfGradeYear');
+    var gvEl = document.getElementById('pfGradeVol');
+    var gy = gyEl ? String(gyEl.value || '').trim() : '';
+    var gv = gvEl ? String(gvEl.value || '').trim() : '';
+    var grade = (gy && gv) ? (gy + gv) : '';
+    if(!grade && v140.profileDraft && v140.profileDraft.grade) grade = v113GradeShort(v140.profileDraft.grade) || '';
     var prof = v140Profile();
-    var grade = v113GradeShort((v140.profileDraft && v140.profileDraft.grade) || prof.grade) || '五上';
     prof.name = name;
     prof.grade = grade;
     prof.birthday = birthday;
@@ -17954,15 +17981,9 @@ function v140Init(){
     /* v1.6.0：护眼模式已移除，替换为暖深色模式；旧的 eyeCare 字段不再使用 */
     if(typeof P.darkMode === 'undefined') P.darkMode = false;
     if(state.syncTab === 'out') state.syncTab = 'general';
-    /* v1.13.0：档案年级首次迁移——老用户没有 profile.grade 时，继承当前积累册次作为初始档案年级并持久化；
-       此后年级只在「我的小档案」里手动修改，不再随积累册次 / 素材年级变动 */
-    try{
-      if(!P.profile || typeof P.profile !== 'object') P.profile = {};
-      if(P.profile.grade == null){
-        P.profile.grade = v113GradeShort(state.vol) || '五上';
-        saveData();
-      }
-    }catch(e2){}
+    /* v1.14.0：年级完全由「我的小档案」下拉手动选择；未设置时档案卡不显示年级，
+       不再自动继承积累册次、也不再默认“五上”（已在 v1.13 持久化过年级的老用户保留其选择） */
+    try{ if(!P.profile || typeof P.profile !== 'object') P.profile = {}; }catch(e2){}
   }catch(e){}
 }
 function v140Hash(s){ s=String(s||''); var h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))>>>0; } return h; }
@@ -18344,8 +18365,54 @@ function v140AfterRender(){
    切章节/切步骤/切 tab 等“内容上下文切换”可在 render 前调 v111ForceTop() 显式回顶。 */
 var __v111ScrollMem = {};
 var __v111LastScreen = null;
+var __v111LastNavDepth = null;
 var __v111ForceTopFlag = false;
 function v111ForceTop(){ __v111ForceTopFlag = true; }
+/* v1.14.0 滚动不复位加固：
+   1) 点击瞬间在捕获阶段记录 .scroll 真实位置（权威快照），防止 innerHTML 重建 / 异步二次渲染把记忆冲成 0；
+   2) 恢复时同步 + 双 rAF + 短延时多次校正，对抗低端机 WebView 布局未就绪导致 scrollTop 被 clamp 到 0；
+   3) 用户一旦真实触摸滑动 / 滚轮滚动就停止校正，绝不和用户抢滚动条。 */
+var __v111ClickSnap = null;
+var __v111RestoreToken = 0;
+function v111ApplyScroll(sc, top){
+  if(!sc) return;
+  var token = ++__v111RestoreToken;
+  var target = Math.max(0, Number(top) || 0);
+  var userActed = false, startY = null;
+  var onStart = function(e){ try{ if(e.touches && e.touches[0]) startY = e.touches[0].clientY; }catch(_){} };
+  var onMove = function(e){
+    if(userActed) return;
+    try{
+      if(e.touches && e.touches[0] && startY != null){
+        if(Math.abs(e.touches[0].clientY - startY) > 8) userActed = true;
+      }else{
+        userActed = true;
+      }
+    }catch(_){ userActed = true; }
+  };
+  sc.addEventListener('touchstart', onStart, {passive:true});
+  sc.addEventListener('touchmove', onMove, {passive:true});
+  sc.addEventListener('wheel', onMove, {passive:true});
+  function setOnce(){
+    if(token !== __v111RestoreToken || userActed) return;
+    try{
+      var max = sc.scrollHeight - sc.clientHeight;
+      var want = Math.max(0, Math.min(target, max));
+      if(Math.abs(sc.scrollTop - want) > 2) sc.scrollTop = want;
+    }catch(e){}
+  }
+  setOnce();
+  requestAnimationFrame(function(){ setOnce(); requestAnimationFrame(setOnce); });
+  setTimeout(setOnce, 60);
+  setTimeout(setOnce, 170);
+  setTimeout(function(){
+    try{
+      sc.removeEventListener('touchstart', onStart);
+      sc.removeEventListener('touchmove', onMove);
+      sc.removeEventListener('wheel', onMove);
+    }catch(e){}
+  }, 280);
+}
 /* v1.11.0 我的页素材本/贴纸册折叠状态持久化：素材本默认收起，贴纸册默认展开，手动开合后记住 */
 function v110FoldOpen(key){
   try{
@@ -18379,11 +18446,14 @@ function render(){
     var __newSc = view.querySelector('.scroll');
     if(__newSc){
       var __top = 0;
+      /* v1.14.0：同屏切换（如课外阅读点其他故事 / 章节）优先用“点击瞬间快照”，它是 innerHTML 重建前的真实位置，
+         不受布局未就绪或异步二次渲染影响；快照过期（>600ms）或跨屏时仍走记忆表 */
+      var __snap = __v111ClickSnap;
+      var __snapFresh = __snap && __snap.screen === state.screen && (Date.now() - __snap.t < 600);
       if(__v111ForceTopFlag){ __top = 0; __v111ForceTopFlag = false; }
-      else if(__v111LastScreen === state.screen){ __top = __v111ScrollMem[state.screen] || 0; }
+      else if(__v111LastScreen === state.screen){ __top = (__snapFresh ? __snap.top : (__v111ScrollMem[state.screen] || 0)); }
       else if(NAV_TABS.indexOf(state.screen) >= 0){ __top = __v111ScrollMem[state.screen] || 0; }
       else { __top = 0; }
-      __newSc.scrollTop = __top;
       /* v1.12.0：素材本“清空重来”二次确认框展开时，在恢复记忆位置之后，只做最小滚动把确认框（含两个按钮）
          完整带进 .scroll 可视区。这里同步计算（读 rect 会强制 reflow），不依赖 rAF/setTimeout，
          后台标签、低端机或 WebView 节流时也能一次到位；不回顶、不影响其他页面。 */
@@ -18391,15 +18461,46 @@ function render(){
         var __cf = __newSc.querySelector('.dc-confirm');
         if(__cf){
           var __sr = __newSc.getBoundingClientRect(), __cr = __cf.getBoundingClientRect();
-          var __t = __newSc.scrollTop, __gap = 12;
-          if(__cr.top < __sr.top + __gap){ __t = __newSc.scrollTop - (__sr.top + __gap - __cr.top); }
-          else if(__cr.bottom > __sr.bottom - __gap){ __t = __newSc.scrollTop + (__cr.bottom - (__sr.bottom - __gap)); }
-          __t = Math.max(0, Math.min(__t, __newSc.scrollHeight - __newSc.clientHeight));
-          __newSc.scrollTop = __t;
+          var __t0 = __top, __gap = 12;
+          if(__cr.top < __sr.top + __gap){ __t0 = __top - (__sr.top + __gap - __cr.top); }
+          else if(__cr.bottom > __sr.bottom - __gap){ __t0 = __top + (__cr.bottom - (__sr.bottom - __gap)); }
+          __top = Math.max(0, Math.min(__t0, __newSc.scrollHeight - __newSc.clientHeight));
         }
       }
+      /* v1.14.0：同步 + 双 rAF + 短延时多次校正恢复，对抗真机 WebView 布局未就绪导致的滚动复位；用户主动滚动后自动停止 */
+      v111ApplyScroll(__newSc, __top);
     }
-    __v111LastScreen = state.screen;
+    /* v1.14.0 转场动效：仅在“屏幕确实切换”时按导航栈深度 / 底部 tab 顺序推断方向并播放一次；
+       同屏重渲染（切章节、切读书吧 tab、展开折叠、保存资料、盖章等）不播整页动画，也不干扰滚动记忆 */
+    try{
+      var __prevScr = __v111LastScreen;
+      var __prevDep = __v111LastNavDepth;
+      var __curScr = state.screen;
+      var __curDep = (typeof navDepth === 'number') ? navDepth : 0;
+      var __animKind = null;
+      if(__prevScr && __prevScr !== __curScr){
+        var __pi = NAV_TABS.indexOf(__prevScr), __ci = NAV_TABS.indexOf(__curScr);
+        if(__pi >= 0 && __ci >= 0){ __animKind = (__ci > __pi) ? 'tab-r' : 'tab-l'; }
+        else if(__prevDep == null || __curDep > __prevDep){ __animKind = 'fwd'; }
+        else if(__curDep < __prevDep){ __animKind = 'back'; }
+        else { __animKind = 'fwd'; }
+      }
+      __v111LastNavDepth = __curDep;
+      __v111LastScreen = __curScr;
+      if(__animKind && location.search.indexOf('noanim=1') < 0){
+        var __animNode = null, __animCls = '';
+        if(__animKind === 'fwd'){ __animNode = view.querySelector('.scr'); __animCls = 'xm-anim-fwd'; }
+        else if(__animKind === 'back'){ __animNode = view.querySelector('.scr'); __animCls = 'xm-anim-back'; }
+        else if(__animKind === 'tab-r'){ __animNode = view.querySelector('.scroll'); __animCls = 'xm-anim-tab-r'; }
+        else if(__animKind === 'tab-l'){ __animNode = view.querySelector('.scroll'); __animCls = 'xm-anim-tab-l'; }
+        if(__animNode && __animCls){
+          __animNode.classList.add(__animCls);
+          var __animDone = function(){ try{ __animNode.classList.remove(__animCls); }catch(e){} __animNode.removeEventListener('animationend', __animDone); };
+          __animNode.addEventListener('animationend', __animDone);
+          setTimeout(__animDone, 480);
+        }
+      }
+    }catch(e){ __v111LastScreen = state.screen; }
   }catch(e){ __v111LastScreen = state.screen; }
 }
 
@@ -18710,13 +18811,34 @@ function v140StampGain(chars, wordsN, picksN, first){
   if(first) g += 20; /* 当天第一次打卡额外奖励 */
   return g;
 }
+/* v1.14.0 称号体系：新增 Lv.0「小萌芽」（0 经验/未打卡，档案卡不显示徽章，打卡即得 Lv.1 小书童）；
+   前期升级快、后期级差明显拉大，重在长期坚持；称号由 6 个扩充到 12 个。
+   min 为达到该等级所需的累计成长值（阈值表，非每级增量）。 */
+var V114_LEVELS = [
+  {lv:0,  title:'小萌芽',     min:0,    icon:'🌱', desc:'一颗小萌芽刚冒头，等着第一次打卡来浇灌'},
+  {lv:1,  title:'小书童',     min:10,   icon:'📖', desc:'刚踏上积累之路，每天读一点、摘几句，慢慢长成小书苗'},
+  {lv:2,  title:'小书迷',     min:80,   icon:'🔖', desc:'开始迷上阅读，好词好句越攒越多'},
+  {lv:3,  title:'小书虫',     min:200,  icon:'🐛', desc:'手不释卷，像小书虫啃叶子一样认真读书'},
+  {lv:4,  title:'小书客',     min:400,  icon:'📚', desc:'读书成了习惯，走到哪儿都想带上一本书'},
+  {lv:5,  title:'小书家',     min:700,  icon:'✍️', desc:'能把读到的好写法，用到自己的作文里'},
+  {lv:6,  title:'小书博士',   min:1100, icon:'🎓', desc:'博览群书、积累丰厚，说起话来出口成章'},
+  {lv:7,  title:'小学士',     min:1600, icon:'🎒', desc:'日积月累，肚子里的好词好句越来越多'},
+  {lv:8,  title:'语文小达人', min:2300, icon:'👑', desc:'语文功底扎实，是班里人人夸奖的小榜样'},
+  {lv:9,  title:'小作家',     min:3200, icon:'🖋️', desc:'能把积累的素材写成生动的文章，笔下生花'},
+  {lv:10, title:'小诗人',     min:4500, icon:'🌸', desc:'熟读成诵，能写出有画面、有感情的小诗'},
+  {lv:11, title:'语文小状元', min:6200, icon:'🏆', desc:'长期坚持的积累达人，语文素养全面开花'}
+];
 function v140Level(points){
-  var titles = ['小书童','小书迷','小书虫','小书家','小书博士','语文小达人'];
-  var per = 120;
-  var lv = Math.floor((points || 0) / per) + 1;
-  var idx = Math.min(titles.length - 1, lv - 1);
-  var into = (points || 0) % per;
-  return {lv:lv, title:titles[idx], into:into, need:per, pct:Math.round(into / per * 100)};
+  var p = Math.max(0, Number(points) || 0);
+  var L = V114_LEVELS;
+  var idx = 0;
+  for(var i = 0; i < L.length; i++){ if(p >= L[i].min) idx = i; }
+  var cur = L[idx];
+  var next = L[idx + 1] || null;
+  var into = next ? (p - cur.min) : 0;
+  var span = next ? (next.min - cur.min) : 1;
+  var pct = next ? Math.max(0, Math.min(100, Math.round(into / span * 100))) : 100;
+  return {lv:cur.lv, title:cur.title, icon:cur.icon, min:cur.min, into:into, need:span, pct:pct, next:next, max:!next};
 }
 function v140ReadStats(){
   var heardSentences = 0, readSeconds = 0, readDays = 0;
@@ -19688,12 +19810,25 @@ function v140UnlockSound(){
 
 /* ---------- 全局事件：横栏滚动记忆 + v1.4.0 新动作（捕获阶段，避免被卡片按钮拦截） ---------- */
 document.addEventListener('click', function(e){
+  /* v1.14.0：点击瞬间（捕获阶段、render 之前）记录当前纵向滚动容器位置，作为同屏切换 / 返回恢复的权威快照 */
+  try{
+    var __cs0 = e.target && e.target.closest ? e.target.closest('.scroll') : null;
+    if(__cs0 && typeof state !== 'undefined' && state.screen){
+      __v111ClickSnap = { screen: state.screen, top: __cs0.scrollTop, t: Date.now() };
+    }
+  }catch(_){}
   try{
     V140_BARS.forEach(function(b){
       var bar = e.target.closest && e.target.closest(b.sel);
       if(bar) v140.scrollMem[b.key] = bar.scrollLeft;
     });
   }catch(_){}
+  /* v1.14.0：表单控件（生日日期框、年级下拉、名字输入等）自身的聚焦/弹日期选择器/展开下拉必须放行；
+     否则点击会 closest 到弹层容器的 data-act="profile-stop"，被统一 preventDefault，导致日期框、下拉点不开 */
+  var __et0 = e.target;
+  if(__et0 && __et0.tagName && /^(INPUT|SELECT|TEXTAREA|LABEL)$/.test(__et0.tagName) && !__et0.hasAttribute('data-act')){
+    return;
+  }
   var el = e.target.closest && e.target.closest('[data-act]');
   if(!el) return;
   var act = el.dataset.act;
@@ -19845,7 +19980,7 @@ if(window.__xm){
       v140InjectPickRead:v140InjectPickRead, v140InjectReadProgress:v140InjectReadProgress,
       v140SyncBookDone:v140SyncBookDone, v140RefreshGen:v140RefreshGen,
       /* v1.5.0 验收钩子（仅 ?test=1） */
-      navStackNow:function(){ return navStack.slice(); }, navBack:navBack, navOpen:navOpen, navRoot:navRoot, navReplace:navReplace,
+      navStackNow:function(){ return navStack.slice(); }, navBack:navBack, navOpen:navOpen, navRoot:navRoot, navReplace:navReplace, go:go,
       recordsView:recordsView, xmTtsFix:xmTtsFix,
       v140GenSpeak:v140GenSpeak, v140GenCollect:v140GenCollect, v140GenFiltered:v140GenFiltered,
       v140GenStop:v140GenStop, v140GenNeedSec:v140GenNeedSec, v140GenMarkRead:v140GenMarkRead,
@@ -20206,6 +20341,15 @@ try{
     window.__xm.PROFILE_GRADES = PROFILE_GRADES;
     window.__xm.v140OpenProfile = v140OpenProfile;
     window.__xm.v140SaveProfile = v140SaveProfile;
+    /* v1.14.0 验收钩子：12级称号表 / 课外阅读开书 / 层级导航（仅 ?test=1） */
+    window.__xm.V114_LEVELS = V114_LEVELS;
+    window.__xm.openBook = openBook;
+    window.__xm.openChapter = openChapter;
+    window.__xm.navRoot = navRoot;
+    window.__xm.navBack = navBack;
+    window.__xm.navOpen = navOpen;
+    window.__xm.bookState = bookState;
+    window.__xm.findBook = findBook;
   }
 }catch(e){}
 
