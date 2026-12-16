@@ -550,6 +550,8 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .bheadbook{display:flex;gap:12px;align-items:center;margin:10px 0 0}
 #xm-app .bcover{width:64px;height:80px;border-radius:9px;overflow:hidden;flex:0 0 auto;border:1px solid #EBDEC8;box-shadow:0 12px 18px -14px rgba(60,45,25,.65)}
 #xm-app .bcover svg{width:100%;height:100%;display:block}
+#xm-app .bcover .bcover-fb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:5px;box-sizing:border-box;box-shadow:inset 3px 0 0 rgba(0,0,0,.10)}
+#xm-app .bcover .bcover-fb b{font-family:"KaiTi","STKaiti","楷体",Georgia,serif;font-size:11px;line-height:1.3;font-weight:700;text-align:center;letter-spacing:.04em;word-break:break-all}
 #xm-app .binfo2{min-width:0}
 #xm-app .binfo2 b{display:block;font-size:18px;font-weight:800;letter-spacing:.01em;line-height:1.3;margin-top:4px}
 #xm-app .binfo2 b.long{font-size:16px;letter-spacing:0;line-height:1.35}
@@ -1191,6 +1193,81 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .kreadbtn{display:inline-flex;align-items:center;gap:5px;margin-top:9px;border:1.5px solid #E4705B;background:#FFF3EC;color:#C4573F;border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 14px -11px rgba(228,112,91,.9)}
 #xm-app .kreadbtn:active{transform:scale(.96)}
 #xm-app .kreadbtn:focus-visible{outline:2px solid #C4573F;outline-offset:2px}
+/* ===== v1.17.0 快乐读书吧扩充 / 精读快捷入口 / 双模式直达 / 听书缓存 ===== */
+#xm-app .kreadbtn{font-family:inherit}
+#xm-app .kd-anchor{display:block;height:0;scroll-margin-top:12px}
+/* 课外阅读 tab 顶部的“绘本与名著精读”醒目直达卡 */
+#xm-app .kd-out-entry{display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin:2px 0 14px;padding:13px 14px;border-radius:16px;border:1.5px solid #EFC3B4;background:linear-gradient(135deg,#FDEEE9,#FBE3D8 62%,#F8E7D2);color:#7A3B28;cursor:pointer;box-shadow:0 14px 24px -20px rgba(196,87,63,.85);transition:transform .15s ease,box-shadow .15s ease}
+#xm-app .kd-out-entry:hover{box-shadow:0 16px 28px -18px rgba(196,87,63,.9)}
+#xm-app .kd-out-entry:active{transform:scale(.985)}
+#xm-app .kd-out-entry:focus-visible{outline:2px solid #C4573F;outline-offset:2px}
+#xm-app .kd-out-entry .koe-ico{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.68);box-shadow:inset 0 0 0 1px rgba(196,87,63,.18)}
+#xm-app .kd-out-entry .koe-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#xm-app .kd-out-entry .koe-body b{font-size:14.5px;font-weight:900;letter-spacing:.01em;color:#9C3F28}
+#xm-app .kd-out-entry .koe-body em{font-style:normal;font-size:10.5px;color:#B06A52;line-height:1.4}
+#xm-app .kd-out-entry .koe-go{flex:0 0 auto;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#E4705B,#C4573F);border-radius:999px;padding:7px 12px;box-shadow:0 8px 14px -9px rgba(196,87,63,.9)}
+/* 书卡整体可点 */
+#xm-app .kbook-btn{cursor:pointer;position:relative;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+#xm-app .kbook-btn:hover{border-color:#E9C3B5;box-shadow:0 12px 22px -18px rgba(120,80,40,.7);transform:translateY(-1px)}
+#xm-app .kbook-btn:active{transform:scale(.99)}
+#xm-app .kbook-btn:focus-visible{outline:2px solid #C4573F;outline-offset:2px}
+#xm-app .kreadbtn.deep{background:linear-gradient(135deg,#FDEEE9,#FBE3D8);border-color:#E4705B;color:#C4573F}
+#xm-app .kreadbtn.audio{background:linear-gradient(135deg,#EAF1DE,#DDE9CB);border-color:#9DB87A;color:#4E6B38;box-shadow:0 8px 14px -11px rgba(94,116,66,.9)}
+#xm-app .kreadbtn.lite{background:#F4EFE6;border-color:#DDD0B8;color:#8C7F6C;box-shadow:none}
+/* 精读区锚点与返回书单 */
+#xm-app .out-anchor{scroll-margin-top:10px;border-radius:16px}
+#xm-app .out-sec{align-items:center;gap:9px}
+#xm-app .out-sec b{margin-left:0}
+#xm-app .out-back{margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:#A08A66;border-radius:999px;padding:5px 11px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+#xm-app .out-back:active{transform:scale(.96)}
+#xm-app .out-back:focus-visible{outline:2px solid #C4573F;outline-offset:2px}
+#xm-app .kd-flash{animation:kdFlash 1.6s ease}
+@keyframes kdFlash{0%{box-shadow:0 0 0 0 rgba(228,112,91,0)}15%{box-shadow:0 0 0 3px rgba(228,112,91,.45);background:#FFF6EE}100%{box-shadow:0 0 0 0 rgba(228,112,91,0)}}
+/* 课外详情页底部“听读 / 朗读”双按钮 */
+#xm-app .pickbar.dual{flex-wrap:wrap}
+#xm-app .pickbar.dual .pickinfo{flex:1 1 100%}
+#xm-app .dual-start{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#xm-app .dual-start .stampbtn{width:100%;min-width:0;padding:0 8px;font-size:13px;letter-spacing:.02em}
+#xm-app .dual-start .stampbtn.listen{background:linear-gradient(135deg,#E4705B,#C4573F)}
+#xm-app .dual-start .stampbtn.direct{background:linear-gradient(135deg,#6E8A4E,#4E6B38);box-shadow:0 12px 20px -12px rgba(94,116,66,.9)}
+/* 课外详情页“精品有声书”入口条 */
+#xm-app .kd-audio-entry{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin:10px 0 2px;padding:11px 14px;border-radius:13px;border:1.5px solid #9DB87A;background:linear-gradient(135deg,#EAF1DE,#F4F8EC);color:#4E6B38;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 12px 20px -16px rgba(94,116,66,.9);font-family:inherit}
+#xm-app .kd-audio-entry:active{transform:scale(.985)}
+#xm-app .kd-audio-entry:focus-visible{outline:2px solid #4E6B38;outline-offset:2px}
+/* 我的-数据管理：听书音频缓存 */
+#xm-app .ac-box{margin:12px 0 4px;padding:13px 14px;border:1px dashed #D8C6A6;border-radius:15px;background:#FBF6EC}
+#xm-app .ac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+#xm-app .ac-head b{font-size:13px;font-weight:900;color:#5A4A3A}
+#xm-app .ac-head span{font-size:10.5px;color:#A08A66;font-weight:700;text-align:right}
+#xm-app .ac-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+#xm-app .ac-row > span{font-size:11.5px;color:#6E6250;font-weight:700;line-height:1.5}
+#xm-app .ac-base-row{flex-direction:column;align-items:stretch;gap:6px}
+#xm-app .ac-input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--ink);font-family:inherit}
+#xm-app .ac-input:focus{outline:2px solid rgba(228,112,91,.4);border-color:#E4705B}
+#xm-app .ac-switch{margin-top:12px}
+#xm-app .switch{flex:0 0 auto;width:42px;height:25px;border-radius:999px;border:1px solid #D8C6A6;background:#E7DCC8;position:relative;cursor:pointer;padding:0;transition:background .18s ease,border-color .18s ease}
+#xm-app .switch i{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.18);transition:transform .18s ease}
+#xm-app .switch.on{background:linear-gradient(135deg,#E4705B,#C4573F);border-color:#C4573F}
+#xm-app .switch.on i{transform:translateX(17px)}
+#xm-app .switch:focus-visible{outline:2px solid #C4573F;outline-offset:2px}
+#xm-app .ac-foot{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+#xm-app .ac-foot .dc-btn{flex:0 0 auto}
+#xm-app .ac-note{flex:1;min-width:160px;font-size:10px;line-height:1.65;color:#A08A66}
+/* 深色模式适配 */
+#xm-app.dark .kd-out-entry{background:linear-gradient(135deg,#3A2620,#33241C);border-color:#7A4638;color:#F0C9B8}
+#xm-app.dark .kd-out-entry .koe-ico{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(240,164,142,.25)}
+#xm-app.dark .kd-out-entry .koe-body b{color:#F4B7A2}
+#xm-app.dark .kd-out-entry .koe-body em{color:#D8A48F}
+#xm-app.dark .kreadbtn.deep{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .kreadbtn.audio{background:#2C3324;border-color:#4A5A38;color:#CDE0B0}
+#xm-app.dark .kreadbtn.lite{background:#2C261E;border-color:#4A3F2E;color:#B9AC97}
+#xm-app.dark .kd-audio-entry{background:linear-gradient(135deg,#2C3324,#262E1F);border-color:#4A5A38;color:#CDE0B0}
+#xm-app.dark .ac-box{background:#262019;border-color:#4A3F2E}
+#xm-app.dark .ac-head b{color:#E8DCC6}
+#xm-app.dark .ac-head span{color:#B9AC97}
+#xm-app.dark .ac-row > span{color:#C9BCA4}
+#xm-app.dark .ac-input{background:#2C261E;border-color:#4A3F2E;color:#E8DCC6}
+#xm-app.dark .switch{background:#3A3328;border-color:#5A4E38}
 /* 快乐读书吧 · 阅读听书 */
 #xm-app .bkhero{margin:12px 0 4px;padding:18px 16px 15px;border-radius:18px;background:linear-gradient(140deg,#F6E7D2,#FFFCF6 70%);border:1px solid #EBD9BE;box-shadow:0 16px 26px -22px rgba(120,90,40,.7)}
 #xm-app .bkhero .bk-kicker{font-size:9.5px;font-weight:800;letter-spacing:.16em;color:#A08A66}
@@ -2790,6 +2867,7 @@ body.xm-native #xm-app .panel{display:none!important}
 
 <script src="audio/manifest.js"></script>
 <script src="audio/books-data.js"></script>
+<script src="kd-reads.js"></script>
 <script>
 (function(){
   const root = document.getElementById('xm-app');
@@ -3752,6 +3830,190 @@ body.xm-native #xm-app .panel{display:none!important}
       });
     }
   });
+
+  /* ============================================================
+     v1.17.0 快乐读书吧 · 每本书都能点、能听、能积累
+     - KD_INDEX：12 册必读/选读 + 初中拓展的统一索引（kid 稳定，供卡片与事件定位）
+     - kdClassify：判断该书是否有精品有声书(XM_BOOKS) / 深度精读(KD_READS) / 已有课外精读单元(e1~e14)
+     - kdEnsureUnit：点击时懒构造一个可打卡 unit（深度内容优先，否则用真实导读+阅读任务做轻量单元）
+     - 深度内容维护在独立文件 kd-reads.js（window.XM_KD_READS），便于分批扩充、不改动主程序
+     ============================================================ */
+  function kdNormTitle(t){ return String(t == null ? '' : t).replace(/[《》\s（）()·:：，,、\-—_“”"'’‘]/g, ''); }
+  const KD_INDEX = {};
+  const KD_TITLE_MAP = {};
+  function kdIndexAdd(vol, kind, i, b){
+    const kid = vol + '|' + kind + '|' + i;
+    KD_INDEX[kid] = {vol:vol, kind:kind, b:b};
+    const nt = kdNormTitle(b.t);
+    if(nt) (KD_TITLE_MAP[nt] = KD_TITLE_MAP[nt] || []).push(kid);
+  }
+  function kdBuildIndex(){
+    KD_VOLS.forEach(function(vol){
+      const data = KD_BOOKS[vol];
+      if(!data) return;
+      (data.must || []).forEach(function(b, i){ kdIndexAdd(vol, 'must', i, b); });
+      (data.optional || []).forEach(function(b, i){ kdIndexAdd(vol, 'opt', i, b); });
+    });
+    Object.keys(KDB).forEach(function(k){
+      (KDB[k] || []).forEach(function(b, i){ kdIndexAdd('jh' + k, 'jh', i, b); });
+    });
+  }
+  kdBuildIndex();
+
+  function kdFindRead(b){
+    const reads = window.XM_KD_READS || {};
+    const nt = kdNormTitle(b.t);
+    if(nt && reads[nt]) return reads[nt];
+    let best = null, bs = Infinity;
+    Object.keys(reads).forEach(function(k){
+      if(k.length < 3) return;
+      if(nt.indexOf(k) >= 0 || k.indexOf(nt) >= 0){
+        const s = Math.abs(k.length - nt.length);
+        if(s < bs){ bs = s; best = reads[k]; }
+      }
+    });
+    return best;
+  }
+  /* 已有课外精读单元 e1~e14 与读书吧书目的对应（名著选段导读，复用成熟打卡链路） */
+  const KD_EXIST_UNIT_MAP = [
+    {keys:['伊索寓言'], uid:'e11'},
+    {keys:['安徒生童话'], uid:'e13'},
+    {keys:['三国演义'], uid:'e12'},
+    {keys:['水浒传'], uid:'e4'},
+    {keys:['中国古代神话','中国神话传说','中国神话故事'], uid:'e14'},
+    {keys:['西游记'], uid:'e2'}
+  ];
+  function kdFindExistUnit(b){
+    const nt = kdNormTitle(b.t);
+    let best = null, bs = Infinity;
+    KD_EXIST_UNIT_MAP.forEach(function(m){
+      m.keys.forEach(function(k){
+        const nk = kdNormTitle(k);
+        if(nk.length < 2) return;
+        if(nt.indexOf(nk) >= 0 || nk.indexOf(nt) >= 0){
+          const s = Math.abs(nk.length - nt.length);
+          if(s < bs){ bs = s; best = m.uid; }
+        }
+      });
+    });
+    return best;
+  }
+  function kdClassify(b){
+    let xm = null;
+    try{ xm = (typeof xmFindBookForTitle === 'function') ? xmFindBookForTitle(b.t) : null; }catch(e){ xm = null; }
+    const read = kdFindRead(b);
+    const existUid = kdFindExistUnit(b);
+    return {xm:xm, read:read, existUid:existUid, deep:!!(read || existUid)};
+  }
+  const KD_LITE_WORDS = ['津津有味','爱不释手','娓娓道来','栩栩如生','引人入胜','回味无穷','妙趣横生','精彩绝伦','身临其境','流连忘返','绘声绘色','百读不厌'];
+  function kdLiteWords(kid){
+    let h = 0;
+    String(kid || '').split('').forEach(function(c){ h = (h * 31 + c.charCodeAt(0)) >>> 0; });
+    const out = [];
+    for(let i = 0; i < 6; i++){ out.push(KD_LITE_WORDS[(h + i * 3) % KD_LITE_WORDS.length]); }
+    return out;
+  }
+  function kdSplitSentences(s){
+    const m = String(s || '').match(/[^。！？!?；;]+[。！？!?；;]?/g);
+    return (m || []).map(function(x){ return x.trim(); }).filter(function(x){ return x.length >= 6; });
+  }
+  /* v1.17.0：轻量单元的摘句全部从三段 model 原文里切，保证 pick.text 一定是 model 的连续子串 */
+  function kdLitePicks(model){
+    const out = [];
+    const seen = {};
+    (model || []).forEach(function(seg, si){
+      kdSplitSentences(seg).forEach(function(t){
+        if(out.length >= 6) return;
+        if(t.length < 8 || seen[t]) return;
+        seen[t] = 1;
+        out.push({id:'klp' + out.length, kind: si === 0 ? '好句' : '好段', text:t});
+      });
+    });
+    if(!out.length && model && model[0]) out.push({id:'klp0', kind:'好句', text:String(model[0]).slice(0, 40)});
+    return out;
+  }
+  const KD_RUNTIME_UNITS = [];
+  const KD_UNIT_CACHE = {};
+  function kdEnsureUnit(kid){
+    if(KD_UNIT_CACHE[kid]) return KD_UNIT_CACHE[kid];
+    const rec = KD_INDEX[kid];
+    if(!rec) return null;
+    const b = rec.b, vol = rec.vol;
+    const cls = kdClassify(b);
+    if(cls.existUid){
+      const u = UNITS.find(function(x){ return x.id === cls.existUid; });
+      if(u){
+        u.kdKid = kid; u.kdVol = vol;
+        if(cls.xm && cls.xm.id) u.kdAudioBid = cls.xm.id;
+        KD_UNIT_CACHE[kid] = u;
+        return u;
+      }
+    }
+    const read = cls.read;
+    const safeId = 'k-' + String(kid).replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g, '_');
+    let u;
+    if(read && read.model && read.model.length){
+      u = {
+        id:safeId, grade:'课外', band:read.band || (typeof bandOf === 'function' ? bandOf(vol) : 'high'),
+        unit:'快乐读书吧', genre:read.genre || '名著导读', topic:read.title || b.t,
+        task:read.task || b.k, modelTitle:read.title || b.t,
+        readTitle:read.readTitle || ('今天，<br>读《' + b.t + '》。'),
+        previewHtml:read.previewHtml || b.d,
+        model:read.model, extend:read.extend || [],
+        words:read.words || [], picks:read.picks || [],
+        fromKd:true, kdKid:kid, kdVol:vol, kdKind:rec.kind,
+        kdAudioBid:(cls.xm && cls.xm.id) || null, cover:read.cover || null
+      };
+    }else{
+      /* 选读轻量单元：用数据里已审校的真实导读 + 通用读法 + 阅读任务，组成三段可听读内容，
+         不虚构情节；深度精读由 kd-reads.js 按册分批加厚。 */
+      const author = b.a ? ('这本书的作者是' + b.a + '。') : '';
+      const intro = '《' + b.t + '》' + author + b.d;
+      const method = '读的时候，可以先看看封面和目录，猜一猜故事里会发生什么；遇到喜欢的句子就停下来多读两遍，把它抄进积累本，再想一想这句话好在哪里。';
+      const task = '读完以后，试着完成这个小任务：' + b.k + ' 读完后，把最喜欢的一段读给家人听，再挑几个好词抄进积累本。';
+      const liteModel = [intro, method, task];
+      u = {
+        id:safeId, grade:'课外', band:(typeof bandOf === 'function' ? bandOf(vol) : 'mid'),
+        unit:'快乐读书吧', genre:'课外读物', topic:b.t,
+        task:b.k, modelTitle:b.t,
+        readTitle:'今天，<br>读《' + b.t + '》。',
+        previewHtml:b.d, model:liteModel, extend:[],
+        words:kdLiteWords(kid), picks:kdLitePicks(liteModel),
+        fromKd:true, kdKid:kid, kdVol:vol, kdKind:rec.kind,
+        kdAudioBid:(cls.xm && cls.xm.id) || null, cover:null, lite:true
+      };
+    }
+    KD_RUNTIME_UNITS.push(u);
+    KD_UNIT_CACHE[kid] = u;
+    return u;
+  }
+  function kdOpen(kid){
+    const u = kdEnsureUnit(kid);
+    if(!u){ showToast('这本书正在整理中，先看看别的吧'); return; }
+    try{ TTS.stop(true); }catch(e){}
+    state.kdKid = kid;
+    openUnit(u.id);
+  }
+  /* v1.17.0：在积累册 .scroll 容器内平滑定位到精读区/书单顶部，并给目标一个短暂高亮 */
+  function scrollKdTo(id){
+    const scroller = view.querySelector('.scroll');
+    const el = document.getElementById(id);
+    if(!el) return;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(scroller && scroller.contains(el)){
+      const sr = scroller.getBoundingClientRect(), tr = el.getBoundingClientRect();
+      const top = scroller.scrollTop + (tr.top - sr.top) - 12;
+      scroller.scrollTo({top:Math.max(0, top), behavior: reduce ? 'auto' : 'smooth'});
+    }else{
+      el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+    }
+    if(id === 'outPanelAnchor'){
+      el.classList.remove('kd-flash');
+      void el.offsetWidth;
+      el.classList.add('kd-flash');
+      setTimeout(function(){ el.classList.remove('kd-flash'); }, 1600);
+    }
+  }
 
   const CN = {1:'一',2:'二',3:'三',4:'四',5:'五',6:'六',7:'七',8:'八',9:'九'};
   const KCOVER = [['#DDE8C9','#4E6647'],['#F3D9C6','#8A5B3C'],['#DCDCEA','#4F4F73'],['#F3C1C6','#8A4B54'],['#E7D6C3','#7A5A3C']];
@@ -13272,7 +13534,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   }
 
   const charsOf = s => (String(s).match(/[\u4e00-\u9fa5]/g) || []).length;
-  const allUnits = () => [...state.customUnits, ...UNITS, ...MORE_UNITS];
+  const allUnits = () => [...state.customUnits, ...UNITS, ...MORE_UNITS, ...(typeof KD_RUNTIME_UNITS !== 'undefined' ? KD_RUNTIME_UNITS : [])];
   const currentUnit = () => allUnits().find(u => u.id === state.unitId) || UNITS[0];
   const unitChars = u => u.model.reduce((a,p) => a + charsOf(p), 0);
   const unitTag = u => u.grade === '课外' ? u.genre + ' · 《' + u.topic + '》' : u.grade + ' · ' + u.unit + ' · ' + u.genre + '《' + u.topic + '》';
@@ -14150,6 +14412,82 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function idbGet(id){ return idbTx('readonly', function(st){ return st.get(id); }); }
   function idbDel(id){ return idbTx('readwrite', function(st){ return st.delete(id); }); }
   function idbClear(){ return idbTx('readwrite', function(st){ return st.clear(); }); }
+  function idbAllKeys(){ return idbTx('readonly', function(st){ return st.getAllKeys(); }); }
+
+  /* ============================================================
+     v1.17.0 听书音频云端缓存（按需下载 / 离线复听 / 可清理）
+     - 默认同源 audio/（APK 内置或网页 Pages），与旧版行为完全一致，不额外下载；
+     - 在“我的-数据管理”填了 HTTPS 云端音频源后：优先读本机缓存，未命中则在线播放并后台下载缓存；
+     - 缓存存 IndexedDB（与录音同库，ac: 前缀；清空只删 ac: 前缀，绝不碰录音）；
+     - 支持自动下载正在听的书、听完自动删除、查看占用、一键清空。
+     ============================================================ */
+  const AUDIO_CACHE_PREFIX = 'ac:';
+  const AudioCache = {
+    base(){ return String((typeof state !== 'undefined' && state.audioBase) || '').replace(/\/+$/, ''); },
+    cloudUrl(file){
+      const f = String(file || '').replace(/^\/+/, '');
+      const b = this.base();
+      return b ? (b + '/' + f) : ('audio/' + f);
+    },
+    localKey(file){ return AUDIO_CACHE_PREFIX + file; },
+    async getBlob(file){
+      try{ const blob = await idbGet(this.localKey(file)); return (blob instanceof Blob) ? blob : null; }catch(e){ return null; }
+    },
+    async putBlob(file, blob){ try{ await idbPut(this.localKey(file), blob); }catch(e){} },
+    async del(file){ try{ await idbDel(this.localKey(file)); }catch(e){} },
+    /* 解析为可直接赋给 <audio>.src 的地址：本机缓存命中→blob:URL；否则→云端/同源地址，
+       配置了独立云端源且开启自动下载时，后台拉取缓存（不阻塞当前播放）。 */
+    async resolve(file){
+      const blob = await this.getBlob(file);
+      if(blob){ try{ return URL.createObjectURL(blob); }catch(e){} }
+      const url = this.cloudUrl(file);
+      if(this.base() && state.audioAutoDl !== false){ this.download(file, url).catch(function(){}); }
+      return url;
+    },
+    async download(file, url){
+      try{
+        const resp = await fetch(url, {mode:'cors'});
+        if(!resp || !resp.ok) return null;
+        const blob = await resp.blob();
+        if(blob && blob.size) await this.putBlob(file, blob);
+        return blob;
+      }catch(e){ return null; }
+    },
+    async size(){
+      try{
+        const keys = await idbAllKeys();
+        let bytes = 0, count = 0;
+        const acKeys = (keys || []).filter(function(k){ return String(k).indexOf(AUDIO_CACHE_PREFIX) === 0; });
+        for(let i = 0; i < acKeys.length; i++){
+          const b = await idbGet(acKeys[i]);
+          if(b && b.size){ bytes += b.size; count++; }
+        }
+        return {bytes:bytes, count:count};
+      }catch(e){ return {bytes:0, count:0}; }
+    },
+    async clear(){
+      try{
+        const keys = await idbAllKeys();
+        const acKeys = (keys || []).filter(function(k){ return String(k).indexOf(AUDIO_CACHE_PREFIX) === 0; });
+        for(let i = 0; i < acKeys.length; i++){ await idbDel(acKeys[i]); }
+        return acKeys.length;
+      }catch(e){ return 0; }
+    }
+  };
+  function audioCacheClear(){
+    AudioCache.clear().then(function(n){
+      showToast(n ? ('已清空 ' + n + ' 个听书缓存，下次听会重新下载') : '当前没有听书缓存');
+      if(typeof refreshAudioCacheUI === 'function') refreshAudioCacheUI();
+    });
+  }
+  function refreshAudioCacheUI(){
+    const el = document.getElementById('acSize');
+    if(!el) return;
+    AudioCache.size().then(function(r){
+      if(!el) return;
+      el.textContent = r.count ? ('已缓存 ' + r.count + ' 个 · ' + (r.bytes / 1024 / 1024).toFixed(1) + ' MB') : '暂无缓存（用安装包/网页自带音频）';
+    });
+  }
   /* 读取主存档；若主存档损坏/为空，自动回退到最新一份可用快照（按快照序号 0→2，0 最新） */
   function loadRaw(){
     const ls = safeStorage();
@@ -14197,7 +14535,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       stickers:allStickerDefs().map(s => ({id:s.id, unlocked:false, date:''})),
       readGate:{},
       bookProgress:{},
-      settings:{ vol:'五上', unitId:'m-五上-1', unitView:'m-五上-1', syncTab:'in', pickMode:'unit', filter:'all', scene:'all', grade:'all', kdKey:null, essayId:null, showMarks:true }
+      settings:{ vol:'五上', unitId:'m-五上-1', unitView:'m-五上-1', syncTab:'in', pickMode:'unit', filter:'all', scene:'all', grade:'all', kdKey:null, essayId:null, showMarks:true, audioBase:'', audioAutoDl:true, audioAutoDel:false }
     };
   }
   /* 把任意存档（本地读取或导入的备份）规范化为完整结构，缺字段/坏数据都回退默认，避免白屏 */
@@ -14234,7 +14572,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     /* 旧存档可能已满足新贴纸条件（如连续天数/读完章节），加载时静默补齐，不弹庆祝、不污染本次解锁列表 */
     try{ refreshStickers(true); }catch(e){}
     const st = p.settings || {};
-    ['vol','unitId','unitView','syncTab','pickMode','filter','scene','grade','kdKey','essayId','showMarks'].forEach(k => {
+    ['vol','unitId','unitView','syncTab','pickMode','filter','scene','grade','kdKey','essayId','showMarks','audioBase','audioAutoDl','audioAutoDel'].forEach(k => {
       if(st[k] !== undefined && st[k] !== null) state[k] = st[k];
     });
     if(!allUnits().some(u => u.id === state.unitId)) state.unitId = allUnits()[0] ? allUnits()[0].id : 'm-五上-1';
@@ -14249,7 +14587,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     P.settings = {
       vol:state.vol, unitId:state.unitId, unitView:state.unitView, syncTab:state.syncTab,
       pickMode:state.pickMode, filter:state.filter, scene:state.scene, grade:state.grade,
-      kdKey:state.kdKey, essayId:state.essayId, showMarks:state.showMarks
+      kdKey:state.kdKey, essayId:state.essayId, showMarks:state.showMarks,
+      audioBase:state.audioBase || '', audioAutoDl:state.audioAutoDl !== false, audioAutoDel:!!state.audioAutoDel
     };
     saveRaw(P);
   }
@@ -14474,8 +14813,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     scene:'all',
     grade:'all',
     kdKey:null,
+    kdKid:null,
     essayId:null,
     showMarks:true,
+    audioBase:'',
+    audioAutoDl:true,
+    audioAutoDel:false,
     annotExpand:true,
     noteIdx:null,
     sheetId:null,
@@ -15160,6 +15503,22 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <button type="button" class="dc-btn" data-act="backupimport">导入恢复</button>
         <button type="button" class="dc-btn danger" data-act="wipe">清空重来</button>
       </div>
+      <div class="ac-box">
+        <div class="ac-head"><b>🎧 听书音频缓存</b><span id="acSize">计算中…</span></div>
+        <label class="ac-row ac-base-row"><span>云端音频源（选填）</span>
+          <input type="text" id="acBase" class="ac-input" inputmode="url" placeholder="留空＝用安装包/网页自带音频；填 HTTPS 地址可按需下载" value="${esc(state.audioBase || '')}">
+        </label>
+        <div class="ac-row ac-switch"><span>自动下载正在听的书（离线可听）</span>
+          <button type="button" class="switch${state.audioAutoDl !== false ? ' on' : ''}" data-act="ac-toggle-dl" role="switch" aria-checked="${state.audioAutoDl !== false}"><i></i></button>
+        </div>
+        <div class="ac-row ac-switch"><span>听完自动删除缓存（省手机空间）</span>
+          <button type="button" class="switch${state.audioAutoDel ? ' on' : ''}" data-act="ac-toggle-del" role="switch" aria-checked="${!!state.audioAutoDel}"><i></i></button>
+        </div>
+        <div class="ac-foot">
+          <button type="button" class="dc-btn" data-act="ac-clear">清空听书缓存</button>
+          <span class="ac-note">不填云端源时，音频随安装包/网页自带，离线也能听；填了云端源后，首次听某本书会自动下载到本机，之后离线可听，可随时清空。</span>
+        </div>
+      </div>
       <p class="dc-tip">打卡、素材、贴纸和朗读录音都先存在这台设备本机，每次打卡还会自动留最近 3 份本地快照防误清。换手机、换浏览器或清理缓存前，先「导出备份」存一个 JSON 文件（含录音）；之后在新设备点「导入恢复」即可全部找回。</p>
       <input type="file" id="importFile" accept="application/json,.json" hidden>
       ${state.confirmWipe ? `<div class="dc-confirm" role="alert"><span>确定清空本机全部打卡、素材和贴纸吗？此操作不可恢复，建议先导出备份。</span><div class="dc-confirm-btns"><button type="button" class="dc-btn danger" data-act="wipeconfirm">确认清空</button><button type="button" class="dc-btn" data-act="wipecancel">取消</button></div></div>` : ''}
@@ -15690,10 +16049,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function outPanel(){
     /* 按 e 后数字升序，避免历史插入顺序（e1/e3/e4/e2）导致卡片乱序 */
     const numOf = id => { const m = String(id || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 999; };
-    const extras = UNITS.filter(u => u.grade === '课外').sort((a, b) => numOf(a.id) - numOf(b.id));
-    return `<div class="sec"><h3>绘本与名著 · 精读积累</h3><b>${extras.length} 本</b></div>
+    const extras = UNITS.filter(u => u.grade === '课外' && !u.fromKd).sort((a, b) => numOf(a.id) - numOf(b.id));
+    return `<div id="outPanelAnchor" class="out-anchor">
+      <div class="sec out-sec"><h3>绘本与名著 · 精读积累</h3><b>${extras.length} 本</b>
+        <button type="button" class="out-back" data-act="kd-goto-list">↑ 返回快乐读书吧书单</button>
+      </div>
       ${extras.map(bookCard).join('')}
-      <div class="outtip"><b>课外怎么积累？</b><span>每天读 15 分钟，收 3 个好句就够；读完点「开始积累」，素材会自动归到绘本或名著。</span></div>`;
+      <div class="outtip"><b>课外怎么积累？</b><span>每天读 15 分钟，收 3 个好句就够；读完点「开始积累」，素材会自动归到绘本或名著。</span></div>
+    </div>`;
   }
 
   function kdCurrentKey(){
@@ -15706,17 +16069,33 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else state.kdKey = k;
     render();
   }
-  function kdBookCard(b, i, tag){
+  /* v1.17.0：动态课外单元无插画时，用手账风色块+楷体书名兜底封面，避免详情页出现空白封面 */
+  function kdCoverFallback(u){
+    const key = String((u && (u.id || u.topic)) || '');
+    let h = 0;
+    for(let i = 0; i < key.length; i++){ h = (h * 31 + key.charCodeAt(i)) >>> 0; }
+    const cv = KCOVER[h % KCOVER.length];
+    const name = String((u && u.topic) || '').replace(/[《》\s·•:：，,、（）()]/g, '').slice(0, 6);
+    return '<span class="bcover-fb" style="background:' + cv[0] + ';color:' + cv[1] + '"><b>' + name + '</b></span>';
+  }
+  function kdBookCard(b, i, tag, kid){
     const cv = KCOVER[i % 5];
-    const xb = xmFindBookForTitle(b.t);
-    return `<div class="kbook">
+    const cls = kdClassify(b);
+    const xb = cls.xm;
+    /* v1.17.0：整张书卡可点，统一进“精读积累/听书”；卡内不再嵌套 button（避免 button 套 button），
+       右下角用 span 做视觉按钮，点击由外层 data-act=kd-open 统一处理。 */
+    let actionLabel = '📖 导读 · 听书积累';
+    let actionCls = 'kreadbtn lite';
+    if(cls.deep){ actionLabel = '✍️ 精读积累 · 听读/跟读'; actionCls = 'kreadbtn deep'; }
+    if(xb){ actionLabel = cls.deep ? '🎧 有声书 · 精读积累' : '🎧 有声听书 · 积累'; actionCls = 'kreadbtn audio'; }
+    return `<div class="kbook kbook-btn" role="button" tabindex="0" data-act="kd-open" data-kid="${kid}" aria-label="打开《${b.t}》">
       <span class="kcover" style="background:${cv[0]};color:${cv[1]}"><b>${b.t}</b></span>
       <span class="kinfo">
         <span class="urow"><span class="uno">${tag}</span><span class="ugenre">${b.a}</span></span>
         <b>《${b.t}》</b>
         <span class="kdao">${b.d}</span>
         <span class="ktask">阅读任务：${b.k}</span>
-        ${xb ? `<button type="button" class="kreadbtn" data-act="openbook" data-bid="${xb.id}">📖 阅读 · 有声听书</button>` : ''}
+        <span class="${actionCls}">${actionLabel}</span>
       </span>
     </div>`;
   }
@@ -15777,20 +16156,30 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }
     }catch(e){ /* 无 DOM 环境（冒烟测试）忽略 */ }
   }
+  /* v1.17.0：绘本与名著精读积累的醒目快捷入口（不新增底部 tab，只在“课外阅读”tab 内一键直达） */
+  function kdOutEntryHtml(){
+    const n = UNITS.filter(u => u.grade === '课外').length;
+    return `<button type="button" class="kd-out-entry" data-act="kd-goto-out" aria-label="直达绘本与名著精读积累">
+      <span class="koe-ico">📖</span>
+      <span class="koe-body"><b>绘本与名著 · 精读积累</b><em>${n} 本可精读 · 好词好句 · 听读跟读</em></span>
+      <span class="koe-go">直达 ›</span>
+    </button>`;
+  }
   function kdPanel(){
     const key = kdCurrentKey();
     const chips = kdVolChips(key);
+    const anchor = '<span id="kdListAnchor" class="kd-anchor"></span>';
     /* 初中拓展：沿用原 KDB 年级数据 */
     if(typeof key === 'number'){
       const list = KDB[key] || [];
-      return chips +
+      return anchor + chips + kdOutEntryHtml() +
         `<div class="kdhero jh"><span class="kdvol">${CN[key]}年级</span><h3>初中拓展 · 课外阅读</h3><p>以下为初中阶段拓展书目，具体版本与册次以当地教材为准，后续可按册校准。</p></div>` +
-        list.map((b, i) => kdBookCard(b, i, b.v || '少年版')).join('') +
-        `<p class="synctip">读完后，用右上角「导入素材」把喜欢的句子收进来。</p>`;
+        list.map((b, i) => kdBookCard(b, i, b.v || '少年版', 'jh' + key + '|jh|' + i)).join('') +
+        `<p class="synctip">读完后，点书卡就能精读、听书和积累。</p>`;
     }
     const data = KD_BOOKS[key];
-    if(!data) return chips + '<p class="synctip">该册书目正在整理中。</p>';
-    return chips +
+    if(!data) return anchor + chips + kdOutEntryHtml() + '<p class="synctip">该册书目正在整理中。</p>';
+    return anchor + chips + kdOutEntryHtml() +
       `<div class="kdhero">
         <span class="kdvol">${key}</span>
         <h3>${data.theme}</h3>
@@ -15798,11 +16187,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <div class="kdmethod"><b>本册读法</b><span>${data.method}</span></div>
       </div>
       <div class="kdsec"><span class="kdtag must">必读 · 教材推荐</span><b>${data.must.length} 本</b></div>
-      ${data.must.map((b, i) => kdBookCard(b, i, '必读')).join('')}
+      ${data.must.map((b, i) => kdBookCard(b, i, '必读', key + '|must|' + i)).join('')}
       <div class="kdsec opt"><span class="kdtag opt">选读 · 同主题拓展</span><b>${data.optional.length} 本</b></div>
-      ${data.optional.map((b, i) => kdBookCard(b, i, '选读')).join('')}
+      ${data.optional.map((b, i) => kdBookCard(b, i, '选读', key + '|opt|' + i)).join('')}
       <p class="kdnote">“必读 / 选读”是教学建议分类：必读为教材“快乐读书吧”栏目直接推荐的核心书目，选读为同主题、同难度的拓展书目，并非教材官方标签。</p>
-      <p class="synctip">读完后，用右上角「导入素材」把喜欢的句子收进来。</p>`;
+      <p class="synctip">点任意书卡即可精读、听书并开始积累；读完用「开始积累」把好词好句收进来。</p>`;
   }
 
   function syncView(){
@@ -15889,9 +16278,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <button type="button" data-act="jump" data-target="sec-lines">可摘 ${allPicks.length}</button>
         <button type="button" data-act="jump" data-target="sec-words">好词 ${u.words.length}</button>
       </div>
+      ${u.kdAudioBid ? `<button type="button" class="kd-audio-entry" data-act="openbook" data-bid="${u.kdAudioBid}">🎧 听精品有声书 · 章节朗读 + 读后小测</button>` : ''}
       <div class="scroll dual">
-        ${u.grade === '课外' ? `<div class="bheadbook"><span class="bcover">${BOOK_ART[u.id] || ''}</span><span class="binfo2"><span class="bkind">${u.genre} · ${gradeLabel(u.band)}</span><b class="${u.topic.length > 6 ? 'long' : ''}">${u.topic.length > 6 ? u.topic : '《' + u.topic + '》'}</b></span></div>` : ''}
-        ${state.unitGuideDismissed ? '' : `<div class="unit-guide" role="note"><span class="ug-ico">📣</span><span class="ug-txt">先读一读范文、看看逐句精读的批注，再点底部「开始积累」；进去后可以选「听读积累」或「朗读训练」。</span><button type="button" class="ug-x" data-act="unit-guide-close" aria-label="知道了">✕</button></div>`}
+        ${u.grade === '课外' ? `<div class="bheadbook"><span class="bcover">${BOOK_ART[u.id] || kdCoverFallback(u)}</span><span class="binfo2"><span class="bkind">${u.genre} · ${gradeLabel(u.band)}</span><b class="${u.topic.length > 6 ? 'long' : ''}">${u.topic.length > 6 ? u.topic : '《' + u.topic + '》'}</b></span></div>` : ''}
+        ${state.unitGuideDismissed ? '' : `<div class="unit-guide" role="note"><span class="ug-ico">📣</span><span class="ug-txt">${u.grade === '课外' ? '先读一读范文、看看逐句精读的批注，再点底部「听读积累」或「朗读训练」直接开始。' : '先读一读范文、看看逐句精读的批注，再点底部「开始积累」；进去后可以选「听读积累」或「朗读训练」。'}</span><button type="button" class="ug-x" data-act="unit-guide-close" aria-label="知道了">✕</button></div>`}
         <div class="essayhead">
           <span class="etag2">${essayTagShort(essay.tag || '范文')}</span>
           ${essay.level ? `<span class="elevel">${essay.level}</span>` : ''}
@@ -15916,9 +16306,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <div class="wchips">${u.words.map(w => '<span class="wchip">' + w + '</span>').join('')}</div>
         <p class="rlen">全文 ${unitChars(u)} 字 · ${gradeLabel(u.band)}</p>
       </div>
-      <div class="pickbar">
-        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇，可继续积累' : '今天已打过卡，也能继续积累') : '准备好了吗？'}</b><span>${state.checked ? '多挑些好词好句，每次都有成长值' : '用这篇开始今天的积累'}</span></div>
-        <button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}">${state.checked ? '继续积累' : '开始积累'}</button>
+      <div class="pickbar${u.grade === '课外' ? ' dual' : ''}">
+        <div class="pickinfo"><b>${state.checked ? (done ? '今天已积累这篇，可继续积累' : '今天已打过卡，也能继续积累') : '准备好了吗？'}</b><span>${u.grade === '课外' ? '选一种读法，直接开始积累' : (state.checked ? '多挑些好词好句，每次都有成长值' : '用这篇开始今天的积累')}</span></div>
+        ${u.grade === '课外'
+          ? `<div class="dual-start"><button type="button" class="stampbtn wide listen" data-act="startunit-mode" data-mode="listen">🎧 听读积累</button><button type="button" class="stampbtn wide direct" data-act="startunit-mode" data-mode="direct">🎤 朗读训练</button></div>`
+          : `<button type="button" class="stampbtn wide" data-act="startunit" data-id="${u.id}">${state.checked ? '继续积累' : '开始积累'}</button>`}
       </div>
       <div class="note-sheet-mask" id="noteMask" data-act="note-close"></div>
       <div class="note-sheet" id="noteSheet" role="dialog" aria-modal="true" aria-label="名师旁批">
@@ -15954,19 +16346,28 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     state.noteIdx = null;
     modelScrollTop = null;
     const u = allUnits().find(x => x.id === id);
-    if(u) ensureEssay(u);
+    if(u){
+      /* v1.17.0：从“绘本与名著·精读积累”等非书单入口直接打开课外精读单元时，
+         也按书名兜底挂上精品有声书入口（快乐读书吧书单 kd-open 已在 kdEnsureUnit 挂过，不重复）。 */
+      if(u.grade === '课外' && !u.kdAudioBid){
+        try{ const xb = (typeof xmFindBookForTitle === 'function') ? xmFindBookForTitle(u.topic) : null; if(xb && xb.id) u.kdAudioBid = xb.id; }catch(e){}
+      }
+      ensureEssay(u);
+    }
     state.screen = 'unit';
     navPush();
     render();
   }
 
-  function startUnit(){
+  function startUnit(mode){
     /* v1.8.0：同一天可多次积累，不再因已打卡而拦截 */
     state.unitId = state.unitView;
     const u = currentUnit();
     ensureEssay(u);
     state.step = 1;
-    state.readMode = null;
+    /* v1.17.0：从快乐读书吧/课外精读页直接点“听读积累/朗读训练”时带模式进入，跳过模式选择屏；
+       不带 mode（课内“开始积累”）仍先显示“选一种读法”屏。进入后顶部仍可“换一种”。 */
+    state.readMode = (mode === 'listen' || mode === 'direct') ? mode : null;
     state.readFrom = 'unit';
     state.selected = [];
     state.picked = [];
@@ -16857,6 +17258,14 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'bookquiz') answerBookQuiz(btn);
     else if(act === 'bookdone') completeBookChapter();
     else if(act === 'booknext') nextBookChapter();
+    /* v1.17.0 快乐读书吧：书卡打开 / 精读快捷入口 / 书单直达双模式 / 听书缓存管理 */
+    else if(act === 'kd-open') kdOpen(btn.dataset.kid);
+    else if(act === 'kd-goto-out') scrollKdTo('outPanelAnchor');
+    else if(act === 'kd-goto-list') scrollKdTo('kdListAnchor');
+    else if(act === 'startunit-mode') startUnit(btn.dataset.mode);
+    else if(act === 'ac-clear') audioCacheClear();
+    else if(act === 'ac-toggle-dl'){ state.audioAutoDl = !state.audioAutoDl; saveData(); render(); }
+    else if(act === 'ac-toggle-del'){ state.audioAutoDel = !state.audioAutoDel; saveData(); render(); }
   });
 
   view.addEventListener('input', function(e){
@@ -16881,6 +17290,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   view.addEventListener('change', function(e){
     if(e.target && e.target.id === 'volSel') setVol(e.target.value);
     if(e.target && e.target.id === 'importFile') handleImportFile(e.target);
+    if(e.target && e.target.id === 'acBase'){
+      state.audioBase = String(e.target.value || '').trim().replace(/\/+$/, '');
+      saveData();
+      showToast(state.audioBase ? '云端音频源已保存，听书将按需下载' : '已恢复为安装包/网页自带音频');
+    }
   });
 
   document.addEventListener('keydown', function(e){
@@ -16894,6 +17308,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest){
       const a = e.target.closest('.note-anchor');
       if(a && a.tagName !== 'BUTTON'){ e.preventDefault(); onNoteTap(a); return; }
+      const kb = e.target.closest('.kbook-btn');
+      if(kb && kb.tagName !== 'BUTTON'){ e.preventDefault(); kb.click(); return; }
       const s = e.target.closest('.tts-sent');
       if(s && s.tagName !== 'BUTTON'){ e.preventDefault(); TTS.start(s.dataset.kind || 'essay', s.dataset.id, Number(s.dataset.si), false); }
     }
@@ -17457,16 +17873,30 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       const seg = entry.segs[this.si];
       const target = seg ? seg.start : 0;
       const seekTo = () => { if(reqId === this.reqId){ try{ this.el.currentTime = target; }catch(e){} } };
+      const self = this;
       if(!sameTrack){
-        /* 切换到另一篇/章：重新加载合并音频；立即 play() 触发加载，避免 preload 下干等元数据的死锁 */
-        this.el.src = 'audio/' + entry.file;
-        seekTo();
-        this.el.addEventListener('loadedmetadata', seekTo, {once:true});
+        /* v1.17.0：先解析“本机缓存 → 云端/同源”地址再加载；未配置云端源时与旧版完全一致（audio/ 相对路径）。
+           立即 play() 触发加载，避免 preload 下干等元数据的死锁。 */
+        AudioCache.resolve(entry.file).then(function(url){
+          if(reqId !== self.reqId) return;
+          self.el.playbackRate = self.rate;
+          self.el.src = url;
+          seekTo();
+          self.el.addEventListener('loadedmetadata', seekTo, {once:true});
+          const p = self.el.play();
+          if(p && p.catch) p.catch(function(){});
+        }).catch(function(){
+          if(reqId !== self.reqId) return;
+          self.el.src = 'audio/' + entry.file;
+          seekTo();
+          const p = self.el.play();
+          if(p && p.catch) p.catch(function(){});
+        });
       } else {
         seekTo();
+        const p = this.el.play();
+        if(p && p.catch) p.catch(() => {});
       }
-      const p = this.el.play();
-      if(p && p.catch) p.catch(() => {});
       this.highlight(this.si);
       this.scrollToCur();
       this.refreshBar();
@@ -17705,6 +18135,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }catch(e){}
     },
     onEnded(){
+      /* v1.17.0：若开启“听完自动删除缓存”，整篇音频自然播完后清掉该文件的本机缓存（内置同源音频本就不占 IndexedDB 缓存，删除无害） */
+      try{
+        if(state.audioAutoDel && this.engine === 'audio' && this.ctx && this.ctx.entry && this.ctx.entry.file){
+          AudioCache.del(this.ctx.entry.file);
+        }
+      }catch(e){}
       /* v1.11.0：整篇连续播放自然结束时，只兜底标记本次播放区间 [anchorSi, 末句]，不再无条件把整章/整篇标满 */
       if(this.ctx && this.track && this.list){
         const segs = this.ctx.entry.segs || [];
@@ -18952,6 +19388,7 @@ function render(){
       }
     }catch(e){ __v111LastScreen = state.screen; }
   }catch(e){ __v111LastScreen = state.screen; }
+  try{ if(typeof refreshAudioCacheUI === 'function') refreshAudioCacheUI(); }catch(e){}
 }
 
 /* 积累册：课内素材 / 通用积累 / 课外阅读（原快乐读书吧改名），删除老师“导入素材”按钮 */
@@ -20803,6 +21240,23 @@ try{
     window.__xm.navOpen = navOpen;
     window.__xm.bookState = bookState;
     window.__xm.findBook = findBook;
+    /* v1.17.0 验收/调试钩子：快乐读书吧扩充、双模式直达、听书缓存 */
+    window.__xm.KD_BOOKS = KD_BOOKS;
+    window.__xm.KDB = KDB;
+    window.__xm.KD_INDEX = KD_INDEX;
+    window.__xm.KD_VOLS = KD_VOLS;
+    window.__xm.kdEnsureUnit = kdEnsureUnit;
+    window.__xm.kdOpen = kdOpen;
+    window.__xm.kdClassify = kdClassify;
+    window.__xm.kdFindRead = kdFindRead;
+    window.__xm.kdPanel = kdPanel;
+    window.__xm.kdBookCard = kdBookCard;
+    window.__xm.scrollKdTo = scrollKdTo;
+    window.__xm.startUnit = startUnit;
+    window.__xm.AudioCache = AudioCache;
+    window.__xm.audioCacheClear = audioCacheClear;
+    window.__xm.refreshAudioCacheUI = refreshAudioCacheUI;
+    window.__xm.XM_KD_READS = window.XM_KD_READS;
   }
 }catch(e){}
 
