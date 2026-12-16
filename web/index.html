@@ -2930,7 +2930,9 @@ body.xm-native #xm-app .panel{display:none!important}
 
 <script src="audio/manifest.js"></script>
 <script src="audio/books-data.js"></script>
+<script src="audio/kd-manifest.js"></script>
 <script src="kd-reads.js"></script>
+<script src="kd-stories.js"></script>
 <script>
 (function(){
   const root = document.getElementById('xm-app');
@@ -3850,6 +3852,7 @@ body.xm-native #xm-app .panel{display:none!important}
       {t:'外国民间故事精选', a:'选编', d:'世界各地的民间故事，照见不同民族的智慧。', k:'比较一个外国故事和中国故事的相同点。'},
       {t:'日本民间故事', a:'选编', d:'桃太郎、浦岛太郎等故事，带着岛国的想象与温情。', k:'选一个故事，说说它和中国民间故事的不同。'},
       {t:'俄罗斯民间故事', a:'选编', d:'严寒大地上的勇士、动物和魔法，故事粗犷又温暖。', k:'选一个故事，讲讲主人公的勇敢。'},
+      {t:'欧洲民间故事', a:'选编', d:'小红帽、睡美人、青蛙王子、白雪公主，经典格林童话里的善良与勇敢。', k:'选一个故事，说说主人公遇到了什么考验。'},
       {t:'中国少数民族民间故事', a:'选编', d:'蒙古族、壮族、维吾尔族等民族的故事，多彩又动人。', k:'选一个少数民族故事，说说它的民族特色。'}
     ],
     '五下':[
@@ -4066,6 +4069,16 @@ body.xm-native #xm-app .panel{display:none!important}
       state.kdKid = kid;
       /* v1.21.0：从课外阅读进入的真实有声书标记为 kd，走课外“主打听、不卡打卡”模式。 */
       openBook(cls.xm.id, {fromKd:true, kid:kid});
+      return;
+    }
+    /* v1.22.0：优先进入“课外正文故事库”——每本都是完整故事正文（多故事集分章、单篇整本一章），
+       配同款神经语音音频；不再用导读/好词好句/拓展包装。 */
+    let storyBook = null;
+    try{ storyBook = findKdStoryBook(b ? b.t : ''); }catch(e){ storyBook = null; }
+    if(storyBook){
+      try{ TTS.stop(true); }catch(e){}
+      state.kdKid = kid;
+      openBook(storyBook.id, {fromKd:true, kid:kid});
       return;
     }
     const u = kdEnsureUnit(kid);
@@ -17814,9 +17827,10 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       else { state.syncTab = 'kd'; navBack('sync'); }
     }
     else if(act === 'kd-audio'){
-      /* 虚拟书（导读/精读/绘本）里跳转听同一本书的完整有声故事集（若有），仍标记为课外来源 */
+      /* 虚拟书（导读/精读/绘本）里跳转听同一本书的完整有声故事集（若有），仍标记为课外来源；
+         v1.22.0：从绘本名著库进来的，跳转后保留 kdlib，返回仍回绘本库。 */
       const abid = btn.dataset.bid;
-      if(abid && findBook(abid)) openBook(abid, {fromKd:true, kid:state.kdKid});
+      if(abid && findBook(abid)) openBook(abid, {fromKd: state.bookFrom === 'kdlib' ? 'kdlib' : true, kid:state.kdKid});
     }
     else if(act === 'bookchapter'){ TTS.stop(true); const bs = bookState(); bs.idx = Number(btn.dataset.i) || 0; bs.quiz = {}; render(); /* v1.12.0：点故事横条切换故事/章节只换内容，不强制滚动复位；render 已按 v111 记忆恢复点击前位置，避免滚轮跳回最顶 */ }
     else if(act === 'bookplay') TTS.start('book', btn.dataset.cid, 0, true);
@@ -17830,7 +17844,18 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     /* v1.21.0：绘本与名著库点书 → 与快乐读书吧完全一致的“选章节·听书”阅读器（虚拟书），不再进精读积累页 */
     else if(act === 'kd-book'){
       const bu = UNITS.find(x => x.id === btn.dataset.id);
-      if(bu) openUnitAsBook(bu, {fromKd:'kdlib', uid:bu.id});
+      if(!bu) return;
+      /* v1.22.0：绘本/名著入口与快乐读书吧入口统一优先级——
+         ① 已有真实有声书 XM_BOOKS（如西游记 b6）→ 直接进有声阅读器；
+         ② 已在课外正文故事库（完整故事+音频，如伊索寓言）→ 进故事库阅读器；
+         ③ 其余原创绘本/名著单元 → 虚拟书阅读器（单章完整正文，配 vch:<uid>:full 音频）。 */
+      let xm = null;
+      try{ xm = (typeof xmFindBookForTitle === 'function') ? xmFindBookForTitle(bu.topic || bu.modelTitle || '') : null; }catch(e){ xm = null; }
+      if(xm && xm.id){ try{ TTS.stop(true); }catch(e){} openBook(xm.id, {fromKd:'kdlib', uid:bu.id}); return; }
+      let sb = null;
+      try{ sb = findKdStoryBook(bu.topic || bu.modelTitle || ''); }catch(e){ sb = null; }
+      if(sb){ try{ TTS.stop(true); }catch(e){} openBook(sb.id, {fromKd:'kdlib', uid:bu.id}); }
+      else openUnitAsBook(bu, {fromKd:'kdlib', uid:bu.id});
     }
     else if(act === 'kd-goto-out') scrollKdTo('outPanelAnchor');
     else if(act === 'kd-goto-list') scrollKdTo('kdListAnchor');
@@ -18091,9 +18116,16 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     return out;
   }
   const XM_AUDIO = (window.XM_AUDIO_MANIFEST || {essays:{}, books:{}});
+  /* v1.22.0：课外正文故事库（kd-stories.js）的音频清单独立维护在 audio/kd-manifest.js，
+     结构与 XM_AUDIO.books 同构；查询时先查内置 6 本有声书，再查课外故事库，互不影响。 */
+  const XM_KD_AUDIO = (window.XM_KD_AUDIO_MANIFEST || {books:{}});
   const XM_BOOKS = Array.isArray(window.XM_BOOKS) ? window.XM_BOOKS : [];
   function xmEssayAudio(eid){ return (XM_AUDIO.essays && XM_AUDIO.essays[eid]) || null; }
-  function xmBookAudio(cid){ return (XM_AUDIO.books && XM_AUDIO.books[cid]) || null; }
+  function xmBookAudio(cid){
+    return (XM_AUDIO.books && XM_AUDIO.books[cid])
+      || (XM_KD_AUDIO.books && XM_KD_AUDIO.books[cid])
+      || null;
+  }
   function xmFindBookForTitle(t){
     /* v1.21.0：归一化与 kdNormTitle 对齐（去书名号/空白/括号/标点），让“（青少版）（二）”等变体也能稳定匹配。 */
     const norm = s => String(s == null ? '' : s).replace(/[《》\s（）()·:：，,、\-—_“”"'’‘]/g, '');
@@ -19185,35 +19217,71 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   function kdVChapter(id, title, paras){
     return { id:id, title:title, paras:(paras||[]).map(p => String(p == null ? '' : p).trim()).filter(Boolean), quiz:[], virtual:true };
   }
+  /* v1.22.0：课外正文故事库（kd-stories.js，window.XM_KD_STORIES）。
+     每本可含多个“独立完整故事”（多故事集），也可只有一篇（短绘本/单篇）。
+     转成与 XM_BOOKS 同构的 book，直接复用阅读器、句级时间轴与音频缓存。 */
+  const KD_STORY_BOOKS = {};
+  function kdStoryNorm(t){ return String(t == null ? '' : t).replace(/[《》\s（）()·:：，,、\-—_“”"'’‘]/g, ''); }
+  function buildKdStoryBooks(){
+    const lib = window.XM_KD_STORIES || {};
+    Object.keys(lib).forEach(function(key){
+      const s = lib[key];
+      if(!s || !s.chapters || !s.chapters.length) return;
+      const chapters = s.chapters.map(function(c, i){
+        const paras = (c.paras || []).map(function(p){ return String(p == null ? '' : p).trim(); }).filter(Boolean);
+        return { id:String(c.id || ('ks-' + key + '-' + i)), title:String(c.title || ('故事 ' + (i + 1))), paras:paras, quiz:[], virtual:true, storyLib:true };
+      }).filter(function(c){ return c.paras.length; });
+      if(!chapters.length) return;
+      const id = 'ksbook:' + key;
+      KD_STORY_BOOKS[id] = {
+        id:id, virtual:true, storyLib:true,
+        title:s.title || key,
+        author:s.author || (s.grade ? (s.grade + ' · 快乐读书吧') : '课外故事'),
+        theme:s.genre || '课外故事',
+        intro:kdStripHtml(s.intro || ''),
+        audioBid:null,
+        chapters:chapters
+      };
+    });
+  }
+  buildKdStoryBooks();
+  /* 按书名（规范化）找正文故事库中的书；先精确，再互相包含（选长度最接近者），避免串书。 */
+  function findKdStoryBook(title){
+    const tt = kdStoryNorm(title);
+    if(!tt) return null;
+    const books = Object.keys(KD_STORY_BOOKS).map(function(k){ return KD_STORY_BOOKS[k]; });
+    let exact = books.find(function(b){ return kdStoryNorm(b.title) === tt; });
+    if(exact) return exact;
+    if(tt.length < 3) return null;
+    let best = null, bs = Infinity;
+    books.forEach(function(b){
+      const bt = kdStoryNorm(b.title);
+      if(bt.length < 3) return;
+      if(tt.indexOf(bt) >= 0 || bt.indexOf(tt) >= 0){
+        const sc = Math.abs(bt.length - tt.length);
+        if(sc < bs){ bs = sc; best = b; }
+      }
+    });
+    return best;
+  }
   function buildKdVirtualBookFromUnit(u){
     if(!u) return null;
     const uid = String(u.id || ('kd-' + (u.kdKid || 'x')));
     const title = u.topic || u.modelTitle || '课外读物';
     const intro = kdStripHtml(u.previewHtml || '');
-    const isKd = !!u.fromKd;
-    const isPicture = /绘本|童话|童谣|儿歌/.test(String(u.genre || ''));
-    const MODEL_TITLES = ['📖 故事导读', '✨ 精彩内容', '💡 读法与积累', '📚 拓展阅读'];
     const chapters = [];
     const model = (u.model || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
-    model.forEach((seg, i) => {
-      let ct;
-      if(isKd) ct = MODEL_TITLES[i] || ('精彩片段 ' + (i + 1));
-      else ct = (isPicture ? '故事 ' : '选段 ') + (CN[i + 1] || (i + 1));
-      chapters.push(kdVChapter('vch:' + uid + ':m' + i, ct, [seg]));
-    });
-    const words = (u.words || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
-    const picks = (u.picks || []).map(p => typeof p === 'string' ? p : (p && p.text)).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
-    if(words.length || picks.length){
-      const paras = [];
-      if(words.length) paras.push('好词积累：' + words.join('、'));
-      picks.forEach(t => paras.push(t));
-      chapters.push(kdVChapter('vch:' + uid + ':w', '✨ 好词好句', paras));
+    /* v1.22.0：课外只展示“故事正文”，不再把一篇完整故事按段落拆成“故事一/二/三”，
+       也不再追加“好词好句 / 拓展小任务”等教学包装（孩子要的是直接听故事、读正文）。
+       若该单元自带多个独立故事（u.stories），才按故事分章；否则把 model 各段合并为完整一章。 */
+    if(Array.isArray(u.stories) && u.stories.length){
+      u.stories.forEach(function(st, i){
+        const paras = (st.paras || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
+        if(paras.length) chapters.push(kdVChapter('vch:' + uid + ':s' + i, st.title || ('故事 ' + (i + 1)), paras));
+      });
+    }else if(model.length){
+      chapters.push(kdVChapter('vch:' + uid + ':full', title, model));
     }
-    const extend = (u.extend || []).map(x => String(x == null ? '' : x).trim()).filter(Boolean);
-    const task = u.task ? String(u.task).trim() : '';
-    const extParas = extend.slice();
-    if(task && !intro) extParas.push(task);
-    if(extParas.length) chapters.push(kdVChapter('vch:' + uid + ':e', '💡 拓展小任务', extParas));
     if(!chapters.length) return null;
     const vb = {
       id:'vbook:' + uid, virtual:true,
@@ -19245,7 +19313,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     render();
     const sc = view.querySelector('.scroll'); if(sc) sc.scrollTop = 0;
   }
-  function findBook(bid){ return XM_BOOKS.find(b => b.id === bid) || KD_VBOOKS[bid] || null; }
+  function findBook(bid){ return XM_BOOKS.find(b => b.id === bid) || KD_STORY_BOOKS[bid] || KD_VBOOKS[bid] || null; }
   /* 从贴纸册的故事贴纸直达对应章节 */
   function openChapter(cid){
     let bid = null, idx = 0;
@@ -19274,9 +19342,11 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     let idx = b.chapters.findIndex(c => !(prog[c.id] && prog[c.id].done));
     st.idx = idx < 0 ? 0 : idx;
     /* v1.21.0：从课外阅读（快乐读书吧）进入的真实有声书也标记为 kd，享受“主打听、不卡打卡”的课外模式；
+       v1.22.0：绘本名著库（kdlib）进入时保留 kdlib 来源，返回键回到绘本库而非课外阅读书单；
        贴纸册/其他入口仍为 sync/album，保留原小测与解锁门槛。 */
-    state.bookFrom = opts.fromKd ? 'kd' : 'sync';
+    state.bookFrom = (opts.fromKd === 'kdlib') ? 'kdlib' : (opts.fromKd ? 'kd' : 'sync');
     if(opts.kid) state.kdKid = opts.kid;
+    if(opts.uid) state.kdUid = opts.uid;
     state.screen = 'bookread';
     navPush();
     render();
@@ -19325,10 +19395,12 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     let total = audio ? audio.segs.length : 0;
     if(!total){ try{ total = (ch.paras || []).reduce(function(n,p){ return n + xmSplitSentences(p).length; }, 0); }catch(e){ total = 0; } }
     const pct = total ? Math.min(100, Math.round(heard / total * 100)) : 0;
-    const chips = b.chapters.map((c, i) => {
+    /* v1.22.0：只有一章的短故事/绘本不显示章节选择条，直接完整展示正文，避免把一篇故事拆成多个选项 */
+    const multiChapter = b.chapters.length > 1;
+    const chips = multiChapter ? b.chapters.map((c, i) => {
       const done = P.bookProgress && P.bookProgress[c.id] && P.bookProgress[c.id].done;
       return '<button type="button" class="bkchip' + (i === idx ? ' on' : '') + (done ? ' done' : '') + '" data-act="bookchapter" data-i="' + i + '"><span class="bk-ck">' + (done ? '✓' : (i + 1)) + '</span><span class="bk-t">' + esc(c.title) + '</span></button>';
-    }).join('');
+    }).join('') : '';
     let gsi = 0;
     const bodyHtml = (ch.paras || []).map(p => {
       const spans = xmSplitSentences(p).map(s => {
@@ -19376,8 +19448,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '<div class="rbar"><button type="button" class="back" data-act="bookback">' + backLabel + '</button><span class="rstep">' + stepLabel + '</span><span class="rpill">' + esc(b.title) + '</span></div>'
       + '<div class="scroll"><div class="bkwrap">'
       + '<div class="bkhero"><span class="bk-kicker">' + esc(b.theme || '') + '</span><h2>' + esc(b.title) + '</h2><div class="bk-author">' + esc(b.author || '') + '</div><p>' + esc(b.intro || '') + '</p>' + heroAudio + '</div>'
-      + '<div class="bkchips" role="tablist" aria-label="选择章节">' + chips + '</div>'
-      + '<h3 class="bkchap-title">' + (idx + 1) + '. ' + esc(ch.title) + '</h3>'
+      + (multiChapter ? '<div class="bkchips" role="tablist" aria-label="选择章节">' + chips + '</div>' : '')
+      + '<h3 class="bkchap-title">' + (multiChapter ? ((idx + 1) + '. ') : '') + esc(ch.title) + '</h3>'
       + v110BookModeBarHtml()
       + '<div class="bkprog"><span id="bkProgLabel">已听 ' + heard + '/' + total + ' 句</span><span class="bk-track"><i class="bk-fill" id="bkProgFill" style="width:' + pct + '%"></i></span></div>'
       + '<div class="bkbody" id="bookBody">' + bodyHtml + '</div>'
@@ -22070,6 +22142,7 @@ try{
     window.__xm.kdEnsureUnit = kdEnsureUnit;
     window.__xm.kdOpen = kdOpen;
     window.__xm.kdClassify = kdClassify;
+    window.__xm.kdFindExistUnit = kdFindExistUnit;
     window.__xm.kdFindRead = kdFindRead;
     window.__xm.kdPanel = kdPanel;
     window.__xm.kdBookCard = kdBookCard;
@@ -22079,6 +22152,14 @@ try{
     window.__xm.audioCacheClear = audioCacheClear;
     window.__xm.refreshAudioCacheUI = refreshAudioCacheUI;
     window.__xm.XM_KD_READS = window.XM_KD_READS;
+    /* v1.22.0 验收钩子：课外正文故事库 / 音频清单查询 / 播放引擎状态 */
+    window.__xm.KD_STORY_BOOKS = KD_STORY_BOOKS;
+    window.__xm.findKdStoryBook = findKdStoryBook;
+    window.__xm.xmBookAudio = xmBookAudio;
+    window.__xm.XM_KD_AUDIO = XM_KD_AUDIO;
+    window.__xm.TTS = TTS;
+    window.__xm.UNITS = UNITS;
+    window.__xm.xmSplitSentences = xmSplitSentences;
   }
 }catch(e){}
 
