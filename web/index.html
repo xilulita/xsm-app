@@ -1214,6 +1214,37 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .kreadbtn.deep{background:linear-gradient(135deg,#FDEEE9,#FBE3D8);border-color:#E4705B;color:#C4573F}
 #xm-app .kreadbtn.audio{background:linear-gradient(135deg,#EAF1DE,#DDE9CB);border-color:#9DB87A;color:#4E6B38;box-shadow:0 8px 14px -11px rgba(94,116,66,.9)}
 #xm-app .kreadbtn.lite{background:#F4EFE6;border-color:#DDD0B8;color:#8C7F6C;box-shadow:none}
+/* ===== v1.19.0 课外阅读首屏紧凑化：年级+上下册合并一行 / 精读入口缩小 / 单元介绍默认折叠；通用积累移除句段听读 ===== */
+#xm-app .kd-filter{display:flex;align-items:center;gap:8px;background:#F6EEDF;border:1px solid #EADFC8;border-radius:13px;padding:6px 8px;margin:2px 0 10px}
+#xm-app .kd-filter .kdgradebar{flex:1 1 auto;min-width:0;gap:6px;padding:0;margin:0}
+#xm-app .kd-filter .kdgradebar .kdg{padding:5px 12px;font-size:11.5px}
+#xm-app .kd-filter .kdf-sep{flex:0 0 auto;width:1px;align-self:stretch;margin:1px 0;background:#E0D2B6}
+#xm-app .kd-filter .kdvolseg{flex:0 0 auto;gap:3px;margin:0;padding:3px;background:#EFE4CE;border-radius:9px}
+#xm-app .kd-filter .kdvolseg .kvs{padding:6px 11px;font-size:11.5px;border-radius:7px}
+#xm-app .kdhero{padding:11px 13px 10px;margin-bottom:10px;border-radius:15px}
+#xm-app .kdh-head{display:flex;align-items:center;gap:8px}
+#xm-app .kdh-head .kdvol{flex:0 0 auto;margin-bottom:0}
+#xm-app .kdh-head h3{flex:1 1 auto;min-width:0;margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xm-app .kdh-toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;border:1px solid #EFC3B4;background:#FDEEE9;color:#C4573F;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}
+#xm-app .kdh-toggle:active{transform:scale(.95)}
+#xm-app .kdh-toggle .kdh-arrow{font-size:9px;line-height:1;transition:transform .2s ease}
+#xm-app .kdhero.open .kdh-toggle .kdh-arrow{transform:rotate(180deg)}
+#xm-app .kdhero .kdh-goal{margin:6px 0 0;font-size:11px;line-height:1.6;color:#7A6648;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#xm-app .kdhero.open .kdh-goal{display:block;-webkit-line-clamp:unset;overflow:visible}
+#xm-app .kdhero .kdmethod{display:none;margin-top:8px}
+#xm-app .kdhero.open .kdmethod{display:flex}
+#xm-app .kdsec{margin:12px 2px 7px}
+#xm-app .kd-out-entry{gap:9px;margin:0 0 10px;padding:9px 12px;border-radius:13px}
+#xm-app .kd-out-entry .koe-ico{width:32px;height:32px;border-radius:10px;font-size:17px}
+#xm-app .kd-out-entry .koe-body{gap:1px}
+#xm-app .kd-out-entry .koe-body b{font-size:13px}
+#xm-app .kd-out-entry .koe-body em{font-size:10px;line-height:1.3}
+#xm-app .kd-out-entry .koe-go{padding:5px 11px;font-size:11px}
+#xm-app.dark .kd-filter{background:#2E2820;border-color:#4A3F2E}
+#xm-app.dark .kd-filter .kdvolseg{background:#3A3126}
+#xm-app.dark .kdf-sep{background:#4A3F2E}
+#xm-app.dark .kdh-toggle{background:#3A2620;border-color:#7A4638;color:#F0A48E}
+#xm-app.dark .kdhero .kdh-goal{color:#D8C9AE}
 /* 精读区锚点与返回书单 */
 #xm-app .out-anchor{scroll-margin-top:10px;border-radius:16px}
 #xm-app .out-sec{align-items:center;gap:9px}
@@ -16376,7 +16407,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           return `<button type="button" class="kvs${on ? ' on' : ''}" data-act="kdkey" data-key="${k}" aria-pressed="${on}">${v}册</button>`;
         }).join('') + `</div>`;
     }
-    return gradeBar + seg;
+    return '<div class="kd-filter">' + gradeBar + '<span class="kdf-sep" aria-hidden="true"></span>' + seg + '</div>';
   }
   function setKdGrade(g){
     const cur = kdGradeOf(kdCurrentKey());
@@ -16406,7 +16437,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const n = UNITS.filter(u => u.grade === '课外').length;
     return `<button type="button" class="kd-out-entry" data-act="kd-open-lib" aria-label="进入绘本与名著精读积累独立页">
       <span class="koe-ico">📖</span>
-      <span class="koe-body"><b>绘本与名著 · 精读积累</b><em>${n} 本可精读 · 好词好句 · 听读跟读</em></span>
+      <span class="koe-body"><b>绘本与名著 · 精读积累</b><em>${n} 本 · 好词好句 · 听读跟读</em></span>
       <span class="koe-go">直达 ›</span>
     </button>`;
   }
@@ -16418,17 +16449,20 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(typeof key === 'number'){
       const list = KDB[key] || [];
       return anchor + chips + kdOutEntryHtml() +
-        `<div class="kdhero jh"><span class="kdvol">${CN[key]}年级</span><h3>初中拓展 · 课外阅读</h3><p>以下为初中阶段拓展书目，具体版本与册次以当地教材为准，后续可按册校准。</p></div>` +
+        `<div class="kdhero jh"><div class="kdh-head"><span class="kdvol">${CN[key]}年级</span><h3>初中拓展 · 课外阅读</h3></div><p class="kdh-goal">以下为初中阶段拓展书目，具体版本与册次以当地教材为准，后续可按册校准。</p></div>` +
         list.map((b, i) => kdBookCard(b, i, b.v || '少年版', 'jh' + key + '|jh|' + i)).join('') +
-        `<p class="synctip">读完后，点书卡就能精读、听书和积累。</p>`;
+        `<p class="synctip">点任意书卡即可精读、听书并开始积累。</p>`;
     }
     const data = KD_BOOKS[key];
     if(!data) return anchor + chips + kdOutEntryHtml() + '<p class="synctip">该册书目正在整理中。</p>';
     return anchor + chips + kdOutEntryHtml() +
       `<div class="kdhero">
-        <span class="kdvol">${key}</span>
-        <h3>${data.theme}</h3>
-        <p>${data.goal}</p>
+        <div class="kdh-head">
+          <span class="kdvol">${key}</span>
+          <h3>${data.theme}</h3>
+          <button type="button" class="kdh-toggle" data-act="kd-method-toggle" aria-expanded="false">本册读法<span class="kdh-arrow">▾</span></button>
+        </div>
+        <p class="kdh-goal">${data.goal}</p>
         <div class="kdmethod"><b>本册读法</b><span>${data.method}</span></div>
       </div>
       <div class="kdsec"><span class="kdtag must">必读 · 教材推荐</span><b>${data.must.length} 本</b></div>
@@ -16437,6 +16471,16 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       ${data.optional.map((b, i) => kdBookCard(b, i, '选读', key + '|opt|' + i)).join('')}
       <p class="kdnote">“必读 / 选读”是教学建议分类：必读为教材“快乐读书吧”栏目直接推荐的核心书目，选读为同主题、同难度的拓展书目，并非教材官方标签。</p>
       <p class="synctip">点任意书卡即可精读、听书并开始积累；读完用「开始积累」把好词好句收进来。</p>`;
+  }
+
+  /* 单元介绍卡“本册读法”展开/收起：纯 DOM 切换，不整体 render，避免滚动位置跳动 */
+  function kdMethodToggle(btn){
+    var hero = btn.closest('.kdhero');
+    if(!hero) return;
+    var open = hero.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var ar = btn.querySelector('.kdh-arrow');
+    if(ar) ar.textContent = open ? '▴' : '▾';
   }
 
   function syncView(){
@@ -17508,6 +17552,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'booknext') nextBookChapter();
     /* v1.17.0 快乐读书吧：书卡打开 / 精读快捷入口 / 书单直达双模式 / 听书缓存管理 */
     else if(act === 'kd-open') kdOpen(btn.dataset.kid);
+    else if(act === 'kd-method-toggle') kdMethodToggle(btn);
     else if(act === 'kd-open-lib'){ state.screen = 'kdlib'; v111ForceTop(); navPush(); render(); }
     else if(act === 'kd-goto-out') scrollKdTo('outPanelAnchor');
     else if(act === 'kd-goto-list') scrollKdTo('kdListAnchor');
@@ -19721,10 +19766,8 @@ function genCardHtml(m){
   }else{
     collectBtn = '<button type="button" class="gc-btn primary locked" data-act="gen-collect" data-id="'+m.id+'" aria-disabled="true">🔒 跟读达标后收藏</button>';
   }
-  /* v1.18.0：每条素材都能先“听读”标准朗读（只播放、不写已读、不解锁收藏，防伪门槛不变）；
+  /* v1.19.0：通用积累不再提供“听读”按钮（孩子直接跟读评分即可）；
      note 是更细的手法/角度标签（如“比喻·秋景”“动作描写”），让孩子看清这条好在哪里。 */
-  var listening = v140.genSpeaking === m.id;
-  var listenBtn = '<button type="button" class="gc-listen'+(listening?' speaking':'')+'" data-act="gen-listen" data-id="'+m.id+'" aria-pressed="'+(listening?'true':'false')+'">'+(listening?'⏸ 停止听读':'🔊 听读')+'</button>';
   var noteHtml = m.note ? '<p class="gc-note">✦ '+esc(m.note)+'</p>' : '';
   return '<div class="gencard'+(read?' is-read':'')+'">'
     +'<div class="gc-top"><span class="gc-kind">'+esc(m.kind || '素材')+'</span>'
@@ -19732,7 +19775,6 @@ function genCardHtml(m){
     +'<span class="gc-grade">'+esc(gradeLabel(m.grade))+'</span>'+readBadge+'</div>'
     +'<p class="gc-text">'+esc(m.text)+'</p>'
     +noteHtml
-    +'<div class="gc-listen-row">'+listenBtn+'<span class="gcl-hint">先听标准朗读，再跟读评分</span></div>'
     +'<div class="gc-acts">'+speakBtn+collectBtn+'</div></div>';
 }
 /* v1.18.0：通用积累分页渲染——首屏只渲染 genLimit 张，底部“加载更多”，避免素材增多后一次渲染过多卡片拖慢低端机 */
@@ -19775,7 +19817,7 @@ function generalPanel(){
     + '<div class="sec"><h3>'+sceneTitle+gradeTitle+'</h3><b>'+countLabel+'</b></div>'
     + '<div class="genlist">'+(cards || emptyHtml)+'</div>'
     + doneBar
-    + '<p class="synctip">小提示：每条都可以先点「听读」听标准朗读，再跟读评分、收藏；每次精选 5 条以内，读熟再收，嚼得烂才用得出。</p>';
+    + '<p class="synctip">小提示：每条都可以点「🎤 跟读评分」大声读一遍，达标后就能收进素材本；每次精选 5 条以内，读熟再收，嚼得烂才用得出。</p>';
 }
 function v140RefreshGen(){
   try{
