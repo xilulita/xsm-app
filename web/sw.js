@@ -3,7 +3,7 @@
  *       图标/manifest 等静态资源 stale-while-revalidate（先出缓存、后台更新）。
  * 维护：改动 index.html 后，如想让离线缓存也彻底刷新，可把 VERSION 加一。
  */
-const VERSION = 'xm-v25';
+const VERSION = 'xm-v26';
 const CORE = [
   './index.html',
   './install.html',
