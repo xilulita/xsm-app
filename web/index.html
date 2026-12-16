@@ -39,7 +39,8 @@
 .pwa-sub{font-size:11.5px;color:#8C7F6C;margin-top:3px;line-height:1.4}
 .pwa-x{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:#F3EAD9;color:#8C7F6C;font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto;display:grid;place-items:center}
 .pwa-x:active{background:#EADFC9}
-.pwa-body{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:14px;font-size:13px;line-height:1.75;color:#4A4036}
+.pwa-body{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:14px;font-size:13px;line-height:1.75;color:#4A4036;scrollbar-width:none;-ms-overflow-style:none}
+.pwa-body::-webkit-scrollbar{width:0;height:0;display:none}
 .pwa-steps{display:flex;flex-direction:column;gap:10px}
 .pwa-step{display:flex;gap:11px;align-items:flex-start;background:#FBF5EA;border:1px solid #EBDEC8;border-radius:14px;padding:11px 12px}
 .pwa-step .n{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#E4705B;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
@@ -145,7 +146,10 @@ body.xm-native .pwa-install-note{display:none !important}
     #F4EFE5;
   padding:30px 24px 24px;border-radius:16px;box-sizing:border-box;
 }
-#xm-app *{box-sizing:border-box}
+#xm-app *{box-sizing:border-box;scrollbar-width:none !important;-ms-overflow-style:none !important}
+/* v1.15.0 全局隐藏滚动条但保留触摸/滚轮滚动：移动端靠滑动浏览，滚动条不占布局宽度，
+   内容在有无溢出时宽度恒定、始终相对屏幕居中，左右留白对称，不再因滚动条出现而左移。 */
+#xm-app *::-webkit-scrollbar{width:0 !important;height:0 !important;display:none !important;background:transparent}
 #xm-app .stage{display:flex;align-items:center;justify-content:center;gap:clamp(26px,5vw,64px);max-width:980px;margin:0 auto}
 #xm-app .panel{width:286px;flex:0 0 auto}
 #xm-app .eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;color:#9C8F7B;text-transform:uppercase}
@@ -170,9 +174,9 @@ body.xm-native .pwa-install-note{display:none !important}
   height:100%;display:flex;flex-direction:column;overflow:hidden;background-color:#FBF5EA;
   background-image:radial-gradient(#E9DDC7 1px,transparent 1px);background-size:16px 16px;background-position:2px 3px;
 }
-#xm-app .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 18px 12px;scrollbar-width:thin;scrollbar-color:#D6C7AD transparent}
-#xm-app .scroll::-webkit-scrollbar{width:5px}
-#xm-app .scroll::-webkit-scrollbar-thumb{background:rgba(140,120,95,.3);border-radius:99px}
+#xm-app .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:0 18px 12px;scrollbar-width:none;-ms-overflow-style:none}
+#xm-app .scroll::-webkit-scrollbar{width:0;height:0;display:none}
+#xm-app .scroll::-webkit-scrollbar-thumb{display:none}
 #xm-app .status{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px 0;font-size:10px;font-weight:700;letter-spacing:.1em;color:#5F5648}
 #xm-app .status .sig{display:flex;align-items:center;gap:3px}
 #xm-app .status .sig i{display:block;width:2px;background:currentColor;border-radius:1px;opacity:.7}
@@ -932,9 +936,9 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .ns-title{font-size:12.5px;font-weight:900;color:#9A5B2E}
 #xm-app .ns-x{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:#F3E8D4;color:#8A6A3E;font-size:13px;line-height:1;cursor:pointer}
 #xm-app .ns-x:active{transform:scale(.92)}
-#xm-app .ns-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px;scrollbar-width:thin;scrollbar-color:#D6C7AD transparent}
-#xm-app .ns-body::-webkit-scrollbar{width:5px}
-#xm-app .ns-body::-webkit-scrollbar-thumb{background:rgba(140,120,95,.3);border-radius:99px}
+#xm-app .ns-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:0;scrollbar-width:none;-ms-overflow-style:none}
+#xm-app .ns-body::-webkit-scrollbar{width:0;height:0;display:none}
+#xm-app .ns-body::-webkit-scrollbar-thumb{display:none}
 #xm-app .ns-quote{margin:0 0 8px;font-size:13px;line-height:1.75;font-weight:800;color:#A86A2C;background:#FBE7C8;border-radius:10px;padding:8px 11px}
 #xm-app .ns-note{margin:0;font-size:13.5px;line-height:1.95;color:#5E4A30}
 #xm-app .ns-foot{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding-top:9px;margin-top:6px;border-top:1px dashed #EBD9BE}
@@ -1025,9 +1029,9 @@ body.xm-native .pwa-install-note{display:none !important}
 #xm-app .rec-sheet-title .rst-ico svg{width:18px;height:18px}
 #xm-app .rec-sheet-title b{display:block;font-size:14px;font-weight:900;color:#3A342C;letter-spacing:.03em}
 #xm-app .rec-sheet-title span{display:block;font-size:9.5px;color:#A2937C;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#xm-app .rec-model{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#FBF6EC;border:1px solid #EFE2CA;border-radius:14px;padding:13px 15px;margin-bottom:10px;scrollbar-width:thin;scrollbar-color:#D6C7AD transparent}
-#xm-app .rec-model::-webkit-scrollbar{width:5px}
-#xm-app .rec-model::-webkit-scrollbar-thumb{background:rgba(140,120,95,.3);border-radius:99px}
+#xm-app .rec-model{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#FBF6EC;border:1px solid #EFE2CA;border-radius:14px;padding:13px 15px;margin-bottom:10px;scrollbar-width:none;-ms-overflow-style:none}
+#xm-app .rec-model::-webkit-scrollbar{width:0;height:0;display:none}
+#xm-app .rec-model::-webkit-scrollbar-thumb{display:none}
 #xm-app .rec-para{margin:0 0 10px;font-size:14.5px;line-height:2.05;color:#3A332A;letter-spacing:.01em}
 #xm-app .rec-para:last-child{margin-bottom:2px}
 #xm-app .rec-ctrl{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px}
@@ -1774,8 +1778,8 @@ body.eye-on::after{content:"";position:fixed;inset:0;z-index:99998;pointer-event
 #xm-app.dark .dark-toggle.on{background:#E8A45C;border-color:#E8A45C;color:#2A241C}
 /* 深色模式下原生控件与滚动条 */
 #xm-app.dark{color-scheme:dark}
-#xm-app.dark ::-webkit-scrollbar{width:8px;height:8px}
-#xm-app.dark ::-webkit-scrollbar-thumb{background:#4A3F30;border-radius:99px}
+#xm-app.dark ::-webkit-scrollbar{width:0;height:0;display:none}
+#xm-app.dark ::-webkit-scrollbar-thumb{display:none}
 #xm-app.dark ::-webkit-scrollbar-track{background:transparent}
 @media (prefers-color-scheme:dark){
   #xm-app.dark .screen,#xm-app.dark .scroll,#xm-app.dark .scr{background:#1E1A15}
@@ -2618,6 +2622,8 @@ body.xm-native #xm-app .panel{display:none!important}
 #xm-app .mine-grade{background:#F3E7CE;border-color:#DFC189;color:#7A5420}
 #xm-app .mine-title-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;padding:2.5px 8px;border-radius:99px;border:1px solid #E3B266;background:linear-gradient(135deg,#F8E3B8,#F0C87E);color:#8A5A24;font-family:inherit;font-size:10px;font-weight:900;line-height:1.3;cursor:pointer;white-space:nowrap;box-shadow:0 3px 8px -4px rgba(180,130,50,.8)}
 #xm-app .mine-title-badge:active{transform:scale(.95)}
+/* v1.15.0：Lv.0 起点徽章用柔和萌芽绿，与 Lv.1+ 的金色“已获得”徽章区分，既默认展示又不抢视觉 */
+#xm-app .mine-title-badge.is-lv0{border-color:#BFD3A6;background:linear-gradient(135deg,#EFF5E3,#DCE9CB);color:#5C7A3C;box-shadow:0 3px 8px -4px rgba(110,140,70,.55)}
 #xm-app .mine-edit{position:absolute;top:2px;right:7px;z-index:2;flex:0 0 auto;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;font-family:inherit;font-size:13px;line-height:1;background:#FFFDF7;border:1.5px solid #D9B98A;color:#9A6A2E;box-shadow:0 4px 10px -6px rgba(150,105,40,.8);cursor:pointer}
 #xm-app .mine-edit:active{transform:scale(.92)}
 @media (max-width:360px){
@@ -14907,9 +14913,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '<div class="ms-body"><b>' + streakMsg.t + '</b><span>' + streakMsg.s + '</span>' + msHtml
       + '<span class="ms-more">查看打卡成就与里程碑 ›</span></div>'
       + '</div>';
-    /* v1.14.0：移除贴纸册上方的“成长值等级卡”，成长体系统一从档案卡称号徽章进入（Lv.0 未打卡时不显示徽章，可从连续打卡卡进入成就页） */
-    /* 档案卡信息排：年龄在最左（设了生日才显示），年级、称号在右、称号最右；任一未设置/未获得则不渲染对应胶囊，整排为空时不占位 */
-    var hasMeta = (age != null) || !!grade || (lv.lv >= 1);
+    /* v1.15.0：Lv.0 起点称号「小萌芽」也默认显示在档案卡（淡绿起点徽章，点击进成长体系）；年龄在最左，年级、称号在右、称号最右 */
+    /* 档案卡信息排：年龄在最左（设了生日才显示），年级、称号在右、称号最右；称号徽章始终显示（含 Lv.0），年龄/年级未设置则不渲染对应胶囊 */
+    var hasMeta = (age != null) || !!grade || (lv.lv >= 0);
     var metaHtml = '';
     if(hasMeta){
       if(age != null){
@@ -14919,8 +14925,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       if(grade){
         metaHtml += '<button type="button" class="mine-grade" data-act="profile-open" title="设置我的年级">' + esc(grade) + '</button>';
       }
-      if(lv.lv >= 1){
-        metaHtml += '<button type="button" class="mine-title-badge" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">' + (lv.icon || '🏅') + ' ' + esc(lv.title) + ' · Lv.' + lv.lv + '</button>';
+      if(lv.lv >= 0){
+        metaHtml += '<button type="button" class="mine-title-badge' + (lv.lv === 0 ? ' is-lv0' : '') + '" data-act="go" data-screen="growth" data-tab="level" title="查看等级称号体系">' + (lv.icon || '🏅') + ' ' + esc(lv.title) + ' · Lv.' + lv.lv + '</button>';
       }
     }
     return '<div class="scr">'
@@ -15059,7 +15065,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       : streak >= 7 ? '连续打卡 ' + streak + ' 天，坚持一周以上啦，继续保持！'
       : streak >= 1 ? '已经连续打卡 ' + streak + ' 天啦，明天再来读一篇、摘几句吧～'
       : (nCheck > 0 ? '今天还没打卡，现在开始也不晚，小书苗陪你重新出发 💪' : '今天就是第一天，迈出第一步吧 🌱');
-    /* v1.14.0：等级称号统一走 V114_LEVELS（含 Lv.0 萌芽，共 12 级），与档案卡/成长值计算共用一套 */
+    /* v1.15.0：等级称号统一走 V114_LEVELS（Lv.0 萌芽 + Lv.1 小书苗 … Lv.12 语文小状元，共 13 级），与档案卡/成长值计算共用一套 */
     var LEVELS = V114_LEVELS;
     var maxLv = V114_LEVELS[V114_LEVELS.length - 1].lv;
     var levelPanel = '<div class="gpanel"><div class="glist">' + LEVELS.map(function(L){
@@ -15069,8 +15075,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       var stateTxt = cur ? '<em class="gl-now">当前称号</em>'
         : (L.lv === 0 ? '<em class="gl-lock">起点</em>'
         : (got ? '<em class="gl-done">已获得</em>' : '<em class="gl-lock">未解锁</em>'));
-      var needTxt = L.lv === 0 ? '还没开始积累 · 完成第一次打卡即可获得「小书童」'
-        : (L.lv === 1 ? '累计 ' + L.min + ' 成长值 · 打卡即可获得'
+      var needTxt = L.lv === 0 ? '起点称号 · 攒到 ' + V114_LEVELS[1].min + ' 成长值获得「' + V114_LEVELS[1].title + '」'
+        : (L.lv === 1 ? '累计 ' + L.min + ' 成长值 · 第一个正式称号'
         : (L.lv === maxLv ? '累计 ' + L.min + ' 成长值 · 最高称号' : '累计 ' + L.min + ' 成长值'));
       return '<div class="' + cls + '">'
         + '<span class="gl-icon">' + L.icon + '</span>'
@@ -15080,7 +15086,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     }).join('') + '</div>'
       + '<div class="growth-rule"><h4>成长值怎么获得？</h4>'
       + '<p>每次完成一次打卡积累（盖章）都会获得成长值：基础 10 分，每积累 10 个字加 1 分，每个好词加 2 分、每处好句加 3 分；当天第一次打卡还会额外奖励 20 分。读得越认真、摘得越多，成长值越高。</p>'
-      + '<p>前期升级比较快，打卡一两次就能拿到「小书童」；越往后称号越高级，需要的成长值也越多，坚持每天读一点、摘几句，才能一步步升到「语文小状元」。听读、跟读和朗读录音都会记在「我的 · 朗读小脚印」里。</p></div></div>';
+      + '<p>刚开始攒到 ' + V114_LEVELS[1].min + ' 分就能拿到「' + V114_LEVELS[1].title + '」，再坚持积累、攒到 ' + V114_LEVELS[2].min + ' 分就能升到「' + V114_LEVELS[2].title + '」；越往后称号越高级，每一级需要的成长值也越多，坚持每天读一点、摘几句，才能一步步升到「语文小状元」。听读、跟读和朗读录音都会记在「我的 · 朗读小脚印」里。</p></div></div>';
     var milestonePanel = '<div class="gpanel">'
       + '<div class="gstreak-now"><span class="gsn-fire">🔥</span><div><b>已连续打卡 ' + streak + ' 天</b><span>' + streakWord + '</span></div></div>'
       + '<div class="gmilestones">' + v112Milestones().map(function(M){
@@ -15099,7 +15105,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       + '<p>「连续打卡」是从今天往前连续打卡的天数，断签后会重新计算；「累计打卡」是你一共打卡的天数，只增不减，上面的里程碑按累计天数点亮，断签也不会收回已经获得的成就。</p>'
       + '<p>每天完成一次打卡积累（听读或朗读训练 + 挑好词好句 + 盖章）就算打卡成功；一天可以多次积累，每次盖章都有成长值。</p></div></div>';
     var nextText = lvMax ? ('已达最高称号「' + lv.title + '」，你就是语文小状元啦 🏆')
-      : (lv.lv === 0 ? '完成第一次打卡，就能获得「小书童」称号'
+      : (lv.lv === 0 ? '完成第一次打卡、攒到 ' + V114_LEVELS[1].min + ' 分，就能获得「' + V114_LEVELS[1].title + '」称号'
       : ('再得 ' + (lv.need - lv.into) + ' 分升级「' + (lv.next ? lv.next.title : '下一级') + '」'));
     return '<div class="scr">'
       + status()
@@ -18811,22 +18817,25 @@ function v140StampGain(chars, wordsN, picksN, first){
   if(first) g += 20; /* 当天第一次打卡额外奖励 */
   return g;
 }
-/* v1.14.0 称号体系：新增 Lv.0「小萌芽」（0 经验/未打卡，档案卡不显示徽章，打卡即得 Lv.1 小书童）；
-   前期升级快、后期级差明显拉大，重在长期坚持；称号由 6 个扩充到 12 个。
+/* v1.15.0 称号体系（按真机反馈调整）：
+   ① Lv.0「小萌芽」为起点，档案卡也默认显示它的徽章；
+   ② 称号整体后推一位：新增 Lv.1「小书苗」（与 App 同名的第一个正式称号），原小书童及之后依次后移到 Lv.2~Lv.12，共 13 级；
+   ③ 经验间隔拉大、前期不再升级过快：0→1 需 60 分，1→2 再需约 140 分（累计 200），之后每级增量平滑递增，越往后越需要长期坚持。
    min 为达到该等级所需的累计成长值（阈值表，非每级增量）。 */
 var V114_LEVELS = [
   {lv:0,  title:'小萌芽',     min:0,    icon:'🌱', desc:'一颗小萌芽刚冒头，等着第一次打卡来浇灌'},
-  {lv:1,  title:'小书童',     min:10,   icon:'📖', desc:'刚踏上积累之路，每天读一点、摘几句，慢慢长成小书苗'},
-  {lv:2,  title:'小书迷',     min:80,   icon:'🔖', desc:'开始迷上阅读，好词好句越攒越多'},
-  {lv:3,  title:'小书虫',     min:200,  icon:'🐛', desc:'手不释卷，像小书虫啃叶子一样认真读书'},
-  {lv:4,  title:'小书客',     min:400,  icon:'📚', desc:'读书成了习惯，走到哪儿都想带上一本书'},
-  {lv:5,  title:'小书家',     min:700,  icon:'✍️', desc:'能把读到的好写法，用到自己的作文里'},
-  {lv:6,  title:'小书博士',   min:1100, icon:'🎓', desc:'博览群书、积累丰厚，说起话来出口成章'},
-  {lv:7,  title:'小学士',     min:1600, icon:'🎒', desc:'日积月累，肚子里的好词好句越来越多'},
-  {lv:8,  title:'语文小达人', min:2300, icon:'👑', desc:'语文功底扎实，是班里人人夸奖的小榜样'},
-  {lv:9,  title:'小作家',     min:3200, icon:'🖋️', desc:'能把积累的素材写成生动的文章，笔下生花'},
-  {lv:10, title:'小诗人',     min:4500, icon:'🌸', desc:'熟读成诵，能写出有画面、有感情的小诗'},
-  {lv:11, title:'语文小状元', min:6200, icon:'🏆', desc:'长期坚持的积累达人，语文素养全面开花'}
+  {lv:1,  title:'小书苗',     min:60,   icon:'🌿', desc:'刚踏上积累之路，像一棵嫩苗，每天读一点、摘几句，慢慢长大'},
+  {lv:2,  title:'小书童',     min:200,  icon:'📖', desc:'正式成为小书童，开始每天和好书作伴，好词好句越攒越多'},
+  {lv:3,  title:'小书迷',     min:380,  icon:'🔖', desc:'开始迷上阅读，好词好句越攒越多'},
+  {lv:4,  title:'小书虫',     min:620,  icon:'🐛', desc:'手不释卷，像小书虫啃叶子一样认真读书'},
+  {lv:5,  title:'小书客',     min:920,  icon:'📚', desc:'读书成了习惯，走到哪儿都想带上一本书'},
+  {lv:6,  title:'小书家',     min:1300, icon:'✍️', desc:'能把读到的好写法，用到自己的作文里'},
+  {lv:7,  title:'小书博士',   min:1780, icon:'🎓', desc:'博览群书、积累丰厚，说起话来出口成章'},
+  {lv:8,  title:'小学士',     min:2380, icon:'🎒', desc:'日积月累，肚子里的好词好句越来越多'},
+  {lv:9,  title:'语文小达人', min:3120, icon:'👑', desc:'语文功底扎实，是班里人人夸奖的小榜样'},
+  {lv:10, title:'小作家',     min:4020, icon:'🖋️', desc:'能把积累的素材写成生动的文章，笔下生花'},
+  {lv:11, title:'小诗人',     min:5100, icon:'🌸', desc:'熟读成诵，能写出有画面、有感情的小诗'},
+  {lv:12, title:'语文小状元', min:6400, icon:'🏆', desc:'长期坚持的积累达人，语文素养全面开花'}
 ];
 function v140Level(points){
   var p = Math.max(0, Number(points) || 0);
@@ -20341,7 +20350,7 @@ try{
     window.__xm.PROFILE_GRADES = PROFILE_GRADES;
     window.__xm.v140OpenProfile = v140OpenProfile;
     window.__xm.v140SaveProfile = v140SaveProfile;
-    /* v1.14.0 验收钩子：12级称号表 / 课外阅读开书 / 层级导航（仅 ?test=1） */
+    /* v1.15.0 验收钩子：13级称号表（Lv0小萌芽~Lv12语文小状元）/ 课外阅读开书 / 层级导航（仅 ?test=1） */
     window.__xm.V114_LEVELS = V114_LEVELS;
     window.__xm.openBook = openBook;
     window.__xm.openChapter = openChapter;
