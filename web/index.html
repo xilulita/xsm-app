@@ -1704,6 +1704,22 @@ body.eye-on::after{content:"";position:fixed;inset:0;z-index:99998;pointer-event
 #xm-app .gencard .gc-btn.speech{flex:0 0 42%;background:#FDEEE9;border:1.5px solid #F0C4B8;color:#C4573F;font-weight:900}
 #xm-app .gencard .gc-btn.speech.done{background:#EAF3E2;border-color:#C9DDB0;color:#46602F}
 #xm-app .gencard .gc-btn[data-act="gen-collect"]{flex:1 1 0}
+/* v1.18.0 通用积累：细分手法标签 + 听读按钮 + 分页加载更多 */
+#xm-app .gencard .gc-note{margin:5px 0 0;font-size:11px;font-weight:800;color:#B07A4E;letter-spacing:.02em}
+#xm-app .gencard .gc-listen-row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+#xm-app .gencard .gc-listen{flex:0 0 auto;height:28px;padding:0 14px;border-radius:999px;border:1.5px solid #EFC9A8;background:#FDF1E6;color:#C46A3A;font-size:11.5px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit}
+#xm-app .gencard .gc-listen:active{transform:scale(.96)}
+#xm-app .gencard .gc-listen.speaking{background:#E4705B;border-color:#E4705B;color:#fff}
+#xm-app .gencard .gcl-hint{font-size:10.5px;color:#B3A48C;font-weight:700}
+#xm-app .gen-more{width:100%;height:42px;border-radius:12px;border:1.5px dashed #D8C39A;background:#FFFBF3;color:#9A7B46;font-size:13px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:2px}
+#xm-app .gen-more:active{transform:scale(.98)}
+#xm-app.dark .gencard .gc-note{color:#D8A878}
+#xm-app.dark .gencard .gc-listen{background:#3A2A1E;border-color:#6E4E30;color:#F0B48A}
+#xm-app.dark .gencard .gc-listen.speaking{background:#A84A38;border-color:#A84A38;color:#fff}
+#xm-app.dark .gencard .gcl-hint{color:#9C8E78}
+#xm-app.dark .gen-more{background:#2C261E;border-color:#5A4A30;color:#D8C39A}
+#xm-app .kdlib-hero{margin-bottom:12px}
+#xm-app .kdlib-list .book:last-child{margin-bottom:0}
 
 /* —— 跟读评分弹窗：时长依据 / 达标与未达标 / 解锁提示 —— */
 #xm-app .sp-score.pass{background:linear-gradient(160deg,#EAF3E2,#FDF6EC);border-color:#C9DDB0}
@@ -14058,6 +14074,205 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     {id:'or20', kind:'好句', scene:'oral', note:'自信表达', text:'声音不必最大，但要清楚；语速不必最快，但要从容。看着听众的眼睛，你就把话说进了别人心里。', src:'口才晨读·表达技巧', grade:'high', date:'12/13'}
   ];
 
+  /* ============================================================
+     v1.18.0 通用积累大扩充 GEN_EXTRA_LIB
+     定位：给孩子“多读、多积累”的原料库。每条以 35–75 字的完整句/段为主（少量 80–100 字精彩好段），
+     覆盖 12 个场景（日常/发言/口才/写景/写人/写事/状物/应用/抒情/想象/传统文化）与全部形态
+     （好句/好段/修辞/成语/古诗/名言/开头/结尾/过渡/模板），并在 note 里标注更细的写法/手法。
+     全部为适合小学生的原创改写或公版经典，零错别字、标点规范，可直接听读、跟读、收藏。
+     ============================================================ */
+  const GEN_EXTRA_LIB = [
+    /* —— 写景：四季 / 天气 / 晨昏 / 山川 / 校园（比喻、拟人、好段、开头结尾） —— */
+    {id:'gx1', kind:'修辞', scene:'scene', note:'比喻·春风', text:'春风像一位温柔的裁缝，悄悄剪开冰封的河面，又把嫩绿的丝线，一针一针缝上光秃秃的柳枝。', src:'通用积累·写景·春', grade:'mid', date:'12/16'},
+    {id:'gx2', kind:'好句', scene:'scene', note:'拟人·春草桃花', text:'小草从泥土里探出尖尖的脑袋，东张西望；桃花涨红了脸，挤在枝头，抢着向路过的风问好。', src:'通用积累·写景·春', grade:'mid', date:'12/16'},
+    {id:'gx3', kind:'好段', scene:'scene', note:'比喻·春雨', text:'春雨细得像绣花针，密得像牛毛，落在屋顶上沙沙作响，落在荷叶上滚成晶莹的小水珠，整个世界都被洗得发亮。', src:'通用积累·写景·春雨', grade:'mid', date:'12/16'},
+    {id:'gx4', kind:'好段', scene:'scene', note:'场面·荷塘', text:'夏天的池塘是一幅会动的画：荷叶挨挨挤挤，像一把把撑开的绿伞；粉红的荷花从叶间冒出来，有的全开了，有的还是鼓鼓的花苞。', src:'通用积累·写景·夏', grade:'mid', date:'12/16'},
+    {id:'gx5', kind:'好段', scene:'scene', note:'场面·雷雨', text:'乌云像打翻的墨汁铺满天空，豆大的雨点噼里啪啦砸下来，闪电撕开夜幕，雷声轰隆隆滚过屋顶，吓得小狗钻进了桌底。', src:'通用积累·写景·雷雨', grade:'high', date:'12/16'},
+    {id:'gx6', kind:'好段', scene:'scene', note:'比喻·秋叶', text:'秋风一吹，金黄的银杏叶、火红的枫叶纷纷离开枝头，像一只只蝴蝶在空中打转，最后轻轻落在小路两旁，给大地铺上厚厚的地毯。', src:'通用积累·写景·秋', grade:'mid', date:'12/16'},
+    {id:'gx7', kind:'好句', scene:'scene', note:'比喻·果园', text:'果园里热闹极了：苹果涨红了脸，梨子挂满金黄的灯笼，一串串葡萄像紫色的玛瑙，在阳光下闪着亮晶晶的光。', src:'通用积累·写景·秋', grade:'mid', date:'12/16'},
+    {id:'gx8', kind:'好段', scene:'scene', note:'场面·雪景', text:'大雪下了一整夜。早晨推开门，房子白了，大树白了，连门前的小路也盖上了厚厚的棉被，整个世界静悄悄的，只有雪花还在轻轻飘落。', src:'通用积累·写景·冬', grade:'mid', date:'12/16'},
+    {id:'gx9', kind:'好句', scene:'scene', note:'托物言志·梅花', text:'墙角的梅花开了，红红的花瓣顶着白雪，像一团团燃烧的小火苗。天气越冷，它开得越精神，还把淡淡的清香送进人们的鼻子里。', src:'通用积累·写景·冬', grade:'high', date:'12/16'},
+    {id:'gx10', kind:'好段', scene:'scene', note:'顺序·日出', text:'天边先是泛起鱼肚白，接着染上一层淡淡的粉红。不一会儿，太阳像个害羞的孩子，从云层里探出半张红脸，把金色的光芒洒向大地。', src:'通用积累·写景·日出', grade:'high', date:'12/16'},
+    {id:'gx11', kind:'修辞', scene:'scene', note:'比喻·晚霞', text:'傍晚的天空像被打翻的颜料盘，橘红、玫红、金黄搅在一起，云朵变成了奔腾的骏马、温顺的绵羊，看得人舍不得移开眼睛。', src:'通用积累·写景·晚霞', grade:'mid', date:'12/16'},
+    {id:'gx12', kind:'好句', scene:'scene', note:'比喻·星空', text:'夏天的夜晚，星星像撒在黑丝绒上的碎钻石，一闪一闪地眨着眼睛。银河横在天边，仿佛一条闪着银光的大河，静静流过深蓝色的夜空。', src:'通用积累·写景·星空', grade:'mid', date:'12/16'},
+    {id:'gx13', kind:'好段', scene:'scene', note:'比喻·远山', text:'远处的青山一座连着一座，像沉睡的巨龙；山间飘着薄薄的白雾，给山峰蒙上一层轻纱。站在山顶往下看，房子和田野都变成了小小的积木。', src:'通用积累·写景·山', grade:'high', date:'12/16'},
+    {id:'gx14', kind:'好句', scene:'scene', note:'拟人·小溪', text:'一条清澈的小溪从山涧跑下来，叮咚叮咚唱着歌。溪水清得能看见水底圆圆的鹅卵石，几条小鱼摆着尾巴，在石缝间快活地捉迷藏。', src:'通用积累·写景·水', grade:'mid', date:'12/16'},
+    {id:'gx15', kind:'好段', scene:'scene', note:'比喻·大海', text:'大海是个爱发脾气的孩子。平静时，它像一面巨大的蓝镜子，映着白云和海鸥；起风时，它又掀起一排排雪白的浪花，轰隆隆地扑向沙滩。', src:'通用积累·写景·海', grade:'high', date:'12/16'},
+    {id:'gx16', kind:'好段', scene:'scene', note:'场面·校园', text:'操场边的老槐树撑开一把大绿伞，我们在树下跳绳、踢毽子、追着跑。阳光穿过树叶，在地上洒下碎金子似的光斑，连风里都带着笑声。', src:'通用积累·写景·校园', grade:'mid', date:'12/16'},
+    {id:'gx17', kind:'好句', scene:'scene', note:'比喻·花坛', text:'教学楼前的花坛像个五彩的调色盘，月季红得像火，牵牛紫得像霞，太阳花金灿灿地仰着小脸，连蜜蜂都被吸引过来，在花丛中忙个不停。', src:'通用积累·写景·校园', grade:'mid', date:'12/16'},
+    {id:'gx18', kind:'好句', scene:'scene', note:'细节·雨后', text:'雨停了，空气里满是泥土和青草的清香。树叶被洗得油亮，叶尖挂着晶莹的水珠，一只蜗牛背着小房子，慢慢爬上了湿漉漉的墙角。', src:'通用积累·写景·雨后', grade:'low', date:'12/16'},
+    {id:'gx19', kind:'修辞', scene:'scene', note:'拟人·风', text:'风是个调皮的小画家，它吹过稻田，稻子翻起金色的波浪；吹过风铃，铃铛叮当作响；吹过我的书页，还偷偷翻到了下一页。', src:'通用积累·写景·风', grade:'mid', date:'12/16'},
+    {id:'gx20', kind:'好句', scene:'scene', note:'比喻·云', text:'天上的云真是个魔术师，一会儿变成软绵绵的棉花糖，一会儿变成奔跑的小白羊，一会儿又变成一座高高的雪山，看得我入了迷。', src:'通用积累·写景·云', grade:'low', date:'12/16'},
+    {id:'gx21', kind:'好段', scene:'scene', note:'比喻·雾', text:'清晨，大雾像一层薄薄的白纱，把整个村庄轻轻罩住。远处的房子和树都模糊了，只剩下淡淡的影子，连平时吵闹的小鸟，也放轻了声音。', src:'通用积累·写景·雾', grade:'mid', date:'12/16'},
+    {id:'gx22', kind:'好句', scene:'scene', note:'比喻·露珠', text:'深秋的早晨，草叶上挂满了亮晶晶的露珠，像一颗颗圆润的珍珠。太阳一出来，它们就躲进泥土里，只留下一片湿润的、清新的气息。', src:'通用积累·写景·露', grade:'mid', date:'12/16'},
+    {id:'gx23', kind:'好段', scene:'scene', note:'场面·丰收', text:'秋天的田野像铺了一地金子，稻子沉甸甸地弯下腰，高粱举起红红的火把，农民伯伯开着收割机，把丰收的喜悦装进一袋袋粮食里。', src:'通用积累·写景·田园', grade:'high', date:'12/16'},
+    {id:'gx24', kind:'修辞', scene:'scene', note:'拟人·月亮', text:'月亮像一位温柔的妈妈，把银色的月光轻轻洒在院子里。它一会儿躲进云里，一会儿又探出头来，陪着我和奶奶在桂花树下乘凉。', src:'通用积累·写景·月', grade:'mid', date:'12/16'},
+    {id:'gx25', kind:'开头', scene:'scene', note:'开头·四季比喻', text:'如果说四季是一本厚厚的书，那么春天是封面，夏天是插图，秋天是最精彩的章节，冬天则是那枚安静的书签，藏着一整年的故事。', src:'通用积累·写景·开头', grade:'high', date:'12/16'},
+    {id:'gx26', kind:'结尾', scene:'scene', note:'结尾·写景抒情模板', text:'我爱这____的____，更爱它藏在一草一木里的温柔。只要用心去看、去听，平凡的风景里，也藏着说不完的美好。', src:'通用积累·写景·结尾', grade:'mid', date:'12/16'},
+    /* —— 写人：外貌 / 动作 / 语言 / 神态 / 心理 / 品质 / 亲情 / 师生 —— */
+    {id:'gx27', kind:'好段', scene:'person', note:'外貌·爷爷', text:'爷爷的头发花白，像落了一层霜；脸上爬满深深的皱纹，一笑起来，眼角的皱纹就挤成了一朵花。他的手掌又粗又大，布满硬硬的老茧。', src:'通用积累·写人·外貌', grade:'mid', date:'12/16'},
+    {id:'gx28', kind:'好段', scene:'person', note:'外貌·妈妈', text:'妈妈有一头乌黑的长发，常常扎成一个利落的马尾；她的眼睛弯弯的，像两弯月牙，笑起来的时候，连眼角都带着温柔的光。', src:'通用积累·写人·外貌', grade:'mid', date:'12/16'},
+    {id:'gx29', kind:'好句', scene:'person', note:'动作·做饭', text:'妈妈系上围裙，先把青菜放进热油里，铲子飞快地翻动，油星子噼啪作响。不一会儿，一盘绿油油的青菜就端上了桌，香气直往鼻子里钻。', src:'通用积累·写人·动作', grade:'mid', date:'12/16'},
+    {id:'gx30', kind:'好段', scene:'person', note:'动作·修车', text:'爷爷蹲在地上，眯着眼睛，先用扳手拧紧螺丝，又用抹布把链条擦得发亮。他的手虽然沾满油污，动作却又稳又准，不一会儿，自行车就修好了。', src:'通用积累·写人·动作', grade:'high', date:'12/16'},
+    {id:'gx31', kind:'好句', scene:'person', note:'语言·鼓励', text:'老师弯下腰，看着我的眼睛，轻声说：“一次考不好不算什么，重要的是知道错在哪儿。来，老师陪你一道一道把它弄明白。”', src:'通用积累·写人·语言', grade:'mid', date:'12/16'},
+    {id:'gx32', kind:'好段', scene:'person', note:'神态·获奖', text:'听到自己的名字，他愣了一下，随即眼睛一下子亮起来，脸颊涨得通红，嘴角忍不住往上扬。他快步走上讲台，双手接过奖状，深深鞠了一躬。', src:'通用积累·写人·神态', grade:'high', date:'12/16'},
+    {id:'gx33', kind:'好句', scene:'person', note:'神态·着急', text:'奶奶站在校门口，踮着脚往人群里张望，眉头皱成了一个疙瘩。看到我出来，她紧锁的眉头一下子舒展开，脸上的皱纹都笑开了。', src:'通用积累·写人·神态', grade:'mid', date:'12/16'},
+    {id:'gx34', kind:'好段', scene:'person', note:'心理·紧张', text:'马上就要轮到我上台了，我的心像揣了一只乱撞的小兔子，怦怦跳得厉害。手心全是汗，连握话筒的手都微微发抖，脑子里背熟的台词也忘了一半。', src:'通用积累·写人·心理', grade:'high', date:'12/16'},
+    {id:'gx35', kind:'好句', scene:'person', note:'心理·愧疚', text:'看着奶奶为我忙碌的背影，我的脸一下子热了。我想起自己刚才不耐烦的语气，心里像被什么堵住了，又酸又涩，真后悔没有好好跟她说话。', src:'通用积累·写人·心理', grade:'high', date:'12/16'},
+    {id:'gx36', kind:'好段', scene:'person', note:'品质·热心', text:'班里的小明是个热心肠。同学忘带文具，他总是第一个递过去；值日时，他抢着倒垃圾、擦黑板。谁有困难，他都愿意伸出手帮一把。', src:'通用积累·写人·品质', grade:'mid', date:'12/16'},
+    {id:'gx37', kind:'好句', scene:'person', note:'品质·坚持', text:'他每天天不亮就起床练跑步，不管刮风下雨都不缺席。汗水把衣服浸得湿透，他却抹一把脸继续向前，终于在校运会上拿到了第一名。', src:'通用积累·写人·品质', grade:'high', date:'12/16'},
+    {id:'gx38', kind:'好段', scene:'person', note:'亲情·深夜送药', text:'半夜里我发起高烧，妈妈急得满头是汗。她背起我就往医院跑，路灯把她的影子拉得很长。趴在妈妈温暖的背上，我听见她急促的心跳。', src:'通用积累·写人·亲情', grade:'high', date:'12/16'},
+    {id:'gx39', kind:'好句', scene:'person', note:'亲情·外婆的手', text:'外婆的手粗糙又温暖，她用这双手给我织毛衣、包粽子，也用这双手轻轻抚摸我的头。每当我握住它，就觉得心里特别踏实、特别暖。', src:'通用积累·写人·亲情', grade:'mid', date:'12/16'},
+    {id:'gx40', kind:'好段', scene:'person', note:'师生·补课', text:'放学后，老师把我叫到办公室，一道题一道题地讲给我听。窗外的天渐渐黑了，她却顾不上喝一口水，直到我完全听懂，才笑着送我出门。', src:'通用积累·写人·师生', grade:'mid', date:'12/16'},
+    {id:'gx41', kind:'好段', scene:'person', note:'写人开头·我的同桌', text:'在我的同桌里，最让我难忘的是小宇。他圆圆的脸蛋上嵌着一双水汪汪的大眼睛，一笑就露出两颗小虎牙，看起来特别机灵、特别可爱。', src:'通用积累·写人·开头', grade:'mid', date:'12/16'},
+    {id:'gx42', kind:'好句', scene:'person', note:'外貌·清洁工', text:'清洁工阿姨穿着橙色的工作服，戴着一顶草帽，脸被太阳晒得黝黑。她弯着腰，一下一下认真地扫着马路，豆大的汗珠顺着脸颊往下淌。', src:'通用积累·写人·外貌', grade:'mid', date:'12/16'},
+    {id:'gx43', kind:'好段', scene:'person', note:'动作·包饺子', text:'奶奶擀饺子皮的动作又快又稳，小擀面杖在她手里转得像个小陀螺。我学着她的样子放馅、捏边，包出的饺子歪歪扭扭，逗得大家哈哈大笑。', src:'通用积累·写人·动作', grade:'low', date:'12/16'},
+    {id:'gx44', kind:'好句', scene:'person', note:'语言·安慰', text:'好朋友拍拍我的肩膀，笑着说：“没关系，失败是成功之母。咱们一起把错题弄懂，下次一定能考好，我相信你！”听了这话，我心里暖和多了。', src:'通用积累·写人·语言', grade:'mid', date:'12/16'},
+    {id:'gx45', kind:'好段', scene:'person', note:'神态·专注', text:'他看书的时候特别专注，眉头微微皱着，眼睛一眨不眨地盯着书页，连我走到他身边都没有察觉。偶尔看到精彩处，他还会忍不住轻轻笑出声。', src:'通用积累·写人·神态', grade:'mid', date:'12/16'},
+    {id:'gx46', kind:'好句', scene:'person', note:'心理·期待', text:'我攥着那张电影票，心里像揣着一团甜甜的棉花糖，连走路都想蹦起来。我不停地看手表，只盼着时间快点走，好早点见到久违的好朋友。', src:'通用积累·写人·心理', grade:'mid', date:'12/16'},
+    {id:'gx47', kind:'好段', scene:'person', note:'品质·诚实', text:'不小心打碎了花瓶，我心里七上八下。犹豫了很久，我还是鼓起勇气向妈妈承认了错误。妈妈没有责怪我，反而摸着我的头说，诚实比花瓶更珍贵。', src:'通用积累·写人·品质', grade:'high', date:'12/16'},
+    {id:'gx48', kind:'好句', scene:'person', note:'品质·勤劳', text:'天还没亮，爷爷就扛着锄头下地了。他弯着腰，把秧苗一棵一棵稳稳插进田里，额头上的汗珠子摔成八瓣，也不肯直起腰歇一歇。', src:'通用积累·写人·品质', grade:'mid', date:'12/16'},
+    {id:'gx49', kind:'好段', scene:'person', note:'亲情·爸爸的肩膀', text:'小时候，我总爱骑在爸爸的肩膀上，伸手去够树上的果子。爸爸的肩膀又宽又稳，像一座小小的山，托着我，也托着我整个快乐的童年。', src:'通用积累·写人·亲情', grade:'high', date:'12/16'},
+    {id:'gx50', kind:'好句', scene:'person', note:'亲情·妈妈的唠叨', text:'“多穿点，别着凉；慢点跑，别摔着。”妈妈的唠叨每天都在耳边响起。以前我嫌她烦，如今才明白，那些唠叨里，全是她藏不住的爱。', src:'通用积累·写人·亲情', grade:'high', date:'12/16'},
+    {id:'gx51', kind:'好段', scene:'person', note:'陌生人·雨中相助', text:'放学路上突然下起大雨，我正发愁，一位陌生的叔叔把伞倾向我这边，自己的半边肩膀都淋湿了。他笑着说：“小朋友，快回家吧，别感冒了。”', src:'通用积累·写人·陌生人', grade:'mid', date:'12/16'},
+    {id:'gx52', kind:'好句', scene:'person', note:'写人结尾·品质', text:'这就是我的____，他没有做过什么惊天动地的大事，却用一件件平凡的小事，让我明白了什么是善良、勇敢和坚持。', src:'通用积累·写人·结尾模板', grade:'high', date:'12/16'},
+    {id:'gx53', kind:'开头', scene:'person', note:'开头·人物印象', text:'在我成长的路上，有许多让我难忘的人。他们像夜空中的星星，虽然普通，却在我心里闪着温柔的光，其中最亮的一颗，就是我的____。', src:'通用积累·写人·开头', grade:'high', date:'12/16'},
+    {id:'gx54', kind:'好段', scene:'person', note:'外貌·小妹妹', text:'我的小妹妹刚满三岁，脸蛋圆嘟嘟的，像个红苹果；一双大眼睛又黑又亮，像两颗浸在水里的黑葡萄，一笑就露出两颗刚长出来的小门牙。', src:'通用积累·写人·外貌', grade:'low', date:'12/16'},
+    {id:'gx55', kind:'好句', scene:'person', note:'动作·拔河', text:'拔河比赛开始了，同学们一个个身子向后仰，双手紧紧攥住绳子，脚蹬着地，脸憋得通红。大家一齐喊着“一二、一二”，绳子中间的红绸慢慢移了过来。', src:'通用积累·写人·动作场面', grade:'high', date:'12/16'},
+    {id:'gx56', kind:'好段', scene:'person', note:'语言·老师的话', text:'老师在作文本上写下一行红字：“你的观察真细致，把小猫的动作写活了。继续加油，你一定能写出更棒的文章！”我捧着本子，心里甜了整整一天。', src:'通用积累·写人·语言', grade:'mid', date:'12/16'},
+    {id:'gx57', kind:'好句', scene:'person', note:'神态·失望', text:'听到比赛落选的消息，他脸上的笑容一点点消失了，眼睛里的光也暗了下去。他低着头，双手不停地搓着衣角，半天没有说话。', src:'通用积累·写人·神态', grade:'high', date:'12/16'},
+    {id:'gx58', kind:'好段', scene:'person', note:'心理·后悔', text:'我真后悔当初没有认真复习。看着试卷上刺眼的红叉，我的鼻子酸酸的，眼泪在眼眶里直打转。我暗暗下定决心，下次一定要踏踏实实，不再偷懒。', src:'通用积累·写人·心理', grade:'high', date:'12/16'},
+    /* —— 写事：校园 / 家庭 / 劳动 / 比赛 / 场面 / 心理 / 成长 / 开头结尾 —— */
+    {id:'gx59', kind:'开头', scene:'event', note:'开头·难忘的事', text:'在我记忆的沙滩上，有许多贝壳，它们有的闪亮，有的暗淡。其中最亮的那一枚，是我第一次独自走夜路的经历，至今想起来还心有余悸。', src:'通用积累·写事·开头', grade:'high', date:'12/16'},
+    {id:'gx60', kind:'好段', scene:'event', note:'场面·运动会', text:'运动会的跑道上，运动员们像离弦的箭一样冲了出去。看台上的同学们站起身，扯着嗓子喊加油，加油声一浪高过一浪，整个操场都沸腾了。', src:'通用积累·写事·场面', grade:'high', date:'12/16'},
+    {id:'gx61', kind:'好段', scene:'event', note:'过程·学骑自行车', text:'我扶着车把，歪歪扭扭地往前骑，刚蹬了两下就摔了下来。膝盖擦破了皮，我咬着牙爬起来，拍掉灰尘继续练。终于，我能稳稳地骑出十几米了。', src:'通用积累·写事·成长', grade:'mid', date:'12/16'},
+    {id:'gx62', kind:'好句', scene:'event', note:'心理·紧张上台', text:'主持人念到我的名字时，我的心一下子提到了嗓子眼。我深吸一口气，慢慢走上台，看到台下那么多双眼睛，脑子里一片空白，连手都不知道往哪儿放。', src:'通用积累·写事·心理', grade:'high', date:'12/16'},
+    {id:'gx63', kind:'好段', scene:'event', note:'劳动·包饺子', text:'大年三十，全家人围在一起包饺子。奶奶擀皮，妈妈放馅，我学着捏出一个个圆鼓鼓的小元宝。锅里的水咕嘟咕嘟开了，饺子浮起来，满屋都是热气和香味。', src:'通用积累·写事·家庭', grade:'mid', date:'12/16'},
+    {id:'gx64', kind:'好句', scene:'event', note:'劳动·大扫除', text:'大扫除开始了，同学们有的擦玻璃，有的扫地，有的摆桌椅。玻璃被擦得锃亮，地面扫得一尘不染，教室里窗明几净，大家的脸上都挂着汗珠和笑容。', src:'通用积累·写事·劳动', grade:'mid', date:'12/16'},
+    {id:'gx65', kind:'好段', scene:'event', note:'场面·拔河', text:'哨声一响，双方队员一齐发力，绳子中间的红绸一会儿移向这边，一会儿移向那边。我们班的同学个个咬紧牙关，脸憋得通红，终于把红绸拉过了界线。', src:'通用积累·写事·比赛', grade:'high', date:'12/16'},
+    {id:'gx66', kind:'好句', scene:'event', note:'细节·做饭', text:'我系上小围裙，学着妈妈的样子打鸡蛋、切西红柿。油热了，鸡蛋倒进去“刺啦”一声，吓得我后退一步。等我手忙脚乱地把菜盛出来，心里却甜滋滋的。', src:'通用积累·写事·家务', grade:'mid', date:'12/16'},
+    {id:'gx67', kind:'好段', scene:'event', note:'波折·一次失败', text:'第一次参加演讲比赛，我因为紧张忘词，站在台上红着脸，最后草草结束。走下台时，我恨不得找个地缝钻进去。可老师说，敢站上去，就已经赢过了昨天的自己。', src:'通用积累·写事·挫折', grade:'high', date:'12/16'},
+    {id:'gx68', kind:'好句', scene:'event', note:'成长·学会原谅', text:'好朋友不小心弄坏了我的钢笔，我本来很生气，可看到他愧疚的样子，又想起我们一起度过的快乐时光。我笑着说没关系，我们的友谊反而更深厚了。', src:'通用积累·写事·成长', grade:'mid', date:'12/16'},
+    {id:'gx69', kind:'好段', scene:'event', note:'场面·联欢会', text:'元旦联欢会上，教室里挂满了五颜六色的气球。同学们有的唱歌，有的跳舞，有的表演小品，逗得大家前仰后合。掌声和笑声此起彼伏，整个教室成了欢乐的海洋。', src:'通用积累·写事·校园', grade:'mid', date:'12/16'},
+    {id:'gx70', kind:'好句', scene:'event', note:'心理·等待成绩', text:'发试卷前，我的心怦怦直跳，手心都捏出了汗。老师念到我的名字时，我屏住呼吸，竖起耳朵，直到听见那个满意的分数，才长长地松了一口气。', src:'通用积累·写事·心理', grade:'mid', date:'12/16'},
+    {id:'gx71', kind:'好段', scene:'event', note:'亲情·雨中送伞', text:'放学时天突然下起大雨，我正望着雨帘发愁，忽然看见妈妈撑着伞站在校门口。她把伞大半倾向我，自己的肩膀却淋湿了，还笑着问我饿不饿。', src:'通用积累·写事·亲情', grade:'mid', date:'12/16'},
+    {id:'gx72', kind:'好句', scene:'event', note:'劳动·种向日葵', text:'春天，我和爷爷在院子里种下向日葵种子。我每天浇水、松土，盼着它发芽。终于，嫩绿的小芽破土而出，像两只张开的小手，迎着太阳使劲往上长。', src:'通用积累·写事·劳动', grade:'low', date:'12/16'},
+    {id:'gx73', kind:'好段', scene:'event', note:'场面·义卖活动', text:'爱心义卖开始了，操场上摆满了旧书、玩具和手工品。我们大声吆喝，热情地向顾客介绍，把挣来的钱投进捐款箱。想到这些钱能帮助有需要的小朋友，大家都特别开心。', src:'通用积累·写事·公益', grade:'high', date:'12/16'},
+    {id:'gx74', kind:'好句', scene:'event', note:'过渡·顺序词', text:'做这件事并不难，首先要准备好材料，接着按步骤一步步来，然后仔细检查每一个细节，最后别忘了收拾干净。只要有耐心，就一定能做好。', src:'通用积累·写事·过渡', grade:'low', date:'12/16'},
+    {id:'gx75', kind:'结尾', scene:'event', note:'结尾·感悟', text:'这件事虽然过去很久了，却像一颗种子，深深种在我的心里。它让我明白：只要勇敢面对、坚持到底，再难的事情，也能一点点做好。', src:'通用积累·写事·结尾', grade:'high', date:'12/16'},
+    {id:'gx76', kind:'好段', scene:'event', note:'场面·第一次上台', text:'轮到我了，我攥着稿子，一步一步走上台。灯光亮得晃眼，我深吸一口气，开始朗读。渐渐地，我忘了紧张，声音也越来越稳，台下响起了热烈的掌声。', src:'通用积累·写事·成长', grade:'mid', date:'12/16'},
+    {id:'gx77', kind:'好句', scene:'event', note:'细节·养小动物', text:'我每天给小仓鼠喂食、换水，看着它用两只小爪子捧着瓜子，咔哧咔哧地啃。它圆滚滚的身子缩成一团，像个毛茸茸的小毛球，可爱极了。', src:'通用积累·写事·生活', grade:'low', date:'12/16'},
+    {id:'gx78', kind:'好段', scene:'event', note:'成长·独自在家', text:'爸爸妈妈加班，我第一次独自在家。我先把作业写完，又给自己热了牛奶，还把客厅收拾得整整齐齐。虽然心里有点害怕，但我觉得自己一下子长大了。', src:'通用积累·写事·成长', grade:'mid', date:'12/16'},
+    /* —— 状物：动物 / 植物 / 物品 / 美食 / 建筑 —— */
+    {id:'gx79', kind:'好段', scene:'object', note:'动物·小狗', text:'我家的小狗叫豆豆，一身金黄的毛像抹了油，两只耳朵耷拉着，一双黑葡萄似的眼睛骨碌碌转。它一见到我就摇着尾巴扑过来，围着我直转圈。', src:'通用积累·状物·动物', grade:'low', date:'12/16'},
+    {id:'gx80', kind:'好句', scene:'object', note:'动物·小猫', text:'小猫的爪子像几朵小梅花，走起路来悄无声息。它趴在阳光下眯着眼睛打盹，尾巴尖轻轻摆动，一旦听到响动，立刻竖起耳朵，像个警觉的小卫兵。', src:'通用积累·状物·动物', grade:'mid', date:'12/16'},
+    {id:'gx81', kind:'好段', scene:'object', note:'动物·金鱼', text:'鱼缸里的小金鱼披着橙红色的外衣，尾巴像轻纱一样在水中飘摆。它们时而吐出一串泡泡，时而摆着尾巴游来游去，阳光一照，鳞片闪着细碎的金光。', src:'通用积累·状物·动物', grade:'low', date:'12/16'},
+    {id:'gx82', kind:'好句', scene:'object', note:'植物·向日葵', text:'向日葵高高地举着金黄的花盘，像一个个笑眯眯的小太阳。它总是朝着太阳转动，金黄的花瓣围着密密的花籽，到了秋天，就会结出香喷喷的瓜子。', src:'通用积累·状物·植物', grade:'mid', date:'12/16'},
+    {id:'gx83', kind:'好段', scene:'object', note:'植物·仙人掌', text:'仙人掌浑身长满尖尖的小刺，像个穿着铠甲的小卫士。它不怕干旱，哪怕很久不浇水，也能绿油油地挺立着，还会开出一朵嫩黄的小花，特别顽强。', src:'通用积累·状物·植物', grade:'mid', date:'12/16'},
+    {id:'gx84', kind:'好句', scene:'object', note:'植物·荷花', text:'碧绿的荷叶像一个个大圆盘，托着晶莹的水珠。粉红的荷花亭亭玉立，有的含苞待放，有的绽开笑脸，微风一吹，满池都是淡淡的清香。', src:'通用积累·状物·植物', grade:'mid', date:'12/16'},
+    {id:'gx85', kind:'好段', scene:'object', note:'物品·台灯', text:'我的书桌上有一盏小台灯，它穿着淡蓝色的外衣，弯弯的灯颈像一只伸长的脖子。每到晚上，它就发出柔和的光，陪我读书、写字，是我最忠实的伙伴。', src:'通用积累·状物·物品', grade:'mid', date:'12/16'},
+    {id:'gx86', kind:'好句', scene:'object', note:'物品·书包', text:'我的书包是深蓝色的，上面印着一只可爱的小恐龙。它的肚子里装着课本、文具盒和水杯，每天陪着我上学放学，像一位形影不离的好朋友。', src:'通用积累·状物·物品', grade:'low', date:'12/16'},
+    {id:'gx87', kind:'好段', scene:'object', note:'美食·饺子', text:'刚出锅的饺子白白胖胖，像一个个挺着肚子的小元宝。咬一口，鲜美的汤汁立刻在嘴里散开，猪肉和白菜的香味混在一起，让人越吃越想吃。', src:'通用积累·状物·美食', grade:'mid', date:'12/16'},
+    {id:'gx88', kind:'好句', scene:'object', note:'美食·月饼', text:'中秋节的月饼圆圆的，像一轮金黄的满月。饼皮上印着精致的花纹，切开后，甜甜的豆沙裹着油亮的蛋黄，咬一口，满嘴都是团圆的味道。', src:'通用积累·状物·美食', grade:'mid', date:'12/16'},
+    {id:'gx89', kind:'好段', scene:'object', note:'建筑·长城', text:'长城像一条巨龙，蜿蜒盘旋在崇山峻岭之间。一块块巨大的城砖整齐地垒在一起，烽火台一座连着一座，站在上面远眺，真让人感叹古代劳动人民的智慧。', src:'通用积累·状物·建筑', grade:'high', date:'12/16'},
+    {id:'gx90', kind:'好句', scene:'object', note:'状物结尾·托物言志', text:'我爱____，不仅因为它____，更因为它身上那种____的精神，一直鼓励着我，要像它一样勇敢、坚强。', src:'通用积累·状物·结尾模板', grade:'high', date:'12/16'},
+    {id:'gx91', kind:'开头', scene:'object', note:'开头·写动物', text:'如果你问我最喜欢的小动物是什么，我会毫不犹豫地告诉你：是____。它那____的样子，一想起就让人忍不住笑出声来。', src:'通用积累·状物·开头', grade:'low', date:'12/16'},
+    {id:'gx92', kind:'好段', scene:'object', note:'动物·蚂蚁', text:'一群蚂蚁排着整齐的队伍，齐心协力地搬运一块饼干渣。有的在前面拉，有的在后面推，还有的跑来跑去传递消息，不一会儿就把食物搬回了家。', src:'通用积累·状物·动物', grade:'mid', date:'12/16'},
+    {id:'gx93', kind:'好句', scene:'object', note:'植物·蒲公英', text:'蒲公英的种子像一把把小小的降落伞，风一吹，就撑着白绒绒的小伞，飘飘悠悠地飞向远方，落到泥土里，明年又会长出一片新的希望。', src:'通用积累·状物·植物', grade:'mid', date:'12/16'},
+    {id:'gx94', kind:'好段', scene:'object', note:'物品·钢笔', text:'这支钢笔是我生日时妈妈送的，笔身是深紫色的，上面刻着我的名字。它陪我写过无数作业，笔尖划过纸面沙沙作响，像在和我轻声说话。', src:'通用积累·状物·物品', grade:'high', date:'12/16'},
+    {id:'gx95', kind:'好句', scene:'object', note:'美食·糖葫芦', text:'一串串红彤彤的糖葫芦裹着晶莹的糖衣，像一串串小红灯笼。咬一口，外面脆脆的，里面酸酸甜甜，山楂的清香在嘴里久久不散。', src:'通用积累·状物·美食', grade:'low', date:'12/16'},
+    {id:'gx96', kind:'好段', scene:'object', note:'植物·竹子', text:'竹子一节一节向上生长，笔直挺拔，叶子像一把把锋利的小剑。它在寒风里依然翠绿，从不弯腰，难怪人们常说，竹子是有气节的君子。', src:'通用积累·状物·植物', grade:'high', date:'12/16'},
+    /* —— 想象童话 / 科幻 —— */
+    {id:'gx97', kind:'开头', scene:'imagine', note:'开头·童话', text:'在一片被月光笼罩的森林里，住着一只会讲故事的小狐狸。每当夜幕降临，小动物们就围坐在老槐树下，听它讲那些藏在星星里的秘密。', src:'通用积累·想象·童话', grade:'low', date:'12/16'},
+    {id:'gx98', kind:'好段', scene:'imagine', note:'想象·会飞的书包', text:'假如我的书包会飞，我要让它载着我飞过白云，去看看彩虹的尽头。我还要把课本里的故事都装进书包，飞到山区的小朋友那里，和他们一起分享。', src:'通用积累·想象·童话', grade:'mid', date:'12/16'},
+    {id:'gx99', kind:'好句', scene:'imagine', note:'想象·海底世界', text:'我变成了一条小鱼，游进蓝蓝的大海。珊瑚像盛开的花朵，水母撑着透明的小伞，成群的热带鱼穿着花衣裳，在我身边快乐地游来游去。', src:'通用积累·想象·童话', grade:'mid', date:'12/16'},
+    {id:'gx100', kind:'好段', scene:'imagine', note:'科幻·未来学校', text:'2050年的学校里，课桌会自动弹出书本，黑板能听懂老师的话，操场上的机器人陪我们跑步。最神奇的是，只要戴上耳机，就能和世界各地的同学一起上课。', src:'通用积累·想象·科幻', grade:'high', date:'12/16'},
+    {id:'gx101', kind:'结尾', scene:'imagine', note:'结尾·童话道理', text:'从那以后，____明白了一个道理：真正的勇敢不是不害怕，而是明明害怕，还愿意为了朋友、为了正义，勇敢地向前迈出一步。', src:'通用积累·想象·结尾模板', grade:'high', date:'12/16'},
+    {id:'gx102', kind:'好句', scene:'imagine', note:'想象·云朵棉花糖', text:'如果天上的云是棉花糖做的，我要摘一朵最大的，和好朋友分着吃。它一定是甜甜的、软软的，还带着阳光和微风的味道。', src:'通用积累·想象·童话', grade:'low', date:'12/16'},
+    /* —— 抒情议论：情感 / 成长 / 读书 / 励志 / 感恩 / 时间 / 哲理 —— */
+    {id:'gx103', kind:'好句', scene:'lyric', note:'抒情·母爱', text:'母爱像春天的细雨，细细的、密密的，落在我成长的每一个日子里。它从不张扬，却在我需要的时候，悄悄把温暖送到我身边。', src:'通用积累·抒情·感恩', grade:'mid', date:'12/16'},
+    {id:'gx104', kind:'好段', scene:'lyric', note:'抒情·友情', text:'真正的朋友，是在你开心时陪你一起笑，在你难过时默默递上一张纸巾。它像冬日里的一束阳光，不必浓烈，却能一直暖到心里。', src:'通用积累·抒情·友情', grade:'high', date:'12/16'},
+    {id:'gx105', kind:'好句', scene:'lyric', note:'议论·坚持', text:'滴水能把石穿透，万事功到自然成。很多时候，我们不是因为看到希望才坚持，而是因为坚持了，才慢慢看到了希望。', src:'通用积累·议论·坚持', grade:'high', date:'12/16'},
+    {id:'gx106', kind:'好段', scene:'lyric', note:'议论·失败', text:'失败并不可怕，可怕的是被一次失败打倒，再也不敢尝试。每一次跌倒，都是在为下一次站起来积攒力量；每一道错题，都是通往进步的台阶。', src:'通用积累·议论·挫折', grade:'high', date:'12/16'},
+    {id:'gx107', kind:'好句', scene:'lyric', note:'抒情·时间', text:'时间像一条悄悄流淌的小河，它带走了童年的欢笑，却把那些温暖的瞬间，一颗颗留在了河底，成为我们心里最亮的珍珠。', src:'通用积累·抒情·时间', grade:'high', date:'12/16'},
+    {id:'gx108', kind:'好段', scene:'lyric', note:'议论·读书', text:'读书就像和一位高尚的朋友谈话。读一本好书，就是在别人的故事里，看见更大的世界，也慢慢学会怎样做一个更好的自己。', src:'通用积累·议论·读书', grade:'high', date:'12/16'},
+    {id:'gx109', kind:'好句', scene:'lyric', note:'抒情·故乡', text:'故乡是我心里最软的地方。那里有弯弯的小河、袅袅的炊烟，还有奶奶喊我回家吃饭的声音，无论走多远，一想起来就觉得温暖。', src:'通用积累·抒情·故乡', grade:'high', date:'12/16'},
+    {id:'gx110', kind:'好段', scene:'lyric', note:'议论·自信', text:'自信不是觉得自己什么都会，而是相信自己只要肯努力，就一定能一点点变好。它像一盏灯，在我们遇到困难时，照亮继续向前的路。', src:'通用积累·议论·自信', grade:'high', date:'12/16'},
+    {id:'gx111', kind:'好句', scene:'lyric', note:'抒情·感恩', text:'我们要感谢父母，给了我们生命和温暖；感谢老师，教我们知识和道理；也要感谢身边的每一个人，是他们让这个世界变得更加温柔。', src:'通用积累·抒情·感恩', grade:'mid', date:'12/16'},
+    {id:'gx112', kind:'好段', scene:'lyric', note:'议论·劳动', text:'劳动是最光荣的事。打扫一间屋子，会让心情变得明亮；种下一棵小树，会收获一片绿荫。双手创造出来的东西，总是带着踏实的幸福。', src:'通用积累·议论·劳动', grade:'mid', date:'12/16'},
+    {id:'gx113', kind:'好句', scene:'lyric', note:'抒情·成长', text:'成长是一场慢慢的旅行。我们会摔跤，会流泪，也会在某一个瞬间忽然发现，自己已经能独自面对风雨，悄悄长成了更好的模样。', src:'通用积累·抒情·成长', grade:'high', date:'12/16'},
+    {id:'gx114', kind:'好段', scene:'lyric', note:'议论·诚信', text:'诚信就像一张白纸，一旦揉皱了，就很难再抚平。答应别人的事，就要努力做到；做错了事，就要勇敢承认。诚实的人，心里最踏实。', src:'通用积累·议论·诚信', grade:'high', date:'12/16'},
+    {id:'gx115', kind:'好句', scene:'lyric', note:'抒情·春天', text:'春天是一位神奇的画家，它用嫩绿的画笔染绿田野，用粉红的颜料点亮桃花，还把燕子的呢喃，谱成一首首动听的歌。', src:'通用积累·抒情·春', grade:'mid', date:'12/16'},
+    {id:'gx116', kind:'好段', scene:'lyric', note:'议论·团结', text:'一根筷子轻轻一折就断了，一把筷子却怎么也折不断。一个人的力量很小，可当大家心往一处想、劲往一处使，就没有迈不过去的坎。', src:'通用积累·议论·团结', grade:'mid', date:'12/16'},
+    {id:'gx117', kind:'好句', scene:'lyric', note:'抒情·勇气', text:'勇气不是不害怕，而是心里虽然害怕，却依然选择向前。当我们勇敢地迈出第一步，就会发现，原来自己比想象中更有力量。', src:'通用积累·议论·勇气', grade:'high', date:'12/16'},
+    {id:'gx118', kind:'开头', scene:'lyric', note:'开头·观点', text:'有人说，____。可我觉得，____。在我看来，真正的____，不在于____，而在于____。', src:'通用积累·抒情议论·开头模板', grade:'high', date:'12/16'},
+    {id:'gx119', kind:'结尾', scene:'lyric', note:'结尾·升华', text:'愿我们都能带着这份____，像小树苗一样，迎着阳光努力生长。今天的每一份付出，都会在未来的某一天，开出美丽的花。', src:'通用积累·抒情议论·结尾模板', grade:'high', date:'12/16'},
+    {id:'gx120', kind:'好段', scene:'lyric', note:'议论·珍惜', text:'时间对每个人都很公平，它不会为谁多停留一秒。我们能做的，就是珍惜每一个今天，认真读书、好好爱人，让每一天都过得有意义。', src:'通用积累·议论·珍惜', grade:'high', date:'12/16'},
+    /* —— 传统文化：节日 / 民俗 / 古诗 / 名言 / 汉字 / 非遗 —— */
+    {id:'gx121', kind:'好段', scene:'culture', note:'春节·年味', text:'春节到了，家家户户贴上红红的春联，挂起圆圆的灯笼。鞭炮声噼里啪啦响个不停，一家人围坐在一起吃年夜饭，窗外是烟花，屋里是笑声。', src:'通用积累·传统文化·春节', grade:'mid', date:'12/16'},
+    {id:'gx122', kind:'好句', scene:'culture', note:'中秋·团圆', text:'中秋节的夜晚，一轮又大又圆的月亮挂在天上。我们一家人坐在院子里，一边吃月饼，一边听奶奶讲嫦娥奔月的故事，心里甜甜的、暖暖的。', src:'通用积累·传统文化·中秋', grade:'mid', date:'12/16'},
+    {id:'gx123', kind:'好段', scene:'culture', note:'端午·包粽子', text:'端午节这天，奶奶把翠绿的粽叶折成小斗，放进雪白的糯米和红红的红枣，再用棉线紧紧扎好。粽子下锅后，清香一点点漫满了整个屋子。', src:'通用积累·传统文化·端午', grade:'high', date:'12/16'},
+    {id:'gx124', kind:'好句', scene:'culture', note:'清明·踏青', text:'清明时节，细雨纷纷。我们踏着青青的小草去郊外踏青，看桃花盛开，听小鸟歌唱。远处的青山笼在薄雾里，像一幅淡淡的水墨画。', src:'通用积累·传统文化·清明', grade:'mid', date:'12/16'},
+    {id:'gx125', kind:'好段', scene:'culture', note:'重阳·敬老', text:'重阳节到了，我和爸爸妈妈去看望爷爷奶奶。我给爷爷捶背，给奶奶端茶，还把自己画的贺卡送给他们。爷爷奶奶笑得眼睛都眯成了一条缝。', src:'通用积累·传统文化·重阳', grade:'mid', date:'12/16'},
+    {id:'gx126', kind:'古诗', scene:'culture', note:'古诗·春景', text:'碧玉妆成一树高，万条垂下绿丝绦。不知细叶谁裁出，二月春风似剪刀。', src:'贺知章《咏柳》', grade:'mid', date:'12/16'},
+    {id:'gx127', kind:'古诗', scene:'culture', note:'古诗·荷花', text:'接天莲叶无穷碧，映日荷花别样红。', src:'杨万里《晓出净慈寺送林子方》', grade:'mid', date:'12/16'},
+    {id:'gx128', kind:'古诗', scene:'culture', note:'古诗·思乡', text:'举头望明月，低头思故乡。', src:'李白《静夜思》', grade:'low', date:'12/16'},
+    {id:'gx129', kind:'古诗', scene:'culture', note:'古诗·母爱', text:'谁言寸草心，报得三春晖。', src:'孟郊《游子吟》', grade:'high', date:'12/16'},
+    {id:'gx130', kind:'古诗', scene:'culture', note:'古诗·劝学', text:'少壮不努力，老大徒伤悲。', src:'汉乐府《长歌行》', grade:'high', date:'12/16'},
+    {id:'gx131', kind:'名言', scene:'culture', note:'名言·读书', text:'书是人类进步的阶梯。', src:'高尔基', grade:'mid', date:'12/16'},
+    {id:'gx132', kind:'名言', scene:'culture', note:'名言·谦虚', text:'虚心使人进步，骄傲使人落后。', src:'毛泽东', grade:'mid', date:'12/16'},
+    {id:'gx133', kind:'名言', scene:'culture', note:'名言·勤奋', text:'宝剑锋从磨砺出，梅花香自苦寒来。', src:'《警世贤文》', grade:'high', date:'12/16'},
+    {id:'gx134', kind:'好段', scene:'culture', note:'汉字之美', text:'一个个方块汉字，像一个个站立的小人，横平竖直，方方正正。它们不仅能表达意思，还藏着我们祖先的智慧，是世界上独一无二的美丽文字。', src:'通用积累·传统文化·汉字', grade:'mid', date:'12/16'},
+    {id:'gx135', kind:'好句', scene:'culture', note:'非遗·剪纸', text:'奶奶的剪纸可神奇了，一张红纸在她手里折一折、剪一剪，展开就是一只展翅的蝴蝶、一朵盛开的牡丹，连花纹都细细密密，像活的一样。', src:'通用积累·传统文化·非遗', grade:'high', date:'12/16'},
+    {id:'gx136', kind:'好段', scene:'culture', note:'非遗·书法', text:'毛笔在宣纸上缓缓移动，墨汁晕开，一个个汉字就有了筋骨和精神。老师说，写字要心正、身正、笔正，一笔一画里，藏着做人的道理。', src:'通用积累·传统文化·书法', grade:'high', date:'12/16'},
+    {id:'gx137', kind:'好句', scene:'culture', note:'戏曲·京剧', text:'京剧舞台上，演员们画着五彩的脸谱，穿着华丽的戏服，唱念做打样样精通。那悠扬的唱腔和利落的身段，让台下的观众连连叫好。', src:'通用积累·传统文化·戏曲', grade:'high', date:'12/16'},
+    {id:'gx138', kind:'好段', scene:'culture', note:'传统·二十四节气', text:'二十四节气像一位准时的老朋友，告诉我们什么时候播种、什么时候收获。立春过后万物复苏，秋分时节五谷飘香，它藏着祖先和大自然相处的智慧。', src:'通用积累·传统文化·节气', grade:'high', date:'12/16'},
+    /* —— 日常表达 / 发言稿 / 口才晨读 / 应用文 / 开头结尾过渡模板 —— */
+    {id:'gx139', kind:'好句', scene:'daily', note:'日常·清晨', text:'清晨的阳光透过窗帘的缝隙溜进房间，在地板上投下一道金色的细线。我伸了个懒腰，听见厨房里传来锅碗轻响，新的一天就这样暖暖地开始了。', src:'通用积累·日常表达', grade:'mid', date:'12/16'},
+    {id:'gx140', kind:'好段', scene:'daily', note:'日常·放学路上', text:'放学路上，我和好朋友边走边聊，一会儿说说今天的趣事，一会儿分享口袋里的零食。夕阳把我们的影子拉得长长的，连路边的小花都好像在对我们微笑。', src:'通用积累·日常表达', grade:'mid', date:'12/16'},
+    {id:'gx141', kind:'好句', scene:'daily', note:'日常·心情', text:'拿到奖状的那一刻，我的心里像喝了蜜一样甜，连脚步都变得轻飘飘的。我恨不得立刻跑回家，把这个好消息告诉爸爸妈妈。', src:'通用积累·日常表达·心情', grade:'low', date:'12/16'},
+    {id:'gx142', kind:'好段', scene:'daily', note:'日常·温暖', text:'下雨天，同桌把伞往我这边挪了挪，自己的半边肩膀都淋湿了。我心里一热，悄悄把伞又推回去一点。两把小伞靠在一起，像一朵开在雨里的花。', src:'通用积累·日常表达·友情', grade:'mid', date:'12/16'},
+    {id:'gx143', kind:'开头', scene:'speech', note:'演讲·感恩开场', text:'敬爱的老师、亲爱的同学们：大家好！今天我演讲的题目是《感恩，让生活更美好》。在我们成长的路上，有许多人默默付出，值得我们说一声谢谢。', src:'通用积累·发言稿·感恩', grade:'high', date:'12/16'},
+    {id:'gx144', kind:'结尾', scene:'speech', note:'演讲·号召结尾', text:'同学们，让我们从今天做起，从身边的小事做起，把感恩化作行动，把梦想变成脚步。我相信，只要我们一起努力，明天一定会更加美好！谢谢大家！', src:'通用积累·发言稿·结尾', grade:'high', date:'12/16'},
+    {id:'gx145', kind:'好段', scene:'speech', note:'演讲·自信', text:'也许你会说，我只是一个普通的孩子。可我想说，每一颗星星都有自己的光芒，每一朵小花都有自己的春天。只要勇敢地站上舞台，你就是最亮的那一个。', src:'通用积累·发言稿·自信', grade:'high', date:'12/16'},
+    {id:'gx146', kind:'好句', scene:'oral', note:'口才·朗诵停顿', text:'朗读的时候，逗号处轻轻停一下，句号处稳稳收住；遇到重点的词语，声音稍微加重，感情就会顺着声音，慢慢流进听众的心里。', src:'通用积累·口才晨读·技巧', grade:'mid', date:'12/16'},
+    {id:'gx147', kind:'好段', scene:'oral', note:'口才·绕口令', text:'四是四，十是十，十四是十四，四十是四十。要想说对四，舌头碰牙齿；要想说对十，舌头别伸直。天天练习，你的小嘴巴就会越来越灵巧。', src:'通用积累·口才晨读·绕口令', grade:'mid', date:'12/16'},
+    {id:'gx148', kind:'好句', scene:'oral', note:'口才·主持开场', text:'亲爱的老师、同学们，大家好！欢迎来到今天的校园艺术节。这里有动听的歌声、优美的舞蹈，还有精彩的小品，让我们一起走进这场欢乐的盛宴吧！', src:'通用积累·口才晨读·主持', grade:'high', date:'12/16'},
+    {id:'gx149', kind:'模板', scene:'apply', note:'书信·给老师', text:'敬爱的____老师：您好！感谢您一直以来对我的关心和教导。在您的鼓励下，我慢慢变得勇敢、自信。祝您工作顺利，天天开心！您的学生：____ ____年__月__日', src:'通用积累·应用文·书信', grade:'mid', date:'12/16'},
+    {id:'gx150', kind:'模板', scene:'apply', note:'读后感开头', text:'读完《____》这本书，我的心情久久不能平静。书中的____给我留下了深刻的印象，他（她）的故事让我明白了____的道理。', src:'通用积累·应用文·读后感', grade:'high', date:'12/16'},
+    {id:'gx151', kind:'模板', scene:'apply', note:'倡议书', text:'亲爱的同学们：为了让我们的校园更加美丽，我向大家发出倡议：一、爱护花草树木；二、不乱扔垃圾；三、节约每一滴水、每一度电。让我们一起行动起来吧！', src:'通用积累·应用文·倡议书', grade:'high', date:'12/16'},
+    {id:'gx152', kind:'模板', scene:'apply', note:'观察日记', text:'____月____日 星期____ 晴。今天我观察了____，发现它____。我还注意到____，原来____，真是太有趣了！', src:'通用积累·应用文·日记', grade:'mid', date:'12/16'},
+    {id:'gx153', kind:'开头', scene:'daily', note:'开头·回忆', text:'每当看到书桌上那支旧钢笔，我就会想起那件事。它像一颗被岁月擦亮的星星，在我的记忆里一闪一闪，怎么也忘不了。', src:'通用积累·开头·回忆', grade:'high', date:'12/16'},
+    {id:'gx154', kind:'结尾', scene:'daily', note:'结尾·温暖', text:'原来，幸福并不一定是多么惊天动地的大事。它就藏在一碗热汤里，藏在一句叮咛里，藏在这些平平常常、却又暖暖的日常里。', src:'通用积累·结尾·感悟', grade:'high', date:'12/16'},
+    {id:'gx155', kind:'过渡', scene:'event', note:'过渡·转折', text:'正当我得意洋洋的时候，意外发生了。____。这突如其来的变化，让我一下子慌了神，心里像揣了一只乱撞的小兔子。', src:'通用积累·过渡·转折', grade:'high', date:'12/16'},
+    {id:'gx156', kind:'过渡', scene:'person', note:'过渡·由事及人', text:'看到这一幕，我不由得想起了我的____。他（她）也总是这样，在别人需要帮助的时候，默默地伸出温暖的手。', src:'通用积累·过渡·由事及人', grade:'mid', date:'12/16'},
+    {id:'gx157', kind:'成语', scene:'culture', note:'成语·坚持', text:'坚持不懈', src:'通用积累·成语', grade:'mid', date:'12/16'},
+    {id:'gx158', kind:'成语', scene:'culture', note:'成语·团结', text:'众志成城', src:'通用积累·成语', grade:'high', date:'12/16'},
+    {id:'gx159', kind:'成语', scene:'scene', note:'成语·秋景', text:'天高云淡', src:'通用积累·成语', grade:'low', date:'12/16'},
+    {id:'gx160', kind:'成语', scene:'person', note:'成语·品质', text:'乐于助人', src:'通用积累·成语', grade:'low', date:'12/16'},
+    {id:'gx161', kind:'好句', scene:'lyric', note:'排比·少年', text:'少年是初升的太阳，是含苞的花朵，是展翅的雏鹰。我们眼里有光，心中有梦，脚下有路，正朝着远方勇敢地奔跑。', src:'通用积累·抒情·排比', grade:'high', date:'12/16'},
+    {id:'gx162', kind:'好段', scene:'scene', note:'五感·秋天', text:'秋天是有味道的：桂花香甜，果子酸甜，稻田里飘着新米的清香；秋天也是有声音的，落叶沙沙，雁鸣阵阵，连风都变得温柔起来。', src:'通用积累·写景·五感', grade:'high', date:'12/16'},
+    {id:'gx163', kind:'好句', scene:'event', note:'细节·动作连贯', text:'他先把袖子挽得高高的，再拿起抹布蘸了水，顺着桌面一下一下地擦，连桌角和缝隙都不放过，不一会儿，桌子就被擦得能照出人影。', src:'通用积累·写事·动作细节', grade:'mid', date:'12/16'},
+    {id:'gx164', kind:'好段', scene:'person', note:'外貌·警察叔叔', text:'交警叔叔穿着笔挺的制服，戴着白手套，站在马路中央指挥交通。他的动作干净利落，一会儿抬手，一会儿转身，像一尊威武的雕像。', src:'通用积累·写人·外貌', grade:'mid', date:'12/16'},
+    {id:'gx165', kind:'好句', scene:'imagine', note:'想象·假如我是风', text:'假如我是一阵风，我要吹过炎热的田野，给农民伯伯送去清凉；吹过干涸的小河，唤来绵绵的细雨；再吹进教室，翻动孩子们手中的书页。', src:'通用积累·想象·假如', grade:'mid', date:'12/16'},
+    {id:'gx166', kind:'结尾', scene:'object', note:'结尾·物品陪伴', text:'这支____虽然旧了，却一直陪在我身边。它不只是一件物品，更像一位老朋友，默默见证着我的每一点进步和成长。', src:'通用积累·状物·结尾', grade:'high', date:'12/16'},
+    {id:'gx167', kind:'好段', scene:'daily', note:'日常·第一次做饭', text:'第一次做饭，我把盐当成了糖，把鸡蛋炒得焦黑。可爸爸妈妈还是吃得津津有味，还竖起大拇指说好吃。那一刻，我心里又不好意思又骄傲。', src:'通用积累·日常表达·成长', grade:'mid', date:'12/16'},
+    {id:'gx168', kind:'好句', scene:'oral', note:'口才·自我介绍', text:'大家好，我叫____，今年____岁。我喜欢读书、画画和跑步，也喜欢交朋友。希望在接下来的日子里，能和大家一起学习、一起成长！', src:'通用积累·口才晨读·自我介绍', grade:'low', date:'12/16'},
+    {id:'gx169', kind:'好段', scene:'apply', note:'应用文·留言条', text:'____：我来还书，你正好不在。我把《____》放在你的书桌上了，谢谢你借给我，书里的故事特别精彩。____ __月__日', src:'通用积累·应用文·留言条', grade:'low', date:'12/16'},
+    {id:'gx170', kind:'名言', scene:'lyric', note:'名言·立志', text:'有志者事竟成。', src:'《后汉书》', grade:'high', date:'12/16'},
+    /* —— 好词：四字词语串 + 用法提示，方便分类积累、直接听读 —— */
+    {id:'gx171', kind:'好词', scene:'scene', note:'好词·春', text:'春回大地、万物复苏、柳绿花红、莺歌燕舞、百花齐放、百鸟争鸣，这些词语都能用来描写春天。', src:'通用积累·好词·四季', grade:'low', date:'12/16'},
+    {id:'gx172', kind:'好词', scene:'scene', note:'好词·夏', text:'骄阳似火、烈日炎炎、绿树成荫、荷花映日、蝉鸣蛙叫、汗流浃背，夏天的炎热和热闹都藏在这些词里。', src:'通用积累·好词·四季', grade:'mid', date:'12/16'},
+    {id:'gx173', kind:'好词', scene:'scene', note:'好词·秋', text:'秋高气爽、天高云淡、金桂飘香、层林尽染、五谷丰登、硕果累累，秋天既是美丽的，也是丰收的。', src:'通用积累·好词·四季', grade:'mid', date:'12/16'},
+    {id:'gx174', kind:'好词', scene:'scene', note:'好词·冬', text:'冰天雪地、天寒地冻、银装素裹、白雪皑皑、寒风刺骨、瑞雪纷飞，这些词语能画出冬天的样子。', src:'通用积累·好词·四季', grade:'low', date:'12/16'},
+    {id:'gx175', kind:'好词', scene:'person', note:'好词·外貌神态', text:'眉清目秀、浓眉大眼、面红耳赤、神采奕奕、炯炯有神、笑逐颜开，描写人物的外貌和神情特别好用。', src:'通用积累·好词·写人', grade:'mid', date:'12/16'},
+    {id:'gx176', kind:'好词', scene:'person', note:'好词·品质', text:'乐于助人、拾金不昧、诚实守信、勤奋好学、坚持不懈、无私奉献，这些词语用来赞美人物的好品质。', src:'通用积累·好词·写人', grade:'high', date:'12/16'},
+    {id:'gx177', kind:'好词', scene:'event', note:'好词·心情', text:'心花怒放、喜出望外、忐忑不安、心急如焚、垂头丧气、热泪盈眶，不同的心情可以用不同的词来表达。', src:'通用积累·好词·写事', grade:'mid', date:'12/16'},
+    {id:'gx178', kind:'好词', scene:'event', note:'好词·场面', text:'人山人海、人声鼎沸、热火朝天、欢声笑语、热闹非凡、井然有序，描写活动和比赛场面时可以用上。', src:'通用积累·好词·写事', grade:'high', date:'12/16'},
+    {id:'gx179', kind:'好词', scene:'object', note:'好词·动物', text:'活泼可爱、憨态可掬、小巧玲珑、毛茸茸、圆滚滚、蹦蹦跳跳，用这些词来描写小动物格外生动。', src:'通用积累·好词·状物', grade:'low', date:'12/16'},
+    {id:'gx180', kind:'好词', scene:'lyric', note:'好词·惜时', text:'光阴似箭、日月如梭、岁月如梭、转瞬即逝、惜时如金，这些词语提醒我们要珍惜宝贵的时间。', src:'通用积累·好词·抒情', grade:'high', date:'12/16'}
+  ];
+
   /* ================= v1.3.0 贴纸系统：58 枚统一 Q 版手账风卡通贴纸（内联 SVG，不增大安装包） =================
      五大板块：story 故事岛（快乐读书吧 16 章，读完小测解锁）/ habit 好习惯（连续打卡·累计）/
      animal 小动物（连续打卡伙伴）/ tool 文具奖励 / oral 口才表达。
@@ -14833,7 +15048,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   /* 打卡时可挑选的全部原料：分场景素材库 55 条 + 口才晨读 20 条 + 早期内置素材 12 条；
      素材本“我的收藏”与它分离。用户在素材本手动添加的 custom 素材（state.materials 中）
      也会动态并入，方便打卡时直接挑选自己积累的内容。 */
-  const PICK_LIB = [...SCENE_LIB, ...ORAL_LIB, ...BASE_MATERIALS];
+  const PICK_LIB = [...SCENE_LIB, ...ORAL_LIB, ...BASE_MATERIALS, ...GEN_EXTRA_LIB];
   function customPickLib(){ return (state && Array.isArray(state.materials)) ? state.materials.filter(m => m && m.custom) : []; }
   function allPickLib(){ return PICK_LIB.concat(customPickLib()); }
 
@@ -16059,6 +16274,36 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     </div>`;
   }
 
+  /* v1.18.0：绘本与名著·精读积累独立页。
+     原先它压在“课外阅读”书单最下面、只能页内滚动到最底；现在从课外阅读 tab 顶部的醒目入口一键进入独立全屏页，
+     积累册仍只保留 课内素材 / 通用积累 / 课外阅读 三个 tab，不新增 tab。
+     点书卡走 openUnit 进详情，详情返回由导航栈自然回到本页，本页返回回到课外阅读书单。 */
+  function kdLibView(){
+    const numOf = id => { const m = String(id || '').match(/(\d+)/); return m ? parseInt(m[1], 10) : 999; };
+    const extras = UNITS.filter(u => u.grade === '课外' && !u.fromKd).sort((a, b) => numOf(a.id) - numOf(b.id));
+    return `<div class="scr">
+      ${status()}
+      <div class="rbar">
+        <button type="button" class="back" data-act="back" data-fallback="sync">← 课外阅读</button>
+        <span class="rstep-wrap"><span class="rstep">绘本与名著</span><span class="rtopic">精读积累</span></span>
+        <span class="rpill">${extras.length} 本</span>
+      </div>
+      <div class="scroll">
+        <div class="kdhero kdlib-hero">
+          <span class="kdvol">精读库</span>
+          <h3>绘本与名著 · 精读积累</h3>
+          <p>精选绘本与名著深度精读：每本都有好词好句、逐句批注，点进去可「听读积累」或「朗读训练」。</p>
+        </div>
+        <div class="out-anchor kdlib-list">
+          <div class="sec out-sec"><h3>精选精读</h3><b>${extras.length} 本</b></div>
+          ${extras.map(bookCard).join('')}
+        </div>
+        <div class="outtip"><b>课外怎么积累？</b><span>每天读 15 分钟，收 3 个好句就够；点进书里选「听读积累」或「朗读训练」，素材会自动归到绘本或名著。</span></div>
+        <div style="height:20px"></div>
+      </div>
+    </div>`;
+  }
+
   function kdCurrentKey(){
     if(state.kdKey != null && state.kdKey !== '') return state.kdKey;
     if(KD_VOLS.indexOf(state.vol) >= 0) return state.vol;
@@ -16159,7 +16404,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
   /* v1.17.0：绘本与名著精读积累的醒目快捷入口（不新增底部 tab，只在“课外阅读”tab 内一键直达） */
   function kdOutEntryHtml(){
     const n = UNITS.filter(u => u.grade === '课外').length;
-    return `<button type="button" class="kd-out-entry" data-act="kd-goto-out" aria-label="直达绘本与名著精读积累">
+    return `<button type="button" class="kd-out-entry" data-act="kd-open-lib" aria-label="进入绘本与名著精读积累独立页">
       <span class="koe-ico">📖</span>
       <span class="koe-body"><b>绘本与名著 · 精读积累</b><em>${n} 本可精读 · 好词好句 · 听读跟读</em></span>
       <span class="koe-go">直达 ›</span>
@@ -16226,16 +16471,19 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     ensureEssay(u);
     const done = state.checked && state.unitId === u.id;
     const essays = getEssays(u);
+    /* v1.18.0：从“绘本与名著·精读积累”独立页进入时，返回键文案准确显示“精读库”；其余入口仍回积累册 */
+    const __prevScr = (typeof navStack !== 'undefined' && navStack.length >= 2) ? navStack[navStack.length - 2] : null;
+    const backLabel = __prevScr === 'kdlib' ? '← 精读库' : '← 积累册';
     if(!u.model || !u.model.length){
       return `<div class="scr">
         ${status()}
         <div class="rbar">
-          <button type="button" class="back" data-act="back" data-fallback="sync">← 积累册</button>
+          <button type="button" class="back" data-act="back" data-fallback="sync">${backLabel}</button>
           <span class="rstep-wrap"><span class="rstep">${u.grade === '课外' ? u.grade : u.grade + ' · ' + u.unit}</span><span class="rtopic">《${u.topic}》</span></span>
           <span class="rpill">${u.genre}</span>
         </div>
         <div class="scroll">
-          <p class="utask"><b>习作要求</b>${u.task}</p>
+          ${u.grade === '课外' ? '' : '<p class="utask"><b>习作要求</b>' + u.task + '</p>'}
           <div class="emptyfill">
             <b>这篇还没有范文</b>
             <p>范文库正在按册补全。你也可以先把一篇范文粘贴进来，系统会自动拆出好词、好句和好段，存成这篇的素材。</p>
@@ -16267,7 +16515,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     return `<div class="scr">
       ${status()}
       <div class="rbar">
-        <button type="button" class="back" data-act="back" data-fallback="sync">← 积累册</button>
+        <button type="button" class="back" data-act="back" data-fallback="sync">${backLabel}</button>
         <span class="rstep-wrap">${u.grade === '课外' ? '<span class="rstep">'+u.grade+'</span>' : '<span class="rstep">'+u.grade+' · '+u.unit+'</span><span class="rtopic">《'+u.topic+'》</span>'}</span>
         <span class="rpill">${u.genre}</span>
       </div>
@@ -16288,7 +16536,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           <h3>${bookTitle(essay.title)}</h3>
         </div>
         <p class="coreline"><span class="core-tag">核心立意</span><span class="core-txt">${u.readTitle.replace(/<br\s*\/?>/g, '')}</span></p>
-        <p class="utask"><b>习作要求</b>${u.task}</p>
+        ${u.grade === '课外' ? '' : '<p class="utask"><b>习作要求</b>' + u.task + '</p>'}
         <div class="rnote${hasAnnot ? ' has-annot' : ''}" id="sec-model">
           <div class="rnotetop">
             <span class="rtag rtag-plain">${u.grade === '课外' ? '原文精读' : '范文正文'}</span>
@@ -17260,6 +17508,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     else if(act === 'booknext') nextBookChapter();
     /* v1.17.0 快乐读书吧：书卡打开 / 精读快捷入口 / 书单直达双模式 / 听书缓存管理 */
     else if(act === 'kd-open') kdOpen(btn.dataset.kid);
+    else if(act === 'kd-open-lib'){ state.screen = 'kdlib'; v111ForceTop(); navPush(); render(); }
     else if(act === 'kd-goto-out') scrollKdTo('outPanelAnchor');
     else if(act === 'kd-goto-list') scrollKdTo('kdListAnchor');
     else if(act === 'startunit-mode') startUnit(btn.dataset.mode);
@@ -18807,7 +19056,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
 /* ===== v1.4.0 补丁开始 ===== */
 
 /* ===================== v1.4.0 补丁（一）：框架 / 导航 / 视觉增强 / 通用积累 / 贴纸弹窗 ===================== */
-var v140 = { scrollMem:{}, genScene:'all', genGrade:'all', stickerMore:false, speech:null, guideOpen:false, profileOpen:false, profileDraft:null, homeWordsOpen:false, pickReading:{}, genSpeaking:null, genTok:0, genTimer:null, genStartAt:0, genMarked:false, speechRec:null, readTok:0, readingId:null, readingWords:false, _pickTimer:null, _wordsTimer:null };
+var v140 = { scrollMem:{}, genScene:'all', genGrade:'all', genLimit:24, stickerMore:false, speech:null, guideOpen:false, profileOpen:false, profileDraft:null, homeWordsOpen:false, pickReading:{}, genSpeaking:null, genTok:0, genTimer:null, genStartAt:0, genMarked:false, speechRec:null, readTok:0, readingId:null, readingWords:false, _pickTimer:null, _wordsTimer:null };
 /* v1.8.0「我的」页个人资料：只存本机 P.profile（名字/昵称等），缺省为空时界面显示“小书苗” */
 function v140Profile(){
   try{ if(!P.profile || typeof P.profile !== 'object') P.profile = {}; return P.profile; }catch(e){ return {}; }
@@ -19314,7 +19563,7 @@ function render(){
     var __oldSc = view.querySelector('.scroll');
     if(__oldSc && __v111LastScreen) __v111ScrollMem[__v111LastScreen] = __oldSc.scrollTop;
   }catch(e){}
-  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView, growth:growthView})[state.screen]();
+  view.innerHTML = ({home:homeView, read:readView, done:doneView, book:bookView, album:albumView, sync:syncView, kdlib:kdLibView, mine:mineView, unit:unitView, import:importView, record:recordView, bookread:bookReaderView, records:recordsView, growth:growthView})[state.screen]();
   var app = document.getElementById('xm-app');
   if(app){
     var dual = false;
@@ -19408,7 +19657,7 @@ function syncView(){
     +'<button type="button" data-act="synctab" data-tab="general" class="'+(tab==='general'?'on':'')+'" aria-pressed="'+(tab==='general')+'">通用积累</button>'
     +'<button type="button" data-act="synctab" data-tab="kd" class="'+(tab==='kd'?'on':'')+'" aria-pressed="'+(tab==='kd')+'">课外阅读</button>'
     +'</div>'
-    +'<div id="synccontent">'+(tab==='in'?inPanel():(tab==='general'?generalPanel():(kdPanel()+outPanel())))+'</div>'
+    +'<div id="synccontent">'+(tab==='in'?inPanel():(tab==='general'?generalPanel():kdPanel()))+'</div>'
     +'</div>'+nav('sync')+'</div>';
 }
 
@@ -19472,12 +19721,28 @@ function genCardHtml(m){
   }else{
     collectBtn = '<button type="button" class="gc-btn primary locked" data-act="gen-collect" data-id="'+m.id+'" aria-disabled="true">🔒 跟读达标后收藏</button>';
   }
+  /* v1.18.0：每条素材都能先“听读”标准朗读（只播放、不写已读、不解锁收藏，防伪门槛不变）；
+     note 是更细的手法/角度标签（如“比喻·秋景”“动作描写”），让孩子看清这条好在哪里。 */
+  var listening = v140.genSpeaking === m.id;
+  var listenBtn = '<button type="button" class="gc-listen'+(listening?' speaking':'')+'" data-act="gen-listen" data-id="'+m.id+'" aria-pressed="'+(listening?'true':'false')+'">'+(listening?'⏸ 停止听读':'🔊 听读')+'</button>';
+  var noteHtml = m.note ? '<p class="gc-note">✦ '+esc(m.note)+'</p>' : '';
   return '<div class="gencard'+(read?' is-read':'')+'">'
     +'<div class="gc-top"><span class="gc-kind">'+esc(m.kind || '素材')+'</span>'
     +'<span class="gc-scene">'+esc(sceneLabel(m.scene))+'</span>'
     +'<span class="gc-grade">'+esc(gradeLabel(m.grade))+'</span>'+readBadge+'</div>'
     +'<p class="gc-text">'+esc(m.text)+'</p>'
+    +noteHtml
+    +'<div class="gc-listen-row">'+listenBtn+'<span class="gcl-hint">先听标准朗读，再跟读评分</span></div>'
     +'<div class="gc-acts">'+speakBtn+collectBtn+'</div></div>';
+}
+/* v1.18.0：通用积累分页渲染——首屏只渲染 genLimit 张，底部“加载更多”，避免素材增多后一次渲染过多卡片拖慢低端机 */
+function genListHtml(list){
+  var limit = v140.genLimit || 24;
+  var shown = list.slice(0, limit);
+  var more = list.length > shown.length
+    ? '<button type="button" class="gen-more" data-act="gen-more">加载更多 · 还有 '+(list.length - shown.length)+' 条</button>'
+    : '';
+  return shown.map(genCardHtml).join('') + more;
 }
 function generalPanel(){
   var scene = v140.genScene || 'all';
@@ -19491,11 +19756,12 @@ function generalPanel(){
   var gradeHtml = '<div class="gengradebar" id="genGradeBar">' + grades.map(function(g){
     return '<button type="button" data-act="gen-grade" data-grade="'+g[0]+'" class="'+(grade===g[0]?'on':'')+'" aria-pressed="'+(grade===g[0])+'">'+g[1]+'</button>';
   }).join('') + '</div>';
-  var cards = list.map(genCardHtml).join('');
+  var cards = genListHtml(list);
   var hiddenDone = v140GenHiddenDoneCount();
   var showDone = !!v140.genShowDone;
   var sceneTitle = scene === 'all' ? '全部通用素材' : esc(sceneLabel(scene));
   var gradeTitle = grade === 'all' ? '' : ' · ' + esc(gradeLabel(grade));
+  var countLabel = showDone ? ('共 ' + list.length + ' 条（含已积累）') : (list.length + ' 条待积累');
   /* 已收藏折叠条：默认收起，避免已积累的素材一直占着列表；点开可回看/再跟读 */
   var doneBar = hiddenDone > 0
     ? '<button type="button" class="gendone-bar' + (showDone ? ' on' : '') + '" data-act="gen-toggle-done" aria-expanded="' + showDone + '">'
@@ -19506,10 +19772,10 @@ function generalPanel(){
     ? '<div class="empty"><b>这一类还没积累新素材</b><p>下面「已积累 ' + hiddenDone + ' 条」里可以回看，<br>或换个分类、年级看看新素材。</p></div>'
     : '<div class="empty"><b>这一类还在整理</b><p>先看看其他类型或年级吧。</p></div>';
   return chipsHtml + gradeHtml
-    + '<div class="sec"><h3>'+sceneTitle+gradeTitle+'</h3><b>'+list.length+' 条待积累</b></div>'
+    + '<div class="sec"><h3>'+sceneTitle+gradeTitle+'</h3><b>'+countLabel+'</b></div>'
     + '<div class="genlist">'+(cards || emptyHtml)+'</div>'
     + doneBar
-    + '<p class="synctip">小提示：每条都要先朗读、再收藏；每次精选 5 条以内，读熟再收，嚼得烂才用得出。</p>';
+    + '<p class="synctip">小提示：每条都可以先点「听读」听标准朗读，再跟读评分、收藏；每次精选 5 条以内，读熟再收，嚼得烂才用得出。</p>';
 }
 function v140RefreshGen(){
   try{
@@ -19539,10 +19805,10 @@ function v140RefreshGen(){
       var emptyHtml = (hiddenDone > 0 && !showDone)
         ? '<div class="empty"><b>这一类还没积累新素材</b><p>下面「已积累 ' + hiddenDone + ' 条」里可以回看，<br>或换个分类、年级看看新素材。</p></div>'
         : '<div class="empty"><b>这一类还在整理</b><p>先看看其他类型或年级吧。</p></div>';
-      box.innerHTML = list.map(genCardHtml).join('') || emptyHtml;
+      box.innerHTML = genListHtml(list) || emptyHtml;
     }
     var sec = box ? box.previousElementSibling : null;
-    if(sec && sec.querySelector('b')) sec.querySelector('b').textContent = list.length + ' 条待积累';
+    if(sec && sec.querySelector('b')) sec.querySelector('b').textContent = showDone ? ('共 ' + list.length + ' 条（含已积累）') : (list.length + ' 条待积累');
     if(sec && sec.querySelector('h3')){
       var sceneTitle = scene === 'all' ? '全部通用素材' : esc(sceneLabel(scene));
       var gradeTitle = grade === 'all' ? '' : ' · ' + esc(gradeLabel(grade));
@@ -20052,15 +20318,44 @@ function v140GenStop(){
   if(v140.genTimer){ clearTimeout(v140.genTimer); v140.genTimer = null; }
   try{ SysTTS.cancel(); }catch(e){}
   v140.genSpeaking = null;
-  v140RefreshGenSpeakBtns();
+  v140RefreshGenListenBtns();
 }
 /* v1.6.0：通用积累不再“点一下 TTS 播放、到点自动算读完”（那是伪打卡漏洞）。
    统一改为打开“跟读小老师”，由孩子亲口朗读、录音评分，达标后才回写已读。 */
 function v140GenSpeak(id){
   v140OpenSpeech('gen', id);
 }
+/* v1.18.0：通用积累“听读”——只播放标准朗读给孩子听，不写 P.genRead、不解锁收藏，
+   收藏门槛仍是“跟读评分达标”，防伪打卡逻辑完全不变。再点同一条或离开通用页即停止。 */
+function v140GenListen(id){
+  var m = allPickLib().find(function(x){ return x.id === id; });
+  if(!m) return;
+  if(v140.genSpeaking === id){ v140GenStop(); return; }
+  try{ SysTTS.cancel(); }catch(e){}
+  v140.genSpeaking = id;
+  v140RefreshGenListenBtns();
+  /* 模板里的 ____ 占位在听读时换成省略停顿，避免语音引擎念出“下划线” */
+  var text = String(m.text || '').replace(/_{2,}/g, '……').replace(/\s+/g, ' ');
+  SysTTS.speak(text, {rate:0.95, pitch:1.12}).then(function(){
+    if(v140.genSpeaking === id){ v140.genSpeaking = null; v140RefreshGenListenBtns(); }
+  }).catch(function(){
+    if(v140.genSpeaking === id){ v140.genSpeaking = null; v140RefreshGenListenBtns(); }
+  });
+}
+/* 只局部刷新“听读”按钮的文案/高亮，不整体重建列表，播放结束不打断滚动位置 */
+function v140RefreshGenListenBtns(){
+  try{
+    var btns = view.querySelectorAll('.gc-listen[data-act="gen-listen"]');
+    for(var i = 0; i < btns.length; i++){
+      var b = btns[i], on = v140.genSpeaking === b.dataset.id;
+      b.classList.toggle('speaking', on);
+      b.textContent = on ? '⏸ 停止听读' : '🔊 听读';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }catch(e){}
+}
 /* v1.6.0：旧的 TTS 朗读按钮刷新已废弃（卡片改为跟读评分按钮，状态由 v140RefreshGen 整体重绘） */
-function v140RefreshGenSpeakBtns(){}
+function v140RefreshGenSpeakBtns(){ v140RefreshGenListenBtns(); }
 function v140GenCollect(id){
   var m = allPickLib().find(function(x){ return x.id === id; });
   if(!m) return;
@@ -20724,16 +21019,20 @@ document.addEventListener('click', function(e){
   var act = el.dataset.act;
   var handled = true;
   if(act === 'gen-scene'){
-    v140.genScene = el.dataset.scene || 'all'; v140RefreshGen();
+    v140.genScene = el.dataset.scene || 'all'; v140.genLimit = 24; v140RefreshGen();
   }else if(act === 'gen-grade'){
     v140.genGrade = el.dataset.grade || 'all';
     P.genGrade = v140.genGrade; saveData();
-    v140RefreshGen();
+    v140.genLimit = 24; v140RefreshGen();
   }else if(act === 'gen-speak'){
     v140GenSpeak(el.dataset.id);
+  }else if(act === 'gen-listen'){
+    v140GenListen(el.dataset.id);
+  }else if(act === 'gen-more'){
+    v140.genLimit = (v140.genLimit || 24) + 30; v140RefreshGen();
   }else if(act === 'gen-toggle-done'){
     v140.genShowDone = !v140.genShowDone;
-    v140RefreshGen();
+    v140.genLimit = 24; v140RefreshGen();
   }else if(act === 'gen-collect'){
     v140GenCollect(el.dataset.id);
   }else if(act === 'sticker-more'){
@@ -20873,6 +21172,7 @@ if(window.__xm){
       navStackNow:function(){ return navStack.slice(); }, navBack:navBack, navOpen:navOpen, navRoot:navRoot, navReplace:navReplace, go:go,
       recordsView:recordsView, xmTtsFix:xmTtsFix,
       v140GenSpeak:v140GenSpeak, v140GenCollect:v140GenCollect, v140GenFiltered:v140GenFiltered,
+      v140GenListen:v140GenListen, v140RefreshGenListenBtns:v140RefreshGenListenBtns, genListHtml:genListHtml, kdLibView:kdLibView,
       v140GenStop:v140GenStop, v140GenNeedSec:v140GenNeedSec, v140GenMarkRead:v140GenMarkRead,
       v140GenIsRead:v140GenIsRead, v140GenReadMap:v140GenReadMap,
       /* v1.6.0 验收钩子（仅 ?test=1） */
