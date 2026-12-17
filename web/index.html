@@ -22634,6 +22634,75 @@ render();
 })();
 </script>
 </section>
+<style id="tablet-style">
+/* ===== v1.25.0 平板 / 学习机适配：沿用手机排版等比放大，铺满屏幕不拉伸 ===== */
+html.xm-tablet, html.xm-tablet body{height:100%;margin:0;overflow:hidden;background:#E9DFCC}
+html.xm-tablet body #xm-app{display:flex;flex-direction:column;padding:0;border-radius:0;min-height:0;background:#FBF5EA}
+html.xm-tablet body #xm-app .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:none;margin:0}
+html.xm-tablet body #xm-app .panel{flex:0 0 auto;width:100%;max-width:none;padding:8px 12px 9px;background:#FFFCF6;border-bottom:1px solid #EBDEC8;box-shadow:0 8px 18px -16px rgba(60,40,20,.45)}
+html.xm-tablet body #xm-app .panel .eyebrow,
+html.xm-tablet body #xm-app .panel h1,
+html.xm-tablet body #xm-app .panel .sub,
+html.xm-tablet body #xm-app .panel .flow,
+html.xm-tablet body #xm-app .panel .pnote,
+html.xm-tablet body #xm-app .pwa-install-note{display:none}
+html.xm-tablet body #xm-app .pwa-install-btn{margin:0 auto;max-width:520px;padding:10px 16px;font-size:13.5px}
+html.xm-tablet body #xm-app .phone{flex:1 1 auto;min-height:0;width:100%;max-width:100%;padding:0;border-radius:0;background:transparent;box-shadow:none;border:0}
+html.xm-tablet body #xm-app .screen{height:100%;min-height:0;max-height:none;border-radius:0}
+html.xm-tablet body #xm-app .status{display:none}
+html.xm-tablet.pwa-standalone body #xm-app .panel{display:none}
+html.xm-tablet #xm-app .guide-sheet{max-height:88%}
+html.xm-tablet #xm-app .addmat-sheet{max-height:88%}
+html.xm-tablet #xm-app .req-card{max-height:80%}
+html.xm-tablet #xm-app .note-sheet{height:46%}
+/* 平板上的安装引导弹层（在 #xm-app 之外，按真实视口放大一点） */
+html.xm-tablet .pwa-sheet{width:min(560px,calc(100vw - 72px));max-height:82vh;padding:22px 26px 24px}
+html.xm-tablet .pwa-title{font-size:19px}
+html.xm-tablet .pwa-sub{font-size:13px}
+html.xm-tablet .pwa-body{font-size:14.5px}
+html.xm-tablet .pwa-step{padding:13px 14px;border-radius:16px}
+html.xm-tablet .pwa-step .t{font-size:14px}
+html.xm-tablet .pwa-step .n{width:25px;height:25px;font-size:13px}
+html.xm-tablet .pwa-apk{padding:15px 16px;border-radius:18px}
+html.xm-tablet .pwa-apk-txt b{font-size:15.5px}
+html.xm-tablet .pwa-apk-txt small{font-size:12.5px}
+html.xm-tablet .pwa-primary{font-size:16.5px;padding:15px 18px}
+html.xm-tablet .pwa-wx{font-size:13px}
+html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
+</style>
+<script id="tablet-fit">
+/* v1.25.0 平板/学习机适配：把手机版整屏排版按比例放大，计算逻辑尺寸后整体 scale，铺满屏幕且字不显小 */
+(function(){
+  var root=document.documentElement, app=document.getElementById('xm-app');
+  if(!app) return;
+  function isTabletEnv(){
+    var w=window.innerWidth;
+    if(w<600 || w>1600) return false;
+    var coarse=(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints||0)>0;
+    if(coarse) return true;
+    // 部分学习机/平板浏览器把 pointer 报成 fine，按触屏 UA 兜底（排除 Windows 笔记本）
+    return /Android|iPad|Tablet|HarmonyOS/i.test(navigator.userAgent) && !/Windows NT/i.test(navigator.userAgent);
+  }
+  function fit(){
+    var w=window.innerWidth, h=window.innerHeight;
+    if(!isTabletEnv()){
+      root.classList.remove('xm-tablet'); document.body.classList.remove('xm-tablet');
+      app.style.position=''; app.style.left=''; app.style.top=''; app.style.width=''; app.style.height=''; app.style.transform=''; app.style.transformOrigin='';
+      return;
+    }
+    root.classList.add('xm-tablet'); document.body.classList.add('xm-tablet');
+    var z=Math.min(1.45, Math.max(1.22, Math.min(w/460, h/760)));
+    z=Math.max(z, Math.min(1.6, w/900));
+    z=Math.round(z*1000)/1000;
+    app.style.position='fixed'; app.style.left='0'; app.style.top='0';
+    app.style.width=(w/z)+'px'; app.style.height=(h/z)+'px';
+    app.style.transformOrigin='0 0'; app.style.transform='scale('+z+')';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
+})();
+</script>
 
 </body>
 </html>
