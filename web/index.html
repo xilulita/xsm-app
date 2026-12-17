@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>小书苗 · 小学生每日素材打卡</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#E4705B">
@@ -21756,12 +21756,25 @@ function guideSheetHtml(){
 }
 function v140StartSpeech(){
   var sp = v140.speech; if(!sp) return;
+  /* v1.27.0：重录/再读一次前彻底清掉上一轮的计时器、录音器、识别器和音轨，避免旧回调串进新一轮来回跳界面 */
+  try{ clearInterval(sp.timer); }catch(e){}
+  try{ clearInterval(sp.volTimer); }catch(e){}
+  try{ clearTimeout(sp._finishTimer); }catch(e){}
+  try{ if(sp.recog){ var oldR = sp.recog; sp.recog = null; if(oldR.abort) oldR.abort(); else oldR.stop(); } }catch(e){}
+  try{ if(sp.mr){ var oldM = sp.mr; sp.mr = null; oldM.onstop = null; oldM.ondataavailable = null; if(oldM.state !== 'inactive') oldM.stop(); } }catch(e){}
+  try{ if(sp.stream){ sp.stream.getTracks().forEach(function(t){ t.stop(); }); } }catch(e){}
+  try{ if(sp.ac && sp.ac.state !== 'closed'){ sp.ac.close(); } }catch(e){}
+  sp.stream = null; sp.ac = null; sp.an = null; sp.mr = null; sp.recog = null;
+  sp._sid = (sp._sid || 0) + 1;
   sp.status = 'recording'; sp.seconds = 0; sp.heard = ''; sp.interim = ''; sp.score = null; sp.error = '';
-  sp.openMs = 0; sp.silenceMs = 0; sp.level = 0; sp._stopping = false; sp.t0 = Date.now();
-  v140StartRecorder(sp);
-  v140StartRecognition(sp);
+  sp.openMs = 0; sp.silenceMs = 0; sp.level = 0; sp._stopping = false; sp._cancelled = false; sp._finalized = false; sp._finish = null;
+  sp.blob = null; sp.url = ''; sp.t0 = Date.now();
+  v140StartRecorder(sp, sp._sid);
+  v140StartRecognition(sp, sp._sid);
   clearInterval(sp.timer);
+  var curSid = sp._sid;
   sp.timer = setInterval(function(){
+    if(v140.speech !== sp || sp.status !== 'recording' || sp._sid !== curSid) return;
     sp.seconds = Math.round((Date.now() - sp.t0) / 1000);
     var t = document.getElementById('spTime'); if(t) t.textContent = fmt(sp.seconds);
     var v = document.getElementById('spVol'); if(v) v.style.width = Math.round(Math.min(1, sp.level || 0) * 100) + '%';
@@ -21769,37 +21782,50 @@ function v140StartSpeech(){
   }, 120);
   v140RenderModal();
 }
-async function v140StartRecorder(sp){
+async function v140StartRecorder(sp, sid){
+  var alive = function(){ return v140.speech === sp && sp.status === 'recording' && sp._sid === sid; };
   try{
-    if(!navigator.mediaDevices || !window.MediaRecorder){ sp.recError = 'no-media'; sp.status = 'error'; sp.error = '当前环境不支持录音。'; v140RenderModal(); return; }
+    if(!navigator.mediaDevices || !window.MediaRecorder){
+      if(!alive()) return;
+      sp.status = 'error'; sp.error = '当前环境不支持录音。'; v140RenderModal(); return;
+    }
     var ok = (typeof ensureAudioPermission === 'function') ? await ensureAudioPermission() : true;
+    if(!alive()) return;
     if(!ok){ sp.status = 'error'; sp.error = '麦克风权限没有打开，请在手机“设置 → 应用 → 小书苗 → 权限”里允许麦克风。'; v140RenderModal(); return; }
     var stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    /* 等权限/开麦期间孩子可能已经点了关闭或重来：把迟到的麦克风立刻放掉，绝不后台偷录 */
+    if(!alive()){ try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} return; }
     sp.stream = stream;
     var Ctx = window.AudioContext || window.webkitAudioContext;
-    sp.ac = new Ctx();
-    var src = sp.ac.createMediaStreamSource(stream);
-    sp.an = sp.ac.createAnalyser(); sp.an.fftSize = 512;
-    src.connect(sp.an);
-    sp.buf = new Uint8Array(sp.an.fftSize);
-    sp.chunks = [];
+    var ac = new Ctx();
+    sp.ac = ac;
+    var src = ac.createMediaStreamSource(stream);
+    var an = ac.createAnalyser(); an.fftSize = 512;
+    src.connect(an);
+    sp.an = an;
+    sp.buf = new Uint8Array(an.fftSize);
+    var chunks = [];
     var mr = new MediaRecorder(stream);
     sp.mr = mr;
-    mr.ondataavailable = function(e){ if(e.data && e.data.size) sp.chunks.push(e.data); };
+    mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+    mr.onerror = function(){};
     mr.onstop = function(){
-      try{
-        var blob = new Blob(sp.chunks, {type:mr.mimeType || 'audio/webm'});
-        sp.blob = blob; sp.url = URL.createObjectURL(blob);
-        v140SaveSpeechRec(sp, blob);
-      }catch(e){}
+      /* v1.27.0：先用局部 chunks 生成完整的录音文件，再一次性切到评分页（不再出现“无录音条评分页→有录音条评分页”的二次闪烁） */
+      var blob = null, url = '';
+      try{ if(chunks.length){ blob = new Blob(chunks, {type: mr.mimeType || 'audio/webm'}); url = URL.createObjectURL(blob); } }catch(e){ blob = null; url = ''; }
       try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
-      try{ if(sp.ac) sp.ac.close(); }catch(e){}
+      try{ if(ac && ac.state !== 'closed') ac.close(); }catch(e){}
+      if(sp.mr !== mr) return;
+      sp.mr = null; sp.stream = null; sp.ac = null; sp.an = null;
+      if(sp._cancelled || v140.speech !== sp) return;
+      if(url){ sp.blob = blob; sp.url = url; try{ v140SaveSpeechRec(sp, blob); }catch(e){} }
+      if(typeof sp._finish === 'function'){ var f = sp._finish; sp._finish = null; f(); }
     };
     mr.start();
     sp.t0 = Date.now();
     clearInterval(sp.volTimer);
     sp.volTimer = setInterval(function(){
-      if(!sp.an) return;
+      if(v140.speech !== sp || sp.status !== 'recording' || sp._sid !== sid || !sp.an) return;
       sp.an.getByteTimeDomainData(sp.buf);
       var sum = 0;
       for(var i = 0; i < sp.buf.length; i++){ var x = (sp.buf[i] - 128) / 128; sum += x * x; }
@@ -21808,11 +21834,13 @@ async function v140StartRecorder(sp){
       if(rms > 0.02) sp.openMs += 120; else sp.silenceMs += 120;
     }, 120);
   }catch(e){
+    if(v140.speech !== sp || sp._sid !== sid) return;
+    if(sp.status !== 'recording') return;
     sp.status = 'error'; sp.error = '没有拿到麦克风权限，可在系统设置里允许后重试。';
     v140RenderModal();
   }
 }
-function v140StartRecognition(sp){
+function v140StartRecognition(sp, sid){
   try{
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR) return;
@@ -21820,6 +21848,7 @@ function v140StartRecognition(sp){
     r.lang = 'zh-CN'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     var finalText = '';
     r.onresult = function(e){
+      if(v140.speech !== sp || sp._sid !== sid) return;
       var interim = '';
       for(var i = e.resultIndex; i < e.results.length; i++){
         var res = e.results[i];
@@ -21829,9 +21858,12 @@ function v140StartRecognition(sp){
       sp.heard = finalText; sp.interim = interim || finalText;
     };
     r.onerror = function(){};
-    r.onend = function(){ try{ if(sp.status === 'recording' && !sp._stopping) v140StopSpeech(); }catch(e){} };
+    /* v1.27.0：关键修复！很多安卓手机/学习机的系统语音识别服务不可用，一启动就立刻 onerror→onend；
+       以前这里 onend 会自动调用停止录音，导致孩子一点“开始跟读/再读一次”就闪一下直接跳评分页。
+       现在识别结束只表示“转写结束”，绝不再自动结束录音，必须由孩子点“读完了，看评分”或听到自然停止才评分。 */
+    r.onend = function(){ try{ if(sp.recog === r) sp.recog = null; }catch(e){} };
     sp.recog = r;
-    r.start();
+    try{ r.start(); }catch(e){ try{ if(sp.recog === r) sp.recog = null; }catch(_){} }
   }catch(e){}
 }
 function v140StopSpeech(){
@@ -21840,10 +21872,8 @@ function v140StopSpeech(){
   sp._stopping = true;
   clearInterval(sp.timer); clearInterval(sp.volTimer);
   sp.seconds = Math.max(1, Math.round((Date.now() - sp.t0) / 1000));
-  try{ if(sp.recog) sp.recog.stop(); }catch(e){}
-  try{ if(sp.mr && sp.mr.state !== 'inactive') sp.mr.stop(); }catch(e){}
+  try{ if(sp.recog){ var r = sp.recog; sp.recog = null; if(r.abort) r.abort(); else r.stop(); } }catch(e){}
   sp.score = v140ScoreSpeech(sp.text, sp.heard, {seconds:sp.seconds, openMs:sp.openMs, silenceMs:sp.silenceMs, words:!!sp.words});
-  sp.status = 'done';
   /* v1.8.0：无论是否盖章，每次跟读评分都计入“我的 · 朗读小脚印”，不打卡也有积累反馈 */
   try{ v140BumpSpeechStats(sp); }catch(e){}
   /* v1.6.0 防伪：通用积累每句必须“跟读评分达标”才回写已读、解锁收藏；不达标不标记，孩子可再读。
@@ -21879,8 +21909,33 @@ function v140StopSpeech(){
       }
     }
   }catch(e){}
-  v140RenderModal();
-  setTimeout(function(){ if(v140.speech === sp && sp.status === 'done' && sp.url) v140RenderModal(); }, 700);
+  /* v1.27.0：等录音 onstop 把音频文件整理好（拿到可播放 url、存进朗读记录）后再切评分页，只渲染一次；最多兜底等 1.2 秒 */
+  sp.status = 'finishing';
+  sp._finalized = false;
+  var finalize = function(){
+    if(v140.speech !== sp || sp._finalized) return;
+    sp._finalized = true;
+    try{ clearTimeout(sp._finishTimer); }catch(e){}
+    sp._finish = null;
+    if(sp._cancelled) return;
+    /* 兜底路径（onstop 丢失）时也把麦克风放掉，避免占用麦克风 */
+    try{ if(sp.stream) sp.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    try{ if(sp.ac && sp.ac.state !== 'closed') sp.ac.close(); }catch(e){}
+    sp.stream = null; sp.ac = null; sp.an = null; sp.mr = null;
+    sp.status = 'done';
+    v140RenderModal();
+  };
+  sp._finish = finalize;
+  if(sp.mr && sp.mr.state !== 'inactive'){
+    try{ sp.mr.stop(); }catch(e){ finalize(); }
+    sp._finishTimer = setTimeout(function(){
+      if(v140.speech !== sp || sp._finalized) return;
+      try{ if(sp.mr){ var m = sp.mr; sp.mr = null; m.onstop = null; if(m.state !== 'inactive') m.stop(); } }catch(e){}
+      finalize();
+    }, 1200);
+  }else{
+    finalize();
+  }
 }
 function v140SaveSpeechRec(sp, blob){
   try{
@@ -21907,9 +21962,12 @@ function v140SaveSpeechRec(sp, blob){
 function v140CloseSpeech(){
   var sp = v140.speech;
   if(sp){
-    try{ if(sp.recog){ if(sp.recog.abort) sp.recog.abort(); else sp.recog.stop(); } }catch(e){}
-    try{ if(sp.mr && sp.mr.state !== 'inactive') sp.mr.stop(); }catch(e){}
+    sp._cancelled = true;
+    try{ clearTimeout(sp._finishTimer); }catch(e){}
+    try{ if(sp.recog){ var r = sp.recog; sp.recog = null; if(r.abort) r.abort(); else r.stop(); } }catch(e){}
+    try{ if(sp.mr){ var m = sp.mr; m.onstop = null; if(m.state !== 'inactive') m.stop(); } }catch(e){}
     try{ if(sp.stream) sp.stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+    try{ if(sp.ac && sp.ac.state !== 'closed') sp.ac.close(); }catch(e){}
     clearInterval(sp.timer); clearInterval(sp.volTimer);
   }
   v140.speech = null;
@@ -22734,6 +22792,32 @@ html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
   fit();
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', function(){ setTimeout(fit, 150); });
+})();
+</script>
+
+<!-- v1.27.0：锁定适配比例，禁止双指缩放/双击缩放/长按误选，减少误触 -->
+<style id="nozoom-style">
+html,body{touch-action:pan-y;-ms-touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#xm-app{touch-action:pan-y}
+#xm-app button,#xm-app a,#xm-app [role="button"],#xm-app .bkchip,#xm-app .kreadbtn,#xm-app .stampbtn,#xm-app .micbtn,#xm-app .pickbar,#xm-app .tab{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#xm-app input,#xm-app textarea,#xm-app select,#xm-app [contenteditable="true"]{-webkit-user-select:text;user-select:text}
+</style>
+<script id="nozoom-guard">
+(function(){
+  var d = document;
+  function blockPinch(e){ if(e && e.touches && e.touches.length > 1 && e.cancelable) e.preventDefault(); }
+  d.addEventListener('touchstart', blockPinch, {passive:false, capture:true});
+  d.addEventListener('touchmove', blockPinch, {passive:false, capture:true});
+  var noGesture = function(e){ if(e && e.cancelable) e.preventDefault(); };
+  d.addEventListener('gesturestart', noGesture, {passive:false, capture:true});
+  d.addEventListener('gesturechange', noGesture, {passive:false, capture:true});
+  d.addEventListener('gestureend', noGesture, {passive:false, capture:true});
+  d.addEventListener('wheel', function(e){ if(e && e.ctrlKey && e.cancelable) e.preventDefault(); }, {passive:false, capture:true});
+  d.addEventListener('dblclick', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+    if(e.cancelable) e.preventDefault();
+  }, {passive:false, capture:true});
 })();
 </script>
 
