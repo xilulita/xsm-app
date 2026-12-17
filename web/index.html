@@ -21772,14 +21772,8 @@ function v140StartSpeech(){
   v140StartRecorder(sp, sp._sid);
   v140StartRecognition(sp, sp._sid);
   clearInterval(sp.timer);
-  var curSid = sp._sid;
-  sp.timer = setInterval(function(){
-    if(v140.speech !== sp || sp.status !== 'recording' || sp._sid !== curSid) return;
-    sp.seconds = Math.round((Date.now() - sp.t0) / 1000);
-    var t = document.getElementById('spTime'); if(t) t.textContent = fmt(sp.seconds);
-    var v = document.getElementById('spVol'); if(v) v.style.width = Math.round(Math.min(1, sp.level || 0) * 100) + '%';
-    var it = document.getElementById('spInterim'); if(it && sp.interim) it.textContent = sp.interim;
-  }, 120);
+  /* v1.29.0：计时器不再在点击瞬间启动，而是等麦克风真正开始录音（mr.start）后再跑，
+     避免“再读一次”时权限/开麦稍慢，计时先闪到 00:01、录音就绪重置后又跳回 00:00。 */
   v140RenderModal();
 }
 async function v140StartRecorder(sp, sid){
@@ -21823,6 +21817,17 @@ async function v140StartRecorder(sp, sid){
     };
     mr.start();
     sp.t0 = Date.now();
+    sp.seconds = 0;
+    var t0El = document.getElementById('spTime'); if(t0El) t0El.textContent = '00:00';
+    clearInterval(sp.timer);
+    var curSid = sp._sid;
+    sp.timer = setInterval(function(){
+      if(v140.speech !== sp || sp.status !== 'recording' || sp._sid !== curSid || sp._stopping) return;
+      sp.seconds = Math.floor((Date.now() - sp.t0) / 1000);
+      var t = document.getElementById('spTime'); if(t) t.textContent = fmt(sp.seconds);
+      var v = document.getElementById('spVol'); if(v) v.style.width = Math.round(Math.min(1, sp.level || 0) * 100) + '%';
+      var it = document.getElementById('spInterim'); if(it && sp.interim) it.textContent = sp.interim;
+    }, 120);
     clearInterval(sp.volTimer);
     sp.volTimer = setInterval(function(){
       if(v140.speech !== sp || sp.status !== 'recording' || sp._sid !== sid || !sp.an) return;
