@@ -22782,8 +22782,10 @@ html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
       return;
     }
     root.classList.add('xm-tablet'); document.body.classList.add('xm-tablet');
-    var z=Math.min(1.45, Math.max(1.22, Math.min(w/460, h/760)));
-    z=Math.max(z, Math.min(1.6, w/900));
+    // v1.28.0：手机横屏/折叠屏横放（高度不足 520）不做放大，按 1:1 全宽排版，避免只露出一两张卡片
+    var shortLand = (w > h && h < 520);
+    var z = shortLand ? 1 : Math.min(1.45, Math.max(1.22, Math.min(w/460, h/760)));
+    if(!shortLand) z=Math.max(z, Math.min(1.6, w/900));
     z=Math.round(z*1000)/1000;
     app.style.position='fixed'; app.style.left='0'; app.style.top='0';
     app.style.width=(w/z)+'px'; app.style.height=(h/z)+'px';
