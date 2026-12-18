@@ -179,9 +179,7 @@
   body.is-harmony-next .device-tip.harmony{display:block}
   body.is-harmony-compat .device-tip.harmony-compat{display:block}
   body.is-harmony-next .device-tip.android{display:none}
-  body.is-harmony-next #androidCard,body.is-harmony-next #iosCard{display:none}
   body.is-harmony-compat .device-tip.android{display:none}
-  body.is-android:not(.is-harmony-compat) #harmonyCard,body.is-ios #harmonyCard{display:none}
   .card-head .dot.harmony{background:var(--hm)}
   .badge.harmony{background:var(--hm)}
   .hm-tip{margin:0 0 12px;font-size:12.5px;color:#3E5678;background:#EEF5FF;border:1px solid #CFE0FA;border-radius:13px;padding:10px 12px;line-height:1.7;display:none}
@@ -200,6 +198,27 @@
   .key.harmony{border-color:var(--hm);color:var(--hm-d);box-shadow:0 2px 0 rgba(43,85,144,.16)}
   .tap.harmony{color:var(--hm-d)}
 
+  /* v1.32：顶部三系统切换，只显示所选系统页面，页面更短 */
+  .sys-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+  .sys-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid var(--line);
+           background:var(--card);border-radius:18px;padding:11px 6px 10px;cursor:pointer;line-height:1.25;
+           color:#6B5F4E;font-weight:800;font-size:14px;box-shadow:0 10px 22px -18px rgba(90,60,30,.55);
+           transition:transform .12s,background .18s,border-color .18s,color .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+  .sys-tab .tab-ic{font-size:21px;line-height:1.15}
+  .sys-tab .tab-sub{font-size:10.5px;font-weight:700;color:var(--sub);margin-top:1px}
+  .sys-tab:active{transform:scale(.97)}
+  .sys-tab.active{color:#fff;border-color:transparent}
+  .sys-tab.active .tab-sub{color:rgba(255,255,255,.86)}
+  .sys-tab[data-sys="android"].active{background:linear-gradient(135deg,var(--main-l),var(--main) 55%,var(--main-d));box-shadow:0 14px 26px -14px rgba(196,87,63,.95)}
+  .sys-tab[data-sys="ios"].active{background:linear-gradient(135deg,#9B86C4,var(--ios) 55%,var(--ios-d));box-shadow:0 14px 26px -14px rgba(110,90,147,.95)}
+  .sys-tab[data-sys="harmony"].active{background:linear-gradient(135deg,#6094D6,var(--hm) 55%,var(--hm-d));box-shadow:0 14px 26px -14px rgba(43,85,144,.9)}
+  .device-tip{display:none!important}
+  .sys-panel{display:none;margin-top:13px}
+  .sys-panel.active{display:block}
+  .sys-panel .card-head{cursor:default}
+  .sys-panel .card-head .arrow{display:none}
+  .sys-panel .card-head .badge{display:none!important}
+  .sys-panel.collapsed .card-body{display:block}
   details.faq{margin-top:12px;border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}
   details.faq summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
   details.faq summary::-webkit-details-marker{display:none}
@@ -284,6 +303,12 @@
   <div class="device-tip harmony">🌀 已识别到你是<b>鸿蒙系统（纯血鸿蒙）</b>，不能装安卓包，跟着下面蓝色卡片用网页版即可</div>
   <div class="device-tip harmony-compat">🌀 已识别到你是<b>鸿蒙系统</b>，可直接安装安卓安装包；如果被纯净模式拦住，也可按蓝色卡片直接用网页版</div>
 
+  <!-- 三个系统切换 -->
+  <div class="sys-tabs" role="tablist" aria-label="选择设备系统">
+    <button type="button" class="sys-tab" data-sys="android" role="tab" aria-selected="false"><span class="tab-ic">🤖</span><span>安卓</span><span class="tab-sub">下载安装包</span></button>
+    <button type="button" class="sys-tab" data-sys="ios" role="tab" aria-selected="false"><span class="tab-ic">🍎</span><span>苹果</span><span class="tab-sub">添加到桌面</span></button>
+    <button type="button" class="sys-tab" data-sys="harmony" role="tab" aria-selected="false"><span class="tab-ic">🌀</span><span>鸿蒙</span><span class="tab-sub">网页版 / 安装包</span></button>
+  </div>
   <!-- 微信内顶部提示条 -->
   <div class="wx-banner" id="wxBanner">
     <span class="ic">⚠️</span>
@@ -303,7 +328,7 @@
   </div>
 
   <!-- ============ 安卓卡片 ============ -->
-  <section class="card" id="androidCard">
+  <section class="card sys-panel" id="androidCard" data-sys="android">
     <div class="card-head" data-toggle="androidCard">
       <h2><span class="dot"></span><svg class="ic lg"><use href="#i-phone"/></svg>安卓手机 · 下载安装（看图操作）</h2>
       <span class="badge" id="androidBadge" style="display:none">当前设备</span>
@@ -397,7 +422,7 @@
   </section>
 
   <!-- ============ 鸿蒙卡片 ============ -->
-  <section class="card" id="harmonyCard">
+  <section class="card sys-panel" id="harmonyCard" data-sys="harmony">
     <div class="card-head" data-toggle="harmonyCard">
       <h2><span class="dot harmony"></span>🌀 鸿蒙系统 · 直接用网页版（添加到桌面）</h2>
       <span class="badge harmony" id="harmonyBadge" style="display:none">当前设备</span>
@@ -408,7 +433,7 @@
         <div class="big">🌀</div>
         <div class="txt"><b>纯血鸿蒙（HarmonyOS NEXT / 5.0 及以上）不能安装安卓安装包。</b><br>不用下载，把网页版「添加到桌面」就能全屏使用，桌面也会出现 🌱 小书苗图标，功能和 App 一样。</div>
       </div>
-      <div class="harmony-note">如果手机是 <b>鸿蒙 4 及以下（兼容安卓）</b>，也可以装上面的安卓安装包；如果提示纯净模式或安装失败，直接用下面这个网页版最省事。</div>
+      <div class="harmony-note">如果手机是 <b>鸿蒙 4 及以下（兼容安卓）</b>，点顶部「安卓」按钮也能下载安卓安装包；如果提示纯净模式或安装失败，直接用下面这个网页版最省事。</div>
 
       <a class="dl harmony-btn pulse" id="hmOpenWeb" href="./web/index.html">
         <svg class="ic"><use href="#i-browser"/></svg>
@@ -436,7 +461,7 @@
     </div>
   </section>
   <!-- ============ 苹果卡片 ============ -->
-  <section class="card" id="iosCard">
+  <section class="card sys-panel" id="iosCard" data-sys="ios">
     <div class="card-head" data-toggle="iosCard">
       <h2><span class="dot ios"></span>🍎 苹果手机 / iPad · 添加到桌面</h2>
       <span class="badge ios" id="iosBadge" style="display:none">当前设备</span>
@@ -559,19 +584,19 @@
   if(isIOS && ib) ib.style.display = 'inline-block';
 
   function setCollapsed(id, c){ var el=document.getElementById(id); if(el) el.classList.toggle('collapsed', !!c); }
-  if(isHarmonyNext){ setCollapsed('androidCard', true); setCollapsed('iosCard', true); setCollapsed('harmonyCard', false); }
-  else if(isHarmonyCompat){ setCollapsed('androidCard', false); setCollapsed('harmonyCard', true); setCollapsed('iosCard', true); }
-  else if(isAndroid){ setCollapsed('iosCard', true); setCollapsed('harmonyCard', true); setCollapsed('androidCard', false); }
-  else if(isIOS){ setCollapsed('androidCard', true); setCollapsed('harmonyCard', true); setCollapsed('iosCard', false); }
-  else { setCollapsed('androidCard', false); setCollapsed('iosCard', false); setCollapsed('harmonyCard', true); }
-
-  var heads = document.querySelectorAll('[data-toggle]');
-  for(var h=0; h<heads.length; h++){
-    heads[h].addEventListener('click', function(){
-      var el = document.getElementById(this.getAttribute('data-toggle'));
-      if(el) el.classList.toggle('collapsed');
-    });
+  var panels = document.querySelectorAll('.sys-panel');
+  var tabBtns = document.querySelectorAll('.sys-tab');
+  function selectSys(sys){
+    for(var i=0;i<panels.length;i++){ panels[i].classList.toggle('active', panels[i].getAttribute('data-sys') === sys); panels[i].classList.remove('collapsed'); }
+    for(var j=0;j<tabBtns.length;j++){ var on = tabBtns[j].getAttribute('data-sys') === sys; tabBtns[j].classList.toggle('active', on); tabBtns[j].setAttribute('aria-selected', on ? 'true' : 'false'); }
   }
+  for(var t=0;t<tabBtns.length;t++){
+    tabBtns[t].addEventListener('click', function(){ selectSys(this.getAttribute('data-sys')); });
+  }
+  /* 默认按设备自动选中对应系统；识别不到时默认安卓，家长也可自己点上方的按钮切换 */
+  if(isHarmony) selectSys('harmony');
+  else if(isIOS) selectSys('ios');
+  else selectSys('android');
 
   var mask = document.getElementById('wxMask');
   var banner = document.getElementById('wxBanner');
