@@ -3007,6 +3007,19 @@ body.xm-native #xm-app .panel{display:none!important}
   })();
   window.__XM_NATIVE__ = IS_NATIVE;
   if(IS_NATIVE && document.body) document.body.classList.add('xm-native');
+  /* v1.31.0 鸿蒙系统识别：HarmonyOS 2~4（兼容安卓）走安卓 WebView/安装包，HarmonyOS NEXT（纯血鸿蒙）引导用网页版 */
+  const __XM_UA__ = (function(){ try{ return navigator.userAgent || ''; }catch(e){ return ''; } })();
+  const IS_HARMONY = /HarmonyOS|OpenHarmony|ArkWeb|HMSCore|HUAWEI/i.test(__XM_UA__);
+  const IS_HARMONY_NEXT = IS_HARMONY && !/Android/i.test(__XM_UA__);
+  window.__XM_HARMONY__ = IS_HARMONY;
+  window.__XM_HARMONY_NEXT__ = IS_HARMONY_NEXT;
+  try{
+    var __hCls = IS_HARMONY_NEXT ? 'xm-harmony xm-harmony-next' : (IS_HARMONY ? 'xm-harmony xm-harmony-compat' : '');
+    if(__hCls){
+      document.documentElement.classList.add.apply(document.documentElement.classList, __hCls.split(' '));
+      if(document.body) document.body.classList.add.apply(document.body.classList, __hCls.split(' '));
+    }
+  }catch(e){}
   /* 向原生壳申请麦克风运行时权限。
      v1.8.0 新协议（修复安卓首次授权后闪退）：壳注入 XMNative.requestAudioPermission(cbId)，
      原生自己接管系统授权弹窗与 onRequestPermissionsResult，结果通过全局
@@ -18279,6 +18292,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       var ua = nav.userAgent || '';
       var isIOS = /iphone|ipad|ipod/i.test(ua) || (nav.maxTouchPoints > 1 && /macintosh/i.test(ua) && /mac/i.test(nav.platform || ''));
       var isAndroid = /android/i.test(ua);
+      var isHarmony = window.__XM_HARMONY__ === true;
+      var isHarmonyNext = window.__XM_HARMONY_NEXT__ === true;
       var isWeChat = /micromessenger/i.test(ua);
 
       window.addEventListener('beforeinstallprompt', function(e){
@@ -18300,7 +18315,9 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         setTimeout(function(){ sheet.classList.add('open'); mask.classList.add('open'); }, 30);
       }
       function wxTip(){
-        return isWeChat ? '<div class="pwa-wx">如果你是在微信里打开的，请先点右上角「···」，选择「在浏览器中打开」（iPhone 用 Safari，安卓用 Chrome 或系统浏览器），再按下面步骤安装。</div>' : '';
+        if(!isWeChat) return '';
+        if(isHarmonyNext) return '<div class="pwa-wx">鸿蒙系统请先点右上角「···」，选择「在浏览器中打开」（用华为浏览器或系统浏览器），再按下面步骤添加到桌面。</div>';
+        return '<div class="pwa-wx">如果你是在微信里打开的，请先点右上角「···」，选择「在浏览器中打开」（iPhone 用 Safari，安卓用 Chrome 或系统浏览器），再按下面步骤安装。</div>';
       }
       /* 浏览器支持一键安装时，卡片顶部给主按钮；唤起失败时在按钮下方提示走手动步骤 */
       function primaryBlock(){
@@ -18334,6 +18351,15 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
             '<div class="pwa-step"><span class="n">3</span><div class="t">确认后，桌面就会出现「小书苗」图标。</div></div>' +
           '</div>' +
           '<div class="pwa-tip">如果地址栏右侧出现安装小图标，点它也可以直接安装。</div>';
+      }
+      function harmonyHtml(){
+        return wxTip() +
+          '<div class="pwa-steps">' +
+            '<div class="pwa-step"><span class="n">1</span><div class="t">用<b>华为浏览器 / 系统浏览器</b>打开小书苗网页版（微信里先点右上角「···」→「在浏览器打开」）。</div></div>' +
+            '<div class="pwa-step"><span class="n">2</span><div class="t">点浏览器底部或右下角的<b>「≡ / ⋮」菜单</b>。</div></div>' +
+            '<div class="pwa-step"><span class="n">3</span><div class="t">选择<b>「添加到桌面」</b>（有的版本叫“添加到主屏幕 / 安装应用”），确认后桌面就会出现「小书苗」。</div></div>' +
+          '</div>' +
+          '<div class="pwa-tip">纯血鸿蒙（HarmonyOS NEXT）不能安装安卓安装包，添加到桌面后功能和 App 一样，也能离线使用。</div>';
       }
       function desktopHtml(){
         return primaryBlock() +
@@ -18369,6 +18395,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }
       function showGuide(){
         if(isIOS) openSheet(iosHtml());
+        else if(isHarmonyNext) openSheet(harmonyHtml());
         else if(isAndroid) openSheet(androidHtml());
         else openSheet(desktopHtml());
       }
@@ -21818,7 +21845,25 @@ async function v140StartRecorder(sp, sid){
     sp.an = an;
     sp.buf = new Uint8Array(an.fftSize);
     var chunks = [];
-    var mr = new MediaRecorder(stream);
+    /* v1.31.0 鸿蒙/华为设备兼容：优先选本机支持的录音格式（部分鸿蒙/华为浏览器只支持 mp4 或 aac），失败再回退默认 */
+    var mr = null;
+    try{
+      var __mime = '';
+      if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+        var __cands = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/aac'];
+        for(var __mi = 0; __mi < __cands.length; __mi++){
+          if(MediaRecorder.isTypeSupported(__cands[__mi])){ __mime = __cands[__mi]; break; }
+        }
+      }
+      mr = __mime ? new MediaRecorder(stream, {mimeType: __mime}) : new MediaRecorder(stream);
+    }catch(e){
+      try{ mr = new MediaRecorder(stream); }catch(e2){ mr = null; }
+    }
+    if(!mr){
+      try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      try{ if(ac && ac.state !== 'closed') ac.close(); }catch(e){}
+      sp.status = 'error'; sp.error = '当前浏览器不支持录音，请换用华为浏览器或系统浏览器打开。'; v140RenderModal(); return;
+    }
     sp.mr = mr;
     mr.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
     mr.onerror = function(){};
@@ -22821,6 +22866,16 @@ html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
 })();
 </script>
 
+<!-- v1.31.0：鸿蒙系统（HarmonyOS 2~4 / NEXT）显示与网页版适配 -->
+<style id="harmony-style">
+html.xm-harmony, html.xm-harmony body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.xm-harmony #xm-app, html.xm-harmony #xm-app{font-family:"HarmonyOS Sans SC","HarmonyOS Sans","Huawei Sans",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+/* 鸿蒙系统底部手势条安全区兜底：即使 env() 返回 0，也给底部导航留出一点空间 */
+body.xm-harmony #xm-app .nav{padding-bottom:max(calc(10px + env(safe-area-inset-bottom)),14px)}
+body.xm-harmony #xm-app .pickbar,body.xm-harmony #xm-app .bkdonebar{padding-bottom:max(calc(14px + env(safe-area-inset-bottom)),16px)}
+/* 鸿蒙 NEXT 浏览器里不显示安卓安装包入口文案 */
+body.xm-harmony-next .pwa-apk{display:none!important}
+</style>
 <!-- v1.30.0：听读积累右下角盖章按钮——未完成置灰、完成高亮呼吸圈 + 点按反馈 -->
 <style id="stamp-hl-style">
 #xm-app .stampbtn{position:relative;-webkit-tap-highlight-color:transparent;transition:transform .14s ease,box-shadow .2s ease,filter .16s ease,background .2s ease}

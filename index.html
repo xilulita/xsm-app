@@ -15,7 +15,7 @@
     color-scheme:light;
     --bg:#FBF5EA; --card:#FFFCF6; --ink:#3A342C; --sub:#8C7F6C;
     --main:#E4705B; --main-d:#C4573F; --main-l:#EC8269; --line:#EBDEC8;
-    --yellow:#F3C860; --green:#B9CE9E; --purple:#C9B7E2; --ios:#7C66A8; --ios-d:#6E5A93;
+    --yellow:#F3C860; --green:#B9CE9E; --purple:#C9B7E2; --ios:#7C66A8; --ios-d:#6E5A93; --hm:#3B6FB6; --hm-d:#2B5590;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
@@ -173,6 +173,33 @@
   .ios-hero .txt{font-size:12.8px;color:#5E5470;line-height:1.65}
   .ios-hero .txt b{color:var(--ios-d);font-size:13.8px}
 
+  /* 鸿蒙系统（HarmonyOS）适配 */
+  .device-tip.harmony{color:var(--hm-d);background:#EEF5FF;border-color:#CFE0FA}
+  .device-tip.harmony-compat{color:#3E5678;background:#EEF5FF;border-color:#CFE0FA}
+  body.is-harmony-next .device-tip.harmony{display:block}
+  body.is-harmony-compat .device-tip.harmony-compat{display:block}
+  body.is-harmony-next .device-tip.android{display:none}
+  body.is-harmony-next #androidCard,body.is-harmony-next #iosCard{display:none}
+  body.is-harmony-compat .device-tip.android{display:none}
+  body.is-android:not(.is-harmony-compat) #harmonyCard,body.is-ios #harmonyCard{display:none}
+  .card-head .dot.harmony{background:var(--hm)}
+  .badge.harmony{background:var(--hm)}
+  .hm-tip{margin:0 0 12px;font-size:12.5px;color:#3E5678;background:#EEF5FF;border:1px solid #CFE0FA;border-radius:13px;padding:10px 12px;line-height:1.7;display:none}
+  body.is-harmony-compat .hm-tip{display:block}
+  .harmony-hero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#EEF5FF,#E3EEFC);border:1px solid #CFE0FA;border-radius:16px;padding:13px 14px;margin:12px 0 4px}
+  .harmony-hero .big{font-size:32px;line-height:1}
+  .harmony-hero .txt{font-size:12.8px;color:#3E5678;line-height:1.65}
+  .harmony-hero .txt b{color:var(--hm-d);font-size:13.8px}
+  .harmony-note{font-size:13px;color:#3E5678;background:#F3F8FF;border:1px solid #D6E4FA;border-radius:13px;padding:11px 13px;line-height:1.7;margin:10px 0 13px}
+  .harmony-note b{color:var(--hm-d)}
+  .dl.harmony-btn{background:linear-gradient(135deg,#6094D6 0%,var(--hm) 55%,var(--hm-d) 100%);
+              box-shadow:0 18px 32px -14px rgba(43,85,144,.9),inset 0 1px 0 rgba(255,255,255,.30)}
+  .step .sic.harmony{background:#E7F0FD;color:var(--hm-d)}
+  .step .sic.harmony .num{background:var(--hm)}
+  .step .st .st-d b.harmony{color:var(--hm-d)}
+  .key.harmony{border-color:var(--hm);color:var(--hm-d);box-shadow:0 2px 0 rgba(43,85,144,.16)}
+  .tap.harmony{color:var(--hm-d)}
+
   details.faq{margin-top:12px;border:1px solid var(--line);border-radius:15px;background:var(--card);overflow:hidden}
   details.faq summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
   details.faq summary::-webkit-details-marker{display:none}
@@ -254,6 +281,8 @@
 
   <div class="device-tip android">📱 已识别到你是<b>安卓手机</b>，跟着下面橙色卡片操作即可</div>
   <div class="device-tip ios">🍎 已识别到你是<b>苹果手机 / iPad</b>，跟着下面紫色卡片操作即可</div>
+  <div class="device-tip harmony">🌀 已识别到你是<b>鸿蒙系统（纯血鸿蒙）</b>，不能装安卓包，跟着下面蓝色卡片用网页版即可</div>
+  <div class="device-tip harmony-compat">🌀 已识别到你是<b>鸿蒙系统</b>，可直接安装安卓安装包；如果被纯净模式拦住，也可按蓝色卡片直接用网页版</div>
 
   <!-- 微信内顶部提示条 -->
   <div class="wx-banner" id="wxBanner">
@@ -281,6 +310,7 @@
       <span class="arrow">▾</span>
     </div>
     <div class="card-body">
+      <div class="hm-tip" id="hmTip">🌀 <b>鸿蒙 / 华为手机提示：</b>如果安装时提示「纯净模式」或「风险应用」，请先到 <b>设置 → 系统和更新 → 纯净模式</b> 关闭增强防护后再安装；不想折腾也可以直接用下面蓝色卡片里的网页版，功能和 App 一样。</div>
       <p class="hint">安装包约 <b style="color:var(--main-d)">80 MB</b>，安卓 5.1 及以上都能用。点下面大按钮开始下载，<b>建议用国内加速线路</b>，更快更稳。</p>
 
       <a class="dl js-dl pulse" id="dlFast"
@@ -353,7 +383,7 @@
         <summary>📱 不同品牌手机「允许安装」在哪里？<span class="arrow">▾</span></summary>
         <div class="fb">
           <div class="brand-grid">
-            <div class="brand-cell"><b><svg class="ic"><use href="#i-phone"/></svg>华为 / 荣耀</b>设置 → 安全 → 更多安全设置 → 安装未知应用 → 选浏览器或「文件管理」→ 打开允许开关。</div>
+            <div class="brand-cell"><b><svg class="ic"><use href="#i-phone"/></svg>华为 / 荣耀</b>设置 → 安全 → 更多安全设置 → 安装未知应用 → 选浏览器或「文件管理」→ 打开允许开关；鸿蒙若提示纯净模式：设置 → 系统和更新 → 纯净模式 → 关闭增强防护。</div>
             <div class="brand-cell"><b><svg class="ic"><use href="#i-phone"/></svg>小米 / 红米</b>设置 → 应用设置 → 授权管理 → 特殊应用权限 → 安装未知应用 → 选浏览器 → 允许；若提示「纯净模式」，点「继续安装」。</div>
             <div class="brand-cell"><b><svg class="ic"><use href="#i-phone"/></svg>OPPO / realme</b>设置 → 密码与安全（或安全）→ 系统安全 → 安装未知应用 → 允许；安全检测弹窗点「继续安装 / 仍要安装」。</div>
             <div class="brand-cell"><b><svg class="ic"><use href="#i-phone"/></svg>vivo / iQOO</b>设置 → 安全（或密码与安全）→ 更多安全设置 → 安装未知应用 → 允许；弹窗点「继续安装」。</div>
@@ -366,6 +396,45 @@
     </div>
   </section>
 
+  <!-- ============ 鸿蒙卡片 ============ -->
+  <section class="card" id="harmonyCard">
+    <div class="card-head" data-toggle="harmonyCard">
+      <h2><span class="dot harmony"></span>🌀 鸿蒙系统 · 直接用网页版（添加到桌面）</h2>
+      <span class="badge harmony" id="harmonyBadge" style="display:none">当前设备</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="harmony-hero">
+        <div class="big">🌀</div>
+        <div class="txt"><b>纯血鸿蒙（HarmonyOS NEXT / 5.0 及以上）不能安装安卓安装包。</b><br>不用下载，把网页版「添加到桌面」就能全屏使用，桌面也会出现 🌱 小书苗图标，功能和 App 一样。</div>
+      </div>
+      <div class="harmony-note">如果手机是 <b>鸿蒙 4 及以下（兼容安卓）</b>，也可以装上面的安卓安装包；如果提示纯净模式或安装失败，直接用下面这个网页版最省事。</div>
+
+      <a class="dl harmony-btn pulse" id="hmOpenWeb" href="./web/index.html">
+        <svg class="ic"><use href="#i-browser"/></svg>
+        <span>第一步：打开小书苗网页版</span>
+        <span class="tap harmony">👆</span>
+      </a>
+      <div class="dl-meta"><span>不用下载安装包</span><span class="sep"></span><span>打开就能用</span><span class="sep"></span><span>可添加到桌面</span></div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="sic harmony">🌐<span class="num">1</span></div>
+          <div class="st"><div class="st-t">用华为浏览器 / 系统浏览器打开</div><div class="st-d">点上面的蓝色按钮即可；如果是在微信里，先点右上角 <span class="key gray">•••</span> 选择 <span class="key gray">在浏览器打开</span>。</div></div>
+        </div>
+        <div class="step">
+          <div class="sic harmony">☰<span class="num">2</span></div>
+          <div class="st"><div class="st-t">点浏览器底部或右下角的菜单</div><div class="st-d">找到 <span class="key harmony">≡</span> 或 <span class="key harmony">⋮</span> 菜单按钮并点开。</div></div>
+        </div>
+        <div class="step">
+          <div class="sic harmony">📲<span class="num">3</span></div>
+          <div class="st"><div class="st-t">选择「添加到桌面」</div><div class="st-d">有的版本叫 <b class="harmony">添加到主屏幕 / 安装应用</b>；确认后桌面就会出现「小书苗」图标，以后从桌面点开即可。</div></div>
+        </div>
+      </div>
+
+      <div class="brand-note" style="margin-top:12px">💡 网页版和 App 功能一样：听读、跟读录音、打卡、贴纸、快乐读书吧都能用；数据只保存在本机。建议用华为自带浏览器操作。</div>
+    </div>
+  </section>
   <!-- ============ 苹果卡片 ============ -->
   <section class="card" id="iosCard">
     <div class="card-head" data-toggle="iosCard">
@@ -438,6 +507,7 @@
       <b>提示「风险应用 / 禁止安装」？</b> 这是手机的安全提醒，不是病毒。按上面第 3 步允许「安装未知应用」，并点「继续安装 / 仍要安装」即可。<br><br>
       <b>安装后桌面没有图标？</b> 安卓在桌面最后一页或「应用列表 / 应用抽屉」里找 🌱；苹果在桌面往下翻一页，或用 Safari 重新「添加到主屏幕」。<br><br>
       <b>苹果手机能不能直接装安装包？</b> 不能，苹果不允许像安卓那样直接装 APK；用上面的「添加到主屏幕」方式，体验和 App 一样，且不用花钱注册开发者账号。<br><br>
+      <b>鸿蒙系统怎么装？</b> 鸿蒙 4 及以下（兼容安卓）可以直接下载上面的安卓安装包，若提示纯净模式，到「设置 → 系统和更新 → 纯净模式」关闭增强防护；纯血鸿蒙（HarmonyOS NEXT / 5.0 及以上）装不了安卓包，直接用蓝色卡片里的网页版，再「添加到桌面」即可，功能和 App 一样。<br><br>
       <b>换手机 / 卸载后数据还在吗？</b> 数据只存在本机，卸载会清除；可在 App 内「我的 → 数据备份」导出备份，换手机后导入。
     </div>
   </details>
@@ -467,22 +537,33 @@
   var isWeChat = /MicroMessenger/i.test(ua);
   var isQQ = /QQ\//i.test(ua) || /QQBrowser/i.test(ua);
   var isAndroid = /android/i.test(ua);
+  var isHarmony = /HarmonyOS|OpenHarmony|ArkWeb|HMSCore|HUAWEI/i.test(ua);
+  var isHarmonyNext = isHarmony && !isAndroid;      // 纯血鸿蒙（HarmonyOS NEXT / ArkWeb）：装不了 APK
+  var isHarmonyCompat = isHarmony && isAndroid;     // 鸿蒙 2~4：兼容安卓，可装 APK
   var isIOS = /iphone|ipad|ipod/i.test(ua) ||
               (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua) && /mac/i.test(navigator.platform || ''));
   var isNative = window.__XM_NATIVE__ === true || (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 
-  if(isAndroid) document.body.className += ' is-android';
+  if(isHarmonyNext) document.body.className += ' is-harmony is-harmony-next';
+  else if(isHarmonyCompat) document.body.className += ' is-android is-harmony is-harmony-compat';
+  else if(isAndroid) document.body.className += ' is-android';
   else if(isIOS) document.body.className += ' is-ios';
   else document.body.className += ' is-desktop';
 
-  var ab = document.getElementById('androidBadge'), ib = document.getElementById('iosBadge');
-  if(isAndroid && ab) ab.style.display = 'inline-block';
+  var ab = document.getElementById('androidBadge'), ib = document.getElementById('iosBadge'), hb = document.getElementById('harmonyBadge');
+  if(isHarmonyNext){
+    if(hb) hb.style.display = 'inline-block';
+  } else if(isHarmonyCompat){
+    if(ab){ ab.style.display = 'inline-block'; ab.textContent = '当前设备 · 鸿蒙'; }
+  } else if(isAndroid && ab) ab.style.display = 'inline-block';
   if(isIOS && ib) ib.style.display = 'inline-block';
 
   function setCollapsed(id, c){ var el=document.getElementById(id); if(el) el.classList.toggle('collapsed', !!c); }
-  if(isAndroid){ setCollapsed('iosCard', true); setCollapsed('androidCard', false); }
-  else if(isIOS){ setCollapsed('androidCard', true); setCollapsed('iosCard', false); }
-  else { setCollapsed('androidCard', false); setCollapsed('iosCard', false); }
+  if(isHarmonyNext){ setCollapsed('androidCard', true); setCollapsed('iosCard', true); setCollapsed('harmonyCard', false); }
+  else if(isHarmonyCompat){ setCollapsed('androidCard', false); setCollapsed('harmonyCard', true); setCollapsed('iosCard', true); }
+  else if(isAndroid){ setCollapsed('iosCard', true); setCollapsed('harmonyCard', true); setCollapsed('androidCard', false); }
+  else if(isIOS){ setCollapsed('androidCard', true); setCollapsed('harmonyCard', true); setCollapsed('iosCard', false); }
+  else { setCollapsed('androidCard', false); setCollapsed('iosCard', false); setCollapsed('harmonyCard', true); }
 
   var heads = document.querySelectorAll('[data-toggle]');
   for(var h=0; h<heads.length; h++){
@@ -501,6 +582,11 @@
     if(banner) banner.classList.add('show');
     if(guide) guide.classList.add('show');
     if(wxText && isIOS) wxText.innerHTML = '苹果手机请先点右上角 <b>•••</b> 选择「在 Safari 打开」，再按紫色卡片添加到主屏幕。';
+    if(wxText && isHarmonyNext){
+      wxText.innerHTML = '鸿蒙系统请先点右上角 <b>•••</b> 选择「在浏览器打开」（华为浏览器），再按蓝色卡片添加到桌面。';
+      var sub = document.querySelector('#wxMask .wx-card .sub');
+      if(sub) sub.innerHTML = '选择「在浏览器打开」<br>（鸿蒙选「华为浏览器」或系统浏览器），再按页面蓝色卡片添加到桌面。';
+    }
   }
   function hideWx(){ if(mask) mask.classList.remove('show'); }
   if(isWeChat || isQQ) showWx();
