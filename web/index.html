@@ -15774,7 +15774,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       </div>
       <div class="pickbar pickbar-step2">
         <div class="pickinfo" id="pickInfo">${pickInfoHtml()}</div>
-        <button type="button" class="stampbtn${stampReady() ? '' : ' locked'}" id="stampBtn" data-act="stamp" aria-disabled="${stampReady() ? 'false' : 'true'}">盖章</button>
+        <button type="button" class="stampbtn${stampReady() ? ' ready' : ' locked'}" id="stampBtn" data-act="stamp" aria-disabled="${stampReady() ? 'false' : 'true'}">盖章</button>
       </div>
     </div>`;
   }
@@ -17751,7 +17751,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     const n = todayChars();
     if(info) info.innerHTML = pickInfoHtml();
     syncGateHintEl();
-    if(btn) btn.disabled = !stampReady();
+    if(btn) xmSyncStampBtn(btn);
     if(cnt) cnt.textContent = state.picked.length + ' 件';
   }
 
@@ -19529,7 +19529,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
     if(state.screen !== 'read') return;
     try{ syncGateHintEl(); }catch(e){}
     const btn = document.getElementById('stampBtn');
-    if(btn) btn.disabled = !stampReady();
+    if(btn) xmSyncStampBtn(btn);
     try{ refreshStep1Gate(); }catch(e){}
   }
 
@@ -20224,7 +20224,7 @@ function v140SyncPickBar(){
     }
     syncGateHintEl();
     var btn = document.getElementById('stampBtn');
-    if(btn) btn.disabled = !stampReady();
+    if(btn) xmSyncStampBtn(btn);
   }catch(e){}
 }
 /* 读书吧：完成按钮卡听读门槛 */
@@ -20931,6 +20931,25 @@ function kdSyncDoneBtn(){
 }
 
 /* ---------- 打卡第二步：底部信息条（字数 + 范文闸门 + 已选/已读） ---------- */
+/* v1.30.0：统一同步右下角盖章按钮状态——永远保持可点（未满足时点按弹“还差什么”），
+   满足后切到 ready 高亮脉冲，不满足保持 locked 置灰。 */
+function xmSyncStampBtn(btn){
+  if(!btn) return;
+  var ready = false;
+  try{ ready = !!stampReady(); }catch(e){ ready = false; }
+  var wasReady = btn.classList.contains('ready');
+  btn.disabled = false;
+  btn.classList.toggle('ready', ready);
+  btn.classList.toggle('locked', !ready);
+  btn.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  if(ready && !wasReady){
+    btn.classList.remove('readyPop');
+    void btn.offsetWidth;
+    btn.classList.add('readyPop');
+    setTimeout(function(){ try{ btn.classList.remove('readyPop'); }catch(e){} }, 520);
+  }
+}
+/* ---------- 打卡第二步：底部信息条（字数 + 范文闸门 + 已选/已读） ---------- */
 function updatePick(){
   try{
     var __sig = (state.selected || []).slice().sort().join('|');
@@ -20953,8 +20972,8 @@ function updatePick(){
     info.innerHTML = pickInfoHtml() + extra;
   }
   syncGateHintEl();
-  /* v1.10.0：盖章按钮不再用 disabled（否则点不出“还差什么”的弹窗），改用 locked 样式 + aria-disabled，点击由 doStamp 弹要求窗 */
-  if(btn){ var __ready = stampReady(); btn.classList.toggle('locked', !__ready); btn.setAttribute('aria-disabled', __ready ? 'false' : 'true'); }
+  /* v1.30.0：统一由 xmSyncStampBtn 刷新高亮/置灰/可点状态 */
+  if(btn) xmSyncStampBtn(btn);
   if(cnt) cnt.textContent = state.picked.length + ' 件';
   v140RefreshPickReadUI();
   try{ v140InjectReadWords(); }catch(e){}
@@ -22802,6 +22821,46 @@ html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
 })();
 </script>
 
+<!-- v1.30.0：听读积累右下角盖章按钮——未完成置灰、完成高亮呼吸圈 + 点按反馈 -->
+<style id="stamp-hl-style">
+#xm-app .stampbtn{position:relative;-webkit-tap-highlight-color:transparent;transition:transform .14s ease,box-shadow .2s ease,filter .16s ease,background .2s ease}
+#xm-app .stampbtn.locked,#xm-app .stampbtn[aria-disabled="true"]{background:linear-gradient(180deg,#F2E9D8,#E9DDC7)!important;color:#A7977C!important;box-shadow:inset 0 0 0 1.5px rgba(190,172,140,.42)!important;cursor:pointer}
+#xm-app .stampbtn.ready{background:linear-gradient(135deg,#FF8B66 0%,#E95B3F 55%,#D94B32 100%)!important;color:#FFF9F2!important;font-weight:900;box-shadow:0 10px 22px -8px rgba(228,80,50,.9),0 0 0 3px rgba(255,184,153,.35),inset 0 1px 0 rgba(255,255,255,.38)!important}
+#xm-app .stampbtn.ready::before{content:"✦";display:inline-block;margin-right:4px;font-size:12px;line-height:1;color:#FFE7A8;transform:translateY(-1px)}
+#xm-app .stampbtn.ready::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;border:2px solid rgba(255,141,102,.7);pointer-events:none;animation:xmStampRing 1.6s ease-out infinite}
+@keyframes xmStampRing{0%{opacity:.85;transform:scale(1)}70%{opacity:0;transform:scale(1.16,1.28)}100%{opacity:0;transform:scale(1.16,1.28)}}
+@keyframes xmStampTap{0%{transform:scale(1)}35%{transform:scale(.9)}70%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes xmStampLockedTap{0%{transform:scale(1)}40%{transform:scale(.955)}100%{transform:scale(1)}}
+@keyframes xmStampReadyPop{0%{transform:scale(1)}35%{transform:scale(1.11)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+#xm-app .stampbtn.ready.readyPop{animation:xmStampReadyPop .46s cubic-bezier(.2,.85,.3,1.3)}
+#xm-app .stampbtn.ready.tapped{animation:xmStampTap .28s cubic-bezier(.25,.9,.3,1.25);transform:scale(.93)}
+#xm-app .stampbtn.locked.tapped{animation:xmStampLockedTap .22s ease;transform:scale(.96)}
+#xm-app .stampbtn.ready:active{transform:translateY(1px) scale(.93);box-shadow:0 3px 8px -3px rgba(196,64,38,.7),0 0 0 2px rgba(255,184,153,.3)!important;filter:brightness(.97)}
+#xm-app .stampbtn.locked:active{transform:scale(.96);filter:brightness(.97)}
+#xm-app.dark .stampbtn.locked,#xm-app.dark .stampbtn[aria-disabled="true"]{background:linear-gradient(180deg,#3B3227,#332B21)!important;color:#93856F!important;box-shadow:inset 0 0 0 1.5px rgba(140,124,98,.35)!important}
+#xm-app.dark .stampbtn.ready{background:linear-gradient(135deg,#FF9A78 0%,#E96549 55%,#CF4E35 100%)!important;color:#FFF8F0!important;box-shadow:0 10px 24px -8px rgba(0,0,0,.65),0 0 0 3px rgba(255,145,110,.22),inset 0 1px 0 rgba(255,255,255,.25)!important}
+</style>
+<script id="stamp-feedback">
+(function(){
+  function tap(btn){
+    if(!btn || btn.disabled) return;
+    btn.classList.remove('tapped'); void btn.offsetWidth; btn.classList.add('tapped');
+    clearTimeout(btn._tapT);
+    btn._tapT = setTimeout(function(){ try{ btn.classList.remove('tapped'); }catch(e){} }, 320);
+  }
+  function onDown(e){
+    var t = e.target;
+    var b = t && t.closest ? t.closest('#stampBtn,.stampbtn[data-act="stamp"]') : null;
+    if(b) tap(b);
+  }
+  if(window.PointerEvent){
+    document.addEventListener('pointerdown', onDown, {passive:true, capture:true});
+  }else{
+    document.addEventListener('touchstart', function(e){ if(e.touches && e.touches.length > 1) return; onDown(e); }, {passive:true, capture:true});
+  }
+  document.addEventListener('animationend', function(e){ var t=e.target; if(t && t.classList && t.classList.contains('tapped')) t.classList.remove('tapped'); }, true);
+})();
+</script>
 <!-- v1.27.0：锁定适配比例，禁止双指缩放/双击缩放/长按误选，减少误触 -->
 <style id="nozoom-style">
 html,body{touch-action:pan-y;-ms-touch-action:pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
