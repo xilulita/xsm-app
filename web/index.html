@@ -18819,6 +18819,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
 
   const TTS = {
     el:null, ctx:null, si:0, anchorSi:0, list:false, rate:1, track:null, lastT:0, saveTimer:null, reqId:0, engine:null, sysPlaying:false,
+    skipTimer:null, lastSkipJumpAt:0,
     ensure(){
       if(this.el) return this.el;
       const a = new Audio();
@@ -18830,8 +18831,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       document.body.appendChild(a);
       a.addEventListener('timeupdate', () => this.onTime());
       a.addEventListener('ended', () => this.onEnded());
-      a.addEventListener('play', () => this.refreshBar());
-      a.addEventListener('pause', () => this.refreshBar());
+      a.addEventListener('play', () => { this.refreshBar(); this.startSkipTimer(); });
+      a.addEventListener('pause', () => { this.refreshBar(); this.stopSkipTimer(); });
       a.addEventListener('error', () => { if(this.ctx){ showToast('这段音频还在准备中，先看文字吧'); this.stop(true); } });
       this.el = a;
       return a;
@@ -18860,7 +18861,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       this.el.playbackRate = this.rate;
       this.initTrack(kind, id, entry);
       const seg = entry.segs[this.si];
-      const target = seg ? seg.start : 0;
+      /* v1.31.1：直接从真实语音起点开播（略留 0.04s 缓冲），点句响应更快、不先听一段前导静音 */
+      const target = seg ? Math.max(0, (typeof seg.a === 'number' ? seg.a : seg.start) - 0.04) : 0;
       const seekTo = () => { if(reqId === this.reqId){ try{ this.el.currentTime = target; }catch(e){} } };
       const self = this;
       if(!sameTrack){
@@ -18889,6 +18891,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       this.highlight(this.si);
       this.scrollToCur();
       this.refreshBar();
+      this.startSkipTimer();
     },
     /* 引擎二：系统 TTS 逐句朗读（无 MP3 的范文/任意句子兜底，语音在系统里、不增大安装包） */
     startSys(kind, id, si, list){
@@ -19052,6 +19055,57 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       /* 系统 TTS 引擎不创建隐藏 Audio 元素，这里必须判空，否则首次系统朗读会抛错 */
       this.lastT = this.el ? (this.el.currentTime || 0) : 0;
     },
+    /* v1.31.1：听书句间顺滑播放——音频每条句子片段自带约 0.9s 尾静音 + 0.18s 拼接静音 + 0.18s 前导静音，
+       实际句间停顿约 1.0~1.3 秒，听起来像卡顿。这里按离线测好的真实语音起止点 a/b 自动跳过静音，
+       只保留约 0.24s 的自然换气停顿；不重新编码音频，所有已缓存音频立即受益。 */
+    startSkipTimer(){
+      if(this.skipTimer) return;
+      const self = this;
+      this.skipTimer = setInterval(function(){ self.tickSkip(); }, 45);
+    },
+    stopSkipTimer(){
+      if(this.skipTimer){ clearInterval(this.skipTimer); this.skipTimer = null; }
+    },
+    tickSkip(){
+      try{
+        if(!this.ctx || this.engine !== 'audio' || !this.el || this.el.paused) return;
+        const segs = (this.ctx.entry && this.ctx.entry.segs) || [];
+        if(!segs.length) return;
+        const t = this.el.currentTime || 0;
+        let lo = 0, hi = segs.length - 1, idx = 0;
+        while(lo <= hi){ const mid = (lo + hi) >> 1; if(segs[mid].start <= t){ idx = mid; lo = mid + 1; } else hi = mid - 1; }
+        const cur = segs[idx];
+        if(!cur) return;
+        const speechEnd = (typeof cur.b === 'number') ? cur.b : (cur.end - 0.86);
+        if(!this.list){
+          /* 单句模式：语音一结束就停，不再干等约 0.9 秒尾静音 */
+          if(t >= speechEnd - 0.04){
+            if(this.track && !this.track.heard[this.si]){
+              this.track.heard[this.si] = true;
+              this.lastHeardN = Object.keys(this.track.heard || {}).length;
+              if(typeof updateGateLive === 'function') updateGateLive();
+              this.scheduleSave();
+            }
+            try{ this.el.pause(); }catch(e){}
+          }
+          return;
+        }
+        const nxt = segs[idx + 1];
+        if(!nxt) return;
+        const nextSpeech = (typeof nxt.a === 'number') ? nxt.a : (nxt.start + 0.19);
+        const rawGap = nextSpeech - speechEnd;
+        if(rawGap < 0.48) return; /* 本来就很短的间隙不动 */
+        const GAP = 0.24; /* 保留的自然换气停顿 */
+        let target = nextSpeech - GAP;
+        if(target < (cur.end || 0) + 0.02) target = (cur.end || 0) + 0.02;
+        if(t >= speechEnd - 0.025 && target > t + 0.035 && target < nextSpeech - 0.04){
+          const now = Date.now();
+          if(now - this.lastSkipJumpAt < 120) return;
+          this.lastSkipJumpAt = now;
+          try{ this.el.currentTime = target; }catch(e){}
+        }
+      }catch(e){}
+    },
     onTime(){
       if(!this.ctx || !this.el) return;
       const segs = this.ctx.entry.segs;
@@ -19076,7 +19130,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         const a0 = Math.max(0, this.anchorSi || 0);
         for(let k = a0; k <= this.si; k++){
           const sg = segs[k];
-          if(sg && t >= (sg.end || 0) - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
+          const __se = sg ? (typeof sg.b === 'number' ? sg.b : (sg.end || 0)) : 0;
+          if(sg && t >= __se - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
         }
         const hn = Object.keys(this.track.heard).length;
         if(changed || hn !== this.lastHeardN){ this.lastHeardN = hn; if(typeof updateGateLive === 'function') updateGateLive(); }
@@ -19084,7 +19139,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }
       if(!this.list){
         const seg = segs[this.si];
-        if(seg && t >= seg.end - 0.06){
+        const __segEnd = seg ? (typeof seg.b === 'number' ? seg.b : seg.end) : 0;
+        if(seg && t >= __segEnd - 0.06){
           /* 单句模式：这一句真正播完才计数 +1（幂等），随后暂停，不补标其它句子 */
           if(this.track && !this.track.heard[this.si]){
             this.track.heard[this.si] = true;
@@ -19117,7 +19173,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           const a0 = Math.max(0, this.anchorSi || 0);
           for(let k = a0; k <= cur; k++){
             const sg = segs[k];
-            if(sg && t >= (sg.end || 0) - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
+            const __se2 = sg ? (typeof sg.b === 'number' ? sg.b : (sg.end || 0)) : 0;
+            if(sg && t >= __se2 - 0.05 && !this.track.heard[k]){ this.track.heard[k] = true; changed = true; }
           }
           if(changed){
             this.lastHeardN = Object.keys(this.track.heard).length;
@@ -19130,6 +19187,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       }catch(e){}
     },
     onEnded(){
+      this.stopSkipTimer();
       /* v1.17.0：若开启“听完自动删除缓存”，整篇音频自然播完后清掉该文件的本机缓存（内置同源音频本就不占 IndexedDB 缓存，删除无害） */
       try{
         if(state.audioAutoDel && this.engine === 'audio' && this.ctx && this.ctx.entry && this.ctx.entry.file){
@@ -19163,7 +19221,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       try{
         if(this.engine === 'audio' && this.el){
           const seg = (this.ctx.entry.segs || [])[si];
-          if(seg && this.el.currentTime >= seg.end - 0.12) si = Math.min(si + 1, (this.ctx.entry.segs || []).length - 1);
+          const __segEnd2 = seg ? (typeof seg.b === 'number' ? seg.b : seg.end) : 0;
+          if(seg && this.el.currentTime >= __segEnd2 - 0.12) si = Math.min(si + 1, (this.ctx.entry.segs || []).length - 1);
         }else if(this.engine === 'sys' && this.track && this.track.heard[si]){
           si = Math.min(si + 1, (this.ctx.entry.segs || []).length - 1);
         }
@@ -19193,7 +19252,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       if(this.el.paused){
         if(!this.list){
           const seg = (this.ctx.entry.segs || [])[this.si];
-          if(seg && this.el.currentTime >= seg.end - 0.12){ this.continueWhole(); return; }
+          const __segEnd3 = seg ? (typeof seg.b === 'number' ? seg.b : seg.end) : 0;
+          if(seg && this.el.currentTime >= __segEnd3 - 0.12){ this.continueWhole(); return; }
         }
         const p = this.el.play(); if(p && p.catch) p.catch(()=>{});
       }
@@ -19208,6 +19268,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       this.refreshBar();
     },
     stop(silent){
+      this.stopSkipTimer();
       if(this.engine === 'sys'){
         this.reqId++;
         SysTTS.cancel();
