@@ -15527,6 +15527,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
         <span class="date">${TODAY.replace('/', ' / ')}<i>${TODAY_WEEK}</i></span>
       </div>
       <div class="scroll home-scroll">
+        <div class="home-grid">
+        <div class="home-col home-col-l">
         <h2 class="hi">今天的句子，<br>要好好收进<span>口袋</span>里。</h2>
         <div class="note">
           <span class="tape"></span>
@@ -15535,6 +15537,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
           <span class="src">——${srcLabel(u)}</span>
           ${state.checked ? '<span class="ministamp"><b>已盖章</b><span>' + TODAY_LABEL + '</span></span>' : ''}
         </div>
+        </div>
+        <div class="home-col home-col-r">
         <div class="sec"><h3>今天捡到的词</h3><b>${u.words.length} 个</b></div>
         <div class="words words-clamp" id="homeWords">${u.words.map(w => '<span class="wchip">' + w + '</span>').join('')}</div>
         <button type="button" class="words-more" id="homeWordsMore" data-act="home-words-toggle" hidden>展开全部 ${u.words.length} 个词 ▾</button>
@@ -15548,6 +15552,8 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
              ${streak > 0 ? '<div class="foot">已连续打卡 ' + streak + ' 天 · 素材本 ' + n + ' 条</div>' : ''}`}
         <div class="sec" style="margin-top:20px"><h3>最近收下</h3>${n > 0 ? `<button type="button" class="linkmore" data-act="go" data-screen="book">全部 ${n} 条 →</button>` : '<button type="button" class="linkmore" data-act="go" data-screen="read">去打卡 →</button>'}</div>
         <div class="recent">${n ? state.materials.slice(0,2).map(m => `<div class="rrow"><span class="rk">${m.kind}</span><span class="rt">${m.kind === '好词' ? m.text : '“' + m.text + '”'}</span><span class="rd">${m.date}</span></div>`).join('') : `<div class="recentempty"><span class="re-ico">${ICO.book}</span><p>还没有收下素材<br>打卡时挑几句喜欢的，就会收在这里</p><button type="button" class="re-go" data-act="go" data-screen="read">去打卡挑素材</button></div>`}</div>
+        </div>
+        </div>
       </div>
       ${nav('home')}
     </div>`;
@@ -15958,7 +15964,7 @@ Object.keys(XM_EXTRA_ESSAYS).forEach(function(uid){
       </div>`).join('');
     return `<div class="scr">
       ${status()}
-      <div class="scroll">
+      <div class="scroll records-scroll">
         <div class="records-head">
           <button type="button" class="back-btn" data-act="back" data-fallback="book" aria-label="返回素材本">‹</button>
           <h2>朗读记录</h2>
@@ -22896,19 +22902,50 @@ html.xm-tablet .pwa-tip, html.xm-tablet .pwa-or{font-size:12.5px}
 (function(){
   var root=document.documentElement, app=document.getElementById('xm-app');
   if(!app) return;
+  function touchCount(){ return (navigator.maxTouchPoints||0); }
+  function isDesktopBrowser(){
+    var ua=navigator.userAgent||'';
+    var plat=navigator.platform||'';
+    var touch=touchCount()>1;
+    // iPadOS 13+ 桌面 UA 仍带 Macintosh，靠触点数区分；Windows 触控本/一体机一律按电脑宽屏处理
+    if(/Windows NT|X11|CrOS|Linux x86_64|Macintosh/i.test(ua)){
+      if(/Macintosh/i.test(ua) && plat==='MacIntel' && touch) return false;
+      if(/Android|iPad|iPhone|HarmonyOS/i.test(ua)) return false;
+      return true;
+    }
+    return false;
+  }
   function isTabletEnv(){
     var w=window.innerWidth;
     if(w<600 || w>1600) return false;
-    var coarse=(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints||0)>0;
+    if(isDesktopBrowser()) return false;
+    var coarse=(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || touchCount()>0;
     if(coarse) return true;
     // 部分学习机/平板浏览器把 pointer 报成 fine，按触屏 UA 兜底（排除 Windows 笔记本）
     return /Android|iPad|Tablet|HarmonyOS/i.test(navigator.userAgent) && !/Windows NT/i.test(navigator.userAgent);
   }
+  /* v1.32.0 宽屏模式：电脑浏览器 ≥1024 一律大屏；横屏大平板（≥1024 且横向）同样走大屏排版、不再整体放大；竖屏平板保留等比放大 */
+  function isWide(){
+    var w=window.innerWidth, h=window.innerHeight;
+    if(w<1024) return false;
+    if(isDesktopBrowser()) return true;
+    return w>h*1.08;
+  }
+  function clearFit(){
+    app.style.position=''; app.style.left=''; app.style.top=''; app.style.width=''; app.style.height=''; app.style.transform=''; app.style.transformOrigin='';
+  }
   function fit(){
     var w=window.innerWidth, h=window.innerHeight;
+    if(isWide()){
+      root.classList.add('xm-wide'); root.classList.remove('xm-tablet');
+      document.body.classList.remove('xm-tablet');
+      clearFit();
+      return;
+    }
+    root.classList.remove('xm-wide');
     if(!isTabletEnv()){
       root.classList.remove('xm-tablet'); document.body.classList.remove('xm-tablet');
-      app.style.position=''; app.style.left=''; app.style.top=''; app.style.width=''; app.style.height=''; app.style.transform=''; app.style.transformOrigin='';
+      clearFit();
       return;
     }
     root.classList.add('xm-tablet'); document.body.classList.add('xm-tablet');
@@ -23002,6 +23039,390 @@ html,body{touch-action:pan-y;-ms-touch-action:pan-y;overscroll-behavior:none;-we
   }, {passive:false, capture:true});
 })();
 </script>
+
+<!-- v1.32.0：电脑网页版大屏布局 + 平板横屏大屏适配（html.xm-wide 由 tablet-fit 统一开关，手机/竖屏平板不受影响） -->
+<style id="wide-screen-style">
+/* —— 大屏窗口外框：隐藏左侧原型介绍，整页变成宽屏应用窗口 —— */
+html.xm-wide,html.xm-wide body{height:100%;margin:0;overflow:hidden;background:#EFE7D8}
+html.xm-wide body #xm-app{
+  display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;padding:0;border-radius:0;
+  background:
+    radial-gradient(1200px 620px at 8% -12%,#FFFBF1 0%,rgba(255,251,241,0) 62%),
+    radial-gradient(1000px 560px at 96% 4%,#EDF2E8 0%,rgba(237,242,232,0) 58%),
+    #F1E9DC;
+}
+html.xm-wide #xm-app .stage{flex:1 1 auto;min-height:0;width:100%;max-width:none;margin:0;padding:20px 28px;display:flex;align-items:stretch;justify-content:center;gap:0}
+html.xm-wide #xm-app .panel{display:none!important}
+html.xm-wide #xm-app .phone{flex:0 1 1180px;width:min(1180px,100%);max-width:1180px;min-width:0;display:flex;flex-direction:column;padding:8px;border-radius:34px}
+html.xm-wide #xm-app .screen{flex:1 1 auto;height:auto;min-height:0;max-height:none;border-radius:27px}
+html.xm-wide #xm-app .status{display:none}
+html.xm-wide #xm-app .scr{background-size:18px 18px}
+html.xm-wide #xm-app .scroll{padding:0 34px 24px}
+html.xm-wide #xm-app .scroll::-webkit-scrollbar{display:none}
+/* 底部导航：居中排布，不拉成超宽一条 */
+html.xm-wide #xm-app .nav{padding:9px 24px 11px;justify-content:center;gap:28px}
+html.xm-wide #xm-app .nav button{flex:0 1 170px;padding:7px 0;font-size:12.5px;letter-spacing:.08em;gap:3px}
+html.xm-wide #xm-app .nav button svg{width:21px;height:21px}
+html.xm-wide #xm-app .nav button.on::after{width:18px;height:2.5px}
+/* 顶部栏与按钮文字整体放大，电脑/平板上都清晰可点 */
+html.xm-wide #xm-app .top{padding:16px 0 0;gap:8px}
+html.xm-wide #xm-app .mark{width:32px;height:32px;border-radius:9px}
+html.xm-wide #xm-app .mark svg{width:17px;height:17px}
+html.xm-wide #xm-app .brand{font-size:15px;letter-spacing:.12em}
+html.xm-wide #xm-app .date{font-size:12.5px;gap:6px}
+html.xm-wide #xm-app .date i{font-size:11px;padding:3px 7px}
+html.xm-wide #xm-app .eye-toggle,html.xm-wide #xm-app .dark-toggle,html.xm-wide #xm-app .guide-toggle{font-size:12.5px;padding:7px 14px}
+html.xm-wide #xm-app .bhead{padding-top:16px}
+html.xm-wide #xm-app .bhead h2,html.xm-wide #xm-app .abhead h2{font-size:32px}
+html.xm-wide #xm-app .bhead p,html.xm-wide #xm-app .bhead-col .syncsub,html.xm-wide #xm-app .bhead-col .bhead-sub{font-size:13.5px;margin-top:7px}
+html.xm-wide #xm-app .bigseg{margin:16px 0 10px;padding:5px;border-radius:14px;gap:5px}
+html.xm-wide #xm-app .bigseg button{padding:11px 0;font-size:14.5px;border-radius:11px}
+html.xm-wide #xm-app .sec{margin:22px 1px 11px}
+html.xm-wide #xm-app .sec h3{font-size:14px;letter-spacing:.1em}
+html.xm-wide #xm-app .sec b{font-size:12px}
+html.xm-wide #xm-app .synctip{font-size:12px;margin:18px 0 8px}
+html.xm-wide #xm-app .outtip{font-size:12.5px;padding:14px 16px;margin-top:20px}
+html.xm-wide #xm-app .outtip b{font-size:13px}
+html.xm-wide #xm-app .back,html.xm-wide #xm-app .rstep,html.xm-wide #xm-app .rtopic{font-size:13px}
+html.xm-wide #xm-app .rbar{padding:12px 34px 10px}
+html.xm-wide #xm-app .rpill{font-size:12px;padding:5px 11px}
+html.xm-wide #xm-app .jump{padding:0 34px 10px}
+html.xm-wide #xm-app .jump button{font-size:12.5px;padding:9px 12px}
+
+/* —— 首页：左「今日句子」右「词 + 印章 + 开始打卡」双栏大屏 —— */
+html.xm-wide #xm-app .home-scroll{padding:12px max(40px,calc((100% - 1030px)/2)) 26px}
+html.xm-wide #xm-app .home-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:24px 46px;align-items:start}
+html.xm-wide #xm-app .home-col{min-width:0}
+html.xm-wide #xm-app .home-scroll .hi{font-size:38px;line-height:1.34;margin:2px 0 0}
+html.xm-wide #xm-app .home-scroll .hi span::after{height:10px;bottom:2px}
+html.xm-wide #xm-app .home-scroll .note{margin-top:20px;padding:30px 28px 24px;border-radius:20px}
+html.xm-wide #xm-app .home-scroll .note .tag{font-size:12px;margin-bottom:12px;padding-bottom:4px}
+html.xm-wide #xm-app .home-scroll .note .quote{font-size:21px;line-height:1.92}
+html.xm-wide #xm-app .home-scroll .note .src{font-size:13px;margin-top:12px}
+html.xm-wide #xm-app .ministamp{width:76px;height:76px;right:18px;bottom:-18px}
+html.xm-wide #xm-app .ministamp b{font-size:16px}
+html.xm-wide #xm-app .ministamp span{font-size:10px}
+html.xm-wide #xm-app .home-col-r .sec{margin:16px 1px 9px}
+html.xm-wide #xm-app .home-col-r .sec:first-child{margin-top:8px}
+html.xm-wide #xm-app .home-scroll .words{gap:9px 10px}
+html.xm-wide #xm-app .home-scroll .wchip{padding:7px 15px;font-size:15px}
+html.xm-wide #xm-app .home-scroll .words-more{margin:12px auto 2px;padding:8px 22px;font-size:12.5px}
+html.xm-wide #xm-app .home-scroll .week{gap:8px;margin-top:3px}
+html.xm-wide #xm-app .home-scroll .week .st{width:42px;height:42px;font-size:14px}
+html.xm-wide #xm-app .home-scroll .cta{margin-top:18px;height:56px;font-size:17px;border-radius:16px}
+html.xm-wide #xm-app .home-scroll .cta-link{font-size:13px}
+html.xm-wide #xm-app .home-scroll .foot{margin-top:10px;font-size:12px}
+html.xm-wide #xm-app .home-scroll .recent{gap:9px;margin-top:8px}
+html.xm-wide #xm-app .rrow{padding:11px 14px;border-radius:12px;gap:9px}
+html.xm-wide #xm-app .rrow .rk{font-size:10.5px;padding:3px 8px}
+html.xm-wide #xm-app .rrow .rt{font-size:13.5px}
+html.xm-wide #xm-app .rrow .rd{font-size:11.5px}
+html.xm-wide #xm-app .recentempty{padding:22px 16px}
+html.xm-wide #xm-app .recentempty p{font-size:13px}
+html.xm-wide #xm-app .re-go{font-size:12.5px}
+html.xm-wide #xm-app .linkmore{font-size:12px}
+
+/* —— 积累册：筛选条拉通，卡片两列，书架变网格 —— */
+html.xm-wide #xm-app .kd-filter{padding:9px 12px;border-radius:15px;margin:4px 0 14px;gap:12px}
+html.xm-wide #xm-app .kd-filter .kdgradebar{gap:8px}
+html.xm-wide #xm-app .kd-filter .kdgradebar .kdg{padding:8px 16px;font-size:13px}
+html.xm-wide #xm-app .kd-filter .kdvolseg{padding:4px;gap:4px}
+html.xm-wide #xm-app .kd-filter .kdvolseg .kvs{padding:8px 16px;font-size:13px}
+html.xm-wide #xm-app .vol-tip{font-size:13px;padding:11px 14px;border-radius:13px}
+html.xm-wide #xm-app .units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html.xm-wide #xm-app .unit{margin-bottom:0;padding:17px 18px;border-radius:16px}
+html.xm-wide #xm-app .unit .urow{flex-wrap:wrap}
+html.xm-wide #xm-app .unit .uno,html.xm-wide #xm-app .unit .ugenre{font-size:11.5px}
+html.xm-wide #xm-app .unit .ustat{font-size:11px}
+html.xm-wide #xm-app .unit b{font-size:19px;line-height:1.5}
+html.xm-wide #xm-app .unit .umeta{font-size:12px}
+html.xm-wide #xm-app .unit:hover{border-color:#E3CDA8;box-shadow:0 14px 24px -22px rgba(96,74,40,.7);transform:translateY(-1px)}
+/* 通用积累：筛选左右排开，卡片两列 */
+html.xm-wide #xm-app .gen-filter{display:flex;align-items:center;gap:12px;padding:9px 12px 10px;border-radius:15px;margin:4px 0 14px}
+html.xm-wide #xm-app .gen-filter .genscene{flex:1 1 auto;flex-wrap:wrap;overflow:visible;gap:7px;padding:0}
+html.xm-wide #xm-app .gen-filter .genscene button{padding:7px 14px;font-size:12.5px}
+html.xm-wide #xm-app .gen-filter .gengradebar.gengradeseg{flex:0 0 360px;padding:4px;gap:4px}
+html.xm-wide #xm-app .gen-filter .gengradebar.gengradeseg button{padding:8px 4px;font-size:12.5px}
+html.xm-wide #xm-app .genlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+html.xm-wide #xm-app .gencard{padding:17px 18px;border-radius:16px}
+html.xm-wide #xm-app .gencard .gc-kind,html.xm-wide #xm-app .gencard .gc-scene{font-size:11.5px;padding:3px 9px;border-radius:8px}
+html.xm-wide #xm-app .gencard .gc-grade{font-size:11px}
+html.xm-wide #xm-app .gc-read,html.xm-wide #xm-app .gc-todo{font-size:11px;padding:3px 8px}
+html.xm-wide #xm-app .gencard .gc-text{font-size:16px;line-height:1.9}
+html.xm-wide #xm-app .gencard .gc-note{font-size:12.5px;margin-top:7px}
+html.xm-wide #xm-app .gencard .gc-acts{gap:10px;margin-top:12px}
+html.xm-wide #xm-app .gencard .gc-btn{height:42px;font-size:13.5px;border-radius:11px}
+html.xm-wide #xm-app .gencard .gc-listen{height:34px;font-size:12.5px}
+html.xm-wide #xm-app .gcl-hint{font-size:12px}
+html.xm-wide #xm-app .gen-more{grid-column:1/-1;height:46px;font-size:14px}
+html.xm-wide #xm-app .gendone-bar{grid-column:1/-1;font-size:13px;padding:13px 16px}
+html.xm-wide #xm-app .empty{grid-column:1/-1}
+html.xm-wide #xm-app .empty b{font-size:20px}
+html.xm-wide #xm-app .empty p{font-size:13px}
+html.xm-wide #xm-app .empty button{font-size:12.5px;padding:9px 16px}
+/* 课外阅读 / 绘本与名著：横滑书架在大屏上改为等宽网格，所有书一眼可见 */
+html.xm-wide #xm-app .kd-out-entry{padding:14px 18px;border-radius:17px;margin-bottom:16px}
+html.xm-wide #xm-app .kd-out-entry .koe-ico{width:44px;height:44px;font-size:22px;border-radius:13px}
+html.xm-wide #xm-app .kd-out-entry .koe-body b{font-size:16px}
+html.xm-wide #xm-app .kd-out-entry .koe-body em{font-size:12.5px}
+html.xm-wide #xm-app .kd-out-entry .koe-go{font-size:13px;padding:8px 16px}
+html.xm-wide #xm-app .kdhero{padding:16px 18px 15px;border-radius:18px;margin-bottom:14px}
+html.xm-wide #xm-app .kdh-head{gap:10px}
+html.xm-wide #xm-app .kdhero .kdvol{font-size:11.5px;padding:3px 11px}
+html.xm-wide #xm-app .kdh-head h3{font-size:19px}
+html.xm-wide #xm-app .kdh-toggle{font-size:12px;padding:5px 12px}
+html.xm-wide #xm-app .kdhero .kdh-goal{font-size:13px;line-height:1.75;-webkit-line-clamp:2}
+html.xm-wide #xm-app .kdmethod{font-size:13px;line-height:1.8}
+html.xm-wide #xm-app .kdsec{margin:20px 2px 10px}
+html.xm-wide #xm-app .kdsec b{font-size:12.5px}
+html.xm-wide #xm-app .kdtag{font-size:12px;padding:4px 12px}
+html.xm-wide #xm-app .kd-track-hint{display:none}
+html.xm-wide #xm-app .kd-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:20px 18px;overflow:visible;padding:4px 2px 18px;margin:0}
+html.xm-wide #xm-app .kdmini{width:auto;flex:none;gap:7px}
+html.xm-wide #xm-app .km-cover{height:188px;border-radius:12px;padding:34px 12px 14px}
+html.xm-wide #xm-app .km-title{font-size:16.5px;line-height:1.38;-webkit-line-clamp:5}
+html.xm-wide #xm-app .km-tag{left:8px;top:8px;font-size:10px;padding:2px 8px}
+html.xm-wide #xm-app .km-audio{right:8px;top:8px;width:24px;height:24px;font-size:13px}
+html.xm-wide #xm-app .km-name{font-size:13.5px;min-height:36px;line-height:1.35}
+html.xm-wide #xm-app .km-sub{font-size:11.5px}
+html.xm-wide #xm-app .kdlib-empty{padding:44px 20px}
+html.xm-wide #xm-app .kdlib-empty b{font-size:17px}
+html.xm-wide #xm-app .kdlib-empty span{font-size:13.5px}
+html.xm-wide #xm-app .kdnote{font-size:11.5px;line-height:1.8}
+
+/* —— 我的页：档案 + 数据左右并排，下面卡片通栏 —— */
+html.xm-wide #xm-app .mine-scroll{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-content:start;padding:16px max(36px,calc((100% - 980px)/2)) 24px}
+html.xm-wide #xm-app .mine-scroll>.mine-hero{grid-column:1;margin:0;padding:22px 20px;border-radius:22px;gap:14px}
+html.xm-wide #xm-app .mine-avatar{width:72px;height:72px}
+html.xm-wide #xm-app .mine-avatar svg{width:38px;height:38px}
+html.xm-wide #xm-app .mine-name{font-size:23px;padding-right:40px}
+html.xm-wide #xm-app .mine-age,html.xm-wide #xm-app .mine-grade{font-size:12px;padding:4px 10px}
+html.xm-wide #xm-app .mine-title-badge{font-size:11.5px;padding:4px 10px}
+html.xm-wide #xm-app .mine-edit{width:36px;height:36px;font-size:15px;top:4px;right:12px}
+html.xm-wide #xm-app .mine-scroll>.mine-stats{grid-column:2;margin:0;gap:12px;height:100%}
+html.xm-wide #xm-app .mine-stats>div{padding:14px 8px;border-radius:17px;display:flex;flex-direction:column;justify-content:center}
+html.xm-wide #xm-app .mine-stats b{font-size:27px}
+html.xm-wide #xm-app .mine-stats span{font-size:12px;margin-top:5px}
+html.xm-wide #xm-app .mine-scroll>.mine-streak{grid-column:1/-1;margin:0;padding:17px 18px;border-radius:18px}
+html.xm-wide #xm-app .mine-streak .ms-ico{width:46px;height:46px;font-size:23px;border-radius:14px}
+html.xm-wide #xm-app .mine-streak .ms-body b{font-size:16px}
+html.xm-wide #xm-app .mine-streak .ms-body>span{font-size:13px}
+html.xm-wide #xm-app .mine-streak .ms-body em{font-size:11.5px}
+html.xm-wide #xm-app .ms-more{font-size:12px}
+html.xm-wide #xm-app .mine-scroll>.mine-fold,html.xm-wide #xm-app .mine-scroll>.mine-tools,html.xm-wide #xm-app .mine-scroll>.mine-foot{grid-column:1/-1;margin-top:0}
+html.xm-wide #xm-app .mine-fold>summary{padding:17px 20px}
+html.xm-wide #xm-app .mine-fold-body{padding:4px 20px 18px}
+html.xm-wide #xm-app .mine-tools{gap:12px}
+html.xm-wide #xm-app .mine-tools button{font-size:14px;padding:14px 10px}
+html.xm-wide #xm-app .mine-foot{font-size:12px;margin-top:4px}
+html.xm-wide #xm-app .mine-rec-entry{font-size:13.5px;padding:12px}
+html.xm-wide #xm-app .ac-box{margin:14px 0 4px;padding:16px 18px}
+html.xm-wide #xm-app .ac-head b{font-size:15px}
+html.xm-wide #xm-app .ac-head span{font-size:12px}
+html.xm-wide #xm-app .ac-row>span{font-size:13px}
+html.xm-wide #xm-app .ac-input{font-size:13px;padding:10px 12px}
+html.xm-wide #xm-app .dc-btn{font-size:13px}
+
+/* —— 贴纸册：8 列网格，进度/分类拉通 —— */
+html.xm-wide #xm-app .abhead{padding-top:16px}
+html.xm-wide #xm-app .abhead .cnt{font-size:13px;padding:5px 12px}
+html.xm-wide #xm-app .subback{font-size:12.5px;padding:8px 14px}
+html.xm-wide #xm-app .streak{padding:15px 18px;border-radius:17px}
+html.xm-wide #xm-app .streak .sl{font-size:11.5px}
+html.xm-wide #xm-app .streak .sl b{font-size:14px}
+html.xm-wide #xm-app .sdots i{height:11px}
+html.xm-wide #xm-app .acats{gap:9px;padding:15px 2px 6px;flex-wrap:wrap;overflow:visible}
+html.xm-wide #xm-app .acat{padding:9px 15px;font-size:13.5px;gap:6px}
+html.xm-wide #xm-app .acat .acat-ico{font-size:15px}
+html.xm-wide #xm-app .acat em{font-size:11px;padding:3px 7px}
+html.xm-wide #xm-app .catsum{padding:15px 18px;border-radius:17px}
+html.xm-wide #xm-app .cs-top b{font-size:18px}
+html.xm-wide #xm-app .cs-top span{font-size:12.5px}
+html.xm-wide #xm-app .catsum p{font-size:12px}
+html.xm-wide #xm-app .grid.stgrid{grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;margin-top:18px}
+html.xm-wide #xm-app button.stk{padding:15px 8px 12px;border-radius:17px}
+html.xm-wide #xm-app .stk-art{max-width:96px}
+html.xm-wide #xm-app .stk b{font-size:13.5px}
+html.xm-wide #xm-app .stk .stk-sub{font-size:10.5px}
+html.xm-wide #xm-app .stk .stk-rar{font-size:9.5px;padding:2px 7px;top:8px;left:8px}
+html.xm-wide #xm-app .stk .stk-badge{width:22px;height:22px;font-size:11px;top:7px;right:7px}
+html.xm-wide #xm-app .albumtip,html.xm-wide #xm-app .rule{font-size:12.5px;line-height:1.75;padding:13px 16px;border-radius:14px}
+html.xm-wide #xm-app .rule b{font-size:13px}
+html.xm-wide #xm-app .reset{font-size:13px}
+
+/* —— 素材本 —— */
+html.xm-wide #xm-app .bstat{gap:12px;margin-top:14px}
+html.xm-wide #xm-app .bstat div{padding:12px 8px;border-radius:14px}
+html.xm-wide #xm-app .bstat b{font-size:22px}
+html.xm-wide #xm-app .bstat span{font-size:11.5px}
+html.xm-wide #xm-app .filters{gap:8px;padding:15px 0 12px}
+html.xm-wide #xm-app .filters button{font-size:12.5px;padding:7px 13px}
+html.xm-wide #xm-app .mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+html.xm-wide #xm-app .mat{padding:16px 18px;border-radius:16px}
+html.xm-wide #xm-app .mat .mk{font-size:11px;padding:3px 8px}
+html.xm-wide #xm-app .mat .mtext{font-size:15.5px;line-height:1.8}
+html.xm-wide #xm-app .mat .mm{font-size:11.5px;margin-top:10px}
+html.xm-wide #xm-app .mlist>.empty{grid-column:1/-1}
+html.xm-wide #xm-app .mimp{font-size:12px}
+html.xm-wide #xm-app .baddbtn{font-size:13px;padding:9px 16px}
+
+/* —— 成长体系 —— */
+html.xm-wide #xm-app .growth-scroll{padding:16px max(36px,calc((100% - 1000px)/2)) 24px}
+html.xm-wide #xm-app .growth-hero{padding:22px 22px 20px;border-radius:22px}
+html.xm-wide #xm-app .growth-hero h2{font-size:28px}
+html.xm-wide #xm-app .growth-hero p,html.xm-wide #xm-app .growth-hero .gh-sub{font-size:13px}
+html.xm-wide #xm-app .growth-hero::after{font-size:104px}
+html.xm-wide #xm-app .growth-tabs{gap:12px;margin:16px 0 14px}
+html.xm-wide #xm-app .growth-tabs button{padding:13px 0;font-size:14px}
+html.xm-wide #xm-app .glist,html.xm-wide #xm-app .gmilestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+html.xm-wide #xm-app .glevel,html.xm-wide #xm-app .gmile{padding:15px 16px;border-radius:17px}
+html.xm-wide #xm-app .glevel .gl-name,html.xm-wide #xm-app .gmile .gm-name{font-size:15px}
+html.xm-wide #xm-app .glevel p,html.xm-wide #xm-app .gmile p{font-size:12.5px;line-height:1.75}
+
+/* —— 打卡完成页 —— */
+html.xm-wide #xm-app .dwrap{padding:0 max(36px,calc((100% - 760px)/2)) 24px}
+html.xm-wide #xm-app .seal{width:132px;height:132px;margin-top:20px}
+html.xm-wide #xm-app .sealin strong{font-size:46px}
+html.xm-wide #xm-app .dtitle{font-size:32px;margin-top:16px}
+html.xm-wide #xm-app .dsub{font-size:13.5px}
+html.xm-wide #xm-app .dquote{margin-top:18px;padding:22px 22px 18px;border-radius:17px}
+html.xm-wide #xm-app .dquote p{font-size:17px;line-height:1.9}
+html.xm-wide #xm-app .dwords span{font-size:12.5px;padding:5px 12px}
+html.xm-wide #xm-app .dsticker{padding:14px 16px;border-radius:16px}
+html.xm-wide #xm-app .dacts{flex-direction:row;align-items:stretch;gap:12px;margin-top:18px}
+html.xm-wide #xm-app .dacts>.cta{flex:1.12 1 0;min-width:0}
+html.xm-wide #xm-app .dacts-row{flex:1 1 0;min-width:0;gap:12px}
+html.xm-wide #xm-app .dacts-row .ghost{flex:1 1 0;min-width:0;height:54px;font-size:14px;border-radius:15px}
+html.xm-wide #xm-app .dfoot{font-size:12px}
+
+/* —— 范文精读：沿用大屏对照，同时把 1180 宽窗口里的正文列放宽到 1060 —— */
+html.xm-wide #xm-app.is-unit .phone{width:min(1180px,100%);border-radius:34px}
+html.xm-wide #xm-app.is-unit .essaytabs,html.xm-wide #xm-app.is-unit .jump,html.xm-wide #xm-app.is-unit .scroll.dual>*{max-width:1060px}
+html.xm-wide #xm-app.is-unit .scroll.dual>*#sec-model{max-width:1080px}
+html.xm-wide #xm-app .unit-guide,html.xm-wide #xm-app .uq{font-size:15.5px;line-height:2}
+html.xm-wide #xm-app .rtext{font-size:17px;line-height:2.05}
+html.xm-wide #xm-app .annot-para-full .rtext{font-size:16.5px}
+html.xm-wide #xm-app .al-note{font-size:14px}
+html.xm-wide #xm-app .al-quote{font-size:13px}
+html.xm-wide #xm-app .core-txt{font-size:14px}
+html.xm-wide #xm-app .pickbar{padding:12px max(34px,calc((100% - 1060px)/2)) 16px;gap:18px}
+html.xm-wide #xm-app .pickinfo{font-size:13px}
+html.xm-wide #xm-app .pickinfo b{font-size:16px}
+html.xm-wide #xm-app .pickinfo span{font-size:12px}
+html.xm-wide #xm-app .stampbtn{height:50px;font-size:15px;border-radius:15px}
+html.xm-wide #xm-app .stampbtn.wide{width:220px}
+
+/* —— 阅读 / 跟读 / 模式选择 / 课外听书阅读器：内容居中阅读宽列 —— */
+html.xm-wide #xm-app .modehero{max-width:760px;margin-left:auto;margin-right:auto}
+html.xm-wide #xm-app .modehero-ico{width:66px;height:66px;font-size:32px;margin-bottom:12px}
+html.xm-wide #xm-app .modehero h2{font-size:28px}
+html.xm-wide #xm-app .modehero p{font-size:14px}
+html.xm-wide #xm-app .modecard{max-width:760px;width:100%;margin-left:auto;margin-right:auto;padding:18px 20px;border-radius:19px;gap:16px}
+html.xm-wide #xm-app .modecard .mc-ico{width:54px;height:54px;font-size:27px;border-radius:16px}
+html.xm-wide #xm-app .modecard .mc-body b{font-size:19px}
+html.xm-wide #xm-app .modecard .mc-body span.mc-desc{font-size:13.5px;line-height:1.65;-webkit-line-clamp:3}
+html.xm-wide #xm-app .modecard .mc-body span.mc-focus{font-size:12px;padding:4px 11px}
+html.xm-wide #xm-app .modecard .mc-go{font-size:15px}
+html.xm-wide #xm-app .rhi{font-size:34px}
+html.xm-wide #xm-app .rnote{padding:30px 30px 22px;border-radius:20px;max-width:980px}
+html.xm-wide #xm-app .rtag{font-size:11.5px}
+html.xm-wide #xm-app .rnote .rtext{font-size:18px;line-height:2.05}
+html.xm-wide #xm-app .rhint,html.xm-wide #xm-app .rsub{font-size:12px}
+html.xm-wide #xm-app .pbody{padding:15px 18px;border-radius:14px}
+html.xm-wide #xm-app .ptext{font-size:15px;line-height:1.85}
+html.xm-wide #xm-app .bkwrap{max-width:900px}
+html.xm-wide #xm-app .bkhero{padding:24px 24px 20px;border-radius:20px}
+html.xm-wide #xm-app .bkhero h2{font-size:29px}
+html.xm-wide #xm-app .bkhero p{font-size:14.5px;line-height:1.9}
+html.xm-wide #xm-app .bkhero .bk-author{font-size:12px}
+html.xm-wide #xm-app .bk-body,html.xm-wide #xm-app .bktext,html.xm-wide #xm-app .bk-p{font-size:18px;line-height:2.1}
+html.xm-wide #xm-app .bkdonebar{padding:12px max(34px,calc((100% - 900px)/2)) 16px}
+
+/* 录音/导入/听书记录页：居中阅读宽度 */
+html.xm-wide #xm-app .records-scroll{padding-left:max(34px,calc((100% - 820px)/2));padding-right:max(34px,calc((100% - 820px)/2))}
+html.xm-wide #xm-app .records-head{padding:18px 0 8px;gap:12px}
+html.xm-wide #xm-app .records-head .back-btn{width:40px;height:40px;font-size:21px}
+html.xm-wide #xm-app .records-head .cnt{font-size:12.5px;padding:5px 13px}
+html.xm-wide #xm-app .recwarn{font-size:12.5px;line-height:1.7}
+html.xm-wide #xm-app .records-empty{padding:70px 20px;font-size:14px;line-height:1.9}
+html.xm-wide #xm-app .records-empty .big{font-size:48px}
+html.xm-wide #xm-app .recrow .recrow-h{font-size:12.5px}
+html.xm-wide #xm-app .recrow .recrow-h b{font-size:15px}
+html.xm-wide #xm-app .recrow audio{width:100%;margin-top:10px}
+html.xm-wide #xm-app .datacard{padding:20px 20px 17px;border-radius:18px;margin:20px 0 6px}
+html.xm-wide #xm-app .dc-head{margin-bottom:14px}
+html.xm-wide #xm-app .dc-head b{font-size:16px}
+html.xm-wide #xm-app .dc-head span{font-size:12px}
+html.xm-wide #xm-app .dc-stats{gap:12px;margin-bottom:14px}
+html.xm-wide #xm-app .dc-stats span{font-size:12.5px;padding:12px 8px;border-radius:14px;line-height:1.35}
+html.xm-wide #xm-app .dc-stats b{font-size:24px;margin:4px 0 2px}
+html.xm-wide #xm-app .dc-actions{gap:12px}
+html.xm-wide #xm-app .dc-btn{min-height:46px;font-size:13.5px;border-radius:13px}
+html.xm-wide #xm-app .dc-tip{font-size:12px;line-height:1.8;margin-top:12px}
+html.xm-wide #xm-app .dc-confirm span{font-size:12.5px}
+html.xm-wide #xm-app .ac-head b{font-size:15px}
+html.xm-wide #xm-app .ac-note{font-size:12px;line-height:1.75}
+html.xm-wide #xm-app .ac-foot{display:flex;align-items:flex-start;gap:12px}
+html.xm-wide #xm-app .ac-foot .dc-btn{flex:0 0 170px}
+html.xm-wide #xm-app .recbox,html.xm-wide #xm-app .reclist{max-width:820px;margin-left:auto;margin-right:auto;width:100%}
+html.xm-wide #xm-app .recbox{padding:26px 24px 22px}
+html.xm-wide #xm-app .rectime{font-size:40px}
+html.xm-wide #xm-app .recbtn{height:50px;font-size:15px}
+html.xm-wide #xm-app .recacts .cta,html.xm-wide #xm-app .recacts .ghost{height:50px;font-size:14px}
+html.xm-wide #xm-app .imptitle{font-size:22px}
+html.xm-wide #xm-app .impbody,html.xm-wide #xm-app .imparea{font-size:15px}
+html.xm-wide #xm-app .records-list{max-width:820px;margin-left:auto;margin-right:auto}
+html.xm-wide #xm-app .records-list .recrow{padding:14px 16px;border-radius:15px}
+html.xm-wide #xm-app .records-head h2{font-size:28px}
+
+/* 大屏弹层：不再横跨整块屏幕，限制宽度居中显示 */
+html.xm-wide #xm-app .speech-sheet{width:min(760px,100%);margin:0 auto;border-radius:24px 24px 0 0;padding:22px 26px calc(24px + env(safe-area-inset-bottom))}
+html.xm-wide #xm-app .guide-sheet{max-width:640px}
+html.xm-wide #xm-app .addmat-sheet{max-width:660px}
+html.xm-wide #xm-app .filter-sheet{max-width:700px;margin:0 auto;border-radius:24px 24px 0 0}
+html.xm-wide #xm-app .vol-sheet{max-width:560px}
+html.xm-wide #xm-app .req-card{max-width:430px;padding:24px 22px}
+html.xm-wide #xm-app .note-sheet{width:min(820px,100%)}
+html.xm-wide #xm-app .note-sheet .ns-quote{font-size:15px}
+html.xm-wide #xm-app .note-sheet .ns-note{font-size:15px}
+html.xm-wide #xm-app .speech-sheet h3{font-size:24px}
+html.xm-wide #xm-app .speech-sheet .ss-sub{font-size:12.5px}
+html.xm-wide #xm-app .speech-sheet .sp-target{font-size:17px;max-height:220px}
+html.xm-wide #xm-app .guide-body{gap:12px}
+html.xm-wide #xm-app .guide-item{padding:14px 16px;border-radius:15px}
+html.xm-wide #xm-app .guide-item .gi-ico{font-size:24px}
+html.xm-wide #xm-app .guide-item b{font-size:15px}
+html.xm-wide #xm-app .guide-item p{font-size:13px;line-height:1.78;margin-top:4px}
+html.xm-wide #xm-app .guide-sheet .sp-foot .cta{height:50px;font-size:15px;border-radius:14px}
+html.xm-wide #xm-app .fs-title{font-size:20px}
+html.xm-wide #xm-app .addmat-sub{font-size:12.5px;line-height:1.7}
+html.xm-wide #xm-app .fs-glab{font-size:12.5px}
+html.xm-wide #xm-app .addmat-sheet .fs-grid button{font-size:12.5px;padding:8px 14px}
+html.xm-wide #xm-app .addmat-area{font-size:14.5px;line-height:1.85;min-height:128px}
+html.xm-wide #xm-app .addmat-input{font-size:14px}
+html.xm-wide #xm-app .addmat-count{font-size:11.5px}
+html.xm-wide #xm-app .addmat-foot .cta{height:50px;font-size:15px}
+html.xm-wide #xm-app .addmat-foot .ghost{height:50px;font-size:14px}
+html.xm-wide #xm-app .filter-sheet .fs-grid button{font-size:12.5px;padding:8px 14px}
+html.xm-wide #xm-app .filter-sheet .fs-seg button{font-size:13.5px;padding:11px 0}
+html.xm-wide #xm-app .filter-sheet .fs-foot .cta,html.xm-wide #xm-app .filter-sheet .fs-foot .ghost{height:48px;font-size:14px}
+
+/* 平板横屏（1024×768 等）：适当收紧窗口外边距，保证内容区够宽 */
+@media (max-width:1180px){
+  html.xm-wide #xm-app .stage{padding:14px 16px}
+  html.xm-wide #xm-app .phone{border-radius:28px;padding:6px}
+  html.xm-wide #xm-app .screen{border-radius:23px}
+  html.xm-wide #xm-app .scroll{padding-left:26px;padding-right:26px}
+  html.xm-wide #xm-app .home-scroll{padding-left:34px;padding-right:34px}
+  html.xm-wide #xm-app .mine-scroll{padding-left:30px;padding-right:30px}
+  html.xm-wide #xm-app .growth-scroll{padding-left:30px;padding-right:30px}
+  html.xm-wide #xm-app .grid.stgrid{grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}
+  html.xm-wide #xm-app .kd-track{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px 14px}
+  html.xm-wide #xm-app .km-cover{height:164px;padding:30px 10px 12px}
+  html.xm-wide #xm-app .km-title{font-size:14.5px}
+  html.xm-wide #xm-app .gen-filter .gengradebar.gengradeseg{flex-basis:310px}
+}
+</style>
 
 </body>
 </html>
